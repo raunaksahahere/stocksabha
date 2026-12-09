@@ -1,17 +1,17 @@
 {
   "as_of": "2026-12-09",
   "synthetic_data": false,
-  "run_id": "2487fba4",
-  "config_hash": "7494f11d4e31",
+  "run_id": "2474d636",
+  "config_hash": "650b2fd2bfb8",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
   "llm_mode": "rule-based",
   "llm_model": null,
   "timings_s": {
-    "guard": 2.8615522384643555,
-    "numeric": 4.8405797481536865,
-    "agents": 5.111155271530151,
-    "total": 6.85420036315918
+    "guard": 2.7061214447021484,
+    "numeric": 4.614890813827515,
+    "agents": 4.894885301589966,
+    "total": 6.484219789505005
   },
-  "wall_time_s": 31.32
+  "wall_time_s": 28.94
 }

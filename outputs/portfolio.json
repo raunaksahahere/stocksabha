@@ -1,17 +1,17 @@
 {
   "as_of": "2026-12-09",
   "synthetic_data": false,
-  "run_id": "2487fba4",
-  "config_hash": "7494f11d4e31",
+  "run_id": "2474d636",
+  "config_hash": "650b2fd2bfb8",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
   "portfolio": {
     "as_of": "2026-12-09",
-    "cash_weight": 0.1464563617245005,
+    "cash_weight": 0.23049695599680808,
     "positions": [
       {
         "company": "CIPLA",
-        "weight": 0.022246769428366342,
+        "weight": 0.020056334587593212,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Pharma",
         "rationale": "CIPLA is slightly overweight (2.2% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; nudged up for lower volatility (16% a year vs 27% median).",
@@ -19,7 +19,7 @@
       },
       {
         "company": "ONGC",
-        "weight": 0.019916780661986905,
+        "weight": 0.01795575839228038,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Energy",
         "rationale": "ONGC is slightly overweight (2.0% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; nudged up for lower volatility (19% a year vs 27% median).",
@@ -27,7 +27,7 @@
       },
       {
         "company": "SUNPHARMA",
-        "weight": 0.019694236872203223,
+        "weight": 0.01775512644332867,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Pharma",
         "rationale": "SUNPHARMA is slightly overweight (2.0% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; nudged up for lower volatility (20% a year vs 27% median).",
@@ -35,7 +35,7 @@
       },
       {
         "company": "LUPIN",
-        "weight": 0.01937693454629361,
+        "weight": 0.017469065960059118,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Pharma",
         "rationale": "LUPIN is slightly overweight (1.9% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; nudged up for lower volatility (22% a year vs 27% median).",
@@ -43,7 +43,7 @@
       },
       {
         "company": "GAIL",
-        "weight": 0.019035822189721944,
+        "weight": 0.017161539800928778,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Energy",
         "rationale": "GAIL is slightly overweight (1.9% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 52%.",
@@ -51,7 +51,7 @@
       },
       {
         "company": "COALINDIA",
-        "weight": 0.018458588595510583,
+        "weight": 0.016641141091445134,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Metals",
         "rationale": "COALINDIA is slightly overweight (1.8% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; nudged up for lower volatility (21% a year vs 27% median).",
@@ -59,7 +59,7 @@
       },
       {
         "company": "HINDUNILVR",
-        "weight": 0.017890730632665462,
+        "weight": 0.01612919488111004,
         "benchmark_weight": 0.016104596948594334,
         "sector": "FMCG",
         "rationale": "HINDUNILVR is slightly overweight (1.8% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
@@ -67,7 +67,7 @@
       },
       {
         "company": "DRREDDY",
-        "weight": 0.017770996231897686,
+        "weight": 0.016021249625904514,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Pharma",
         "rationale": "DRREDDY is slightly overweight (1.8% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
@@ -75,7 +75,7 @@
       },
       {
         "company": "ITC",
-        "weight": 0.01764433634378731,
+        "weight": 0.01590706077241958,
         "benchmark_weight": 0.016104596948594334,
         "sector": "FMCG",
         "rationale": "ITC is slightly overweight (1.8% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
@@ -83,7 +83,7 @@
       },
       {
         "company": "MARICO",
-        "weight": 0.017454460140557165,
+        "weight": 0.015735879933131074,
         "benchmark_weight": 0.016104596948594334,
         "sector": "FMCG",
         "rationale": "MARICO is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 52%.",
@@ -91,7 +91,7 @@
       },
       {
         "company": "TATACONSUM",
-        "weight": 0.017442345380511114,
+        "weight": 0.015724958002119274,
         "benchmark_weight": 0.016104596948594334,
         "sector": "FMCG",
         "rationale": "TATACONSUM is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 52%.",
@@ -99,7 +99,7 @@
       },
       {
         "company": "IOC",
-        "weight": 0.017402251000813176,
+        "weight": 0.015688811347347974,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Energy",
         "rationale": "IOC is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
@@ -107,7 +107,7 @@
       },
       {
         "company": "LT",
-        "weight": 0.01724590288212517,
+        "weight": 0.015547857390386067,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Industrials",
         "rationale": "LT is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%; nudged up for lower volatility (21% a year vs 27% median).",
@@ -115,7 +115,7 @@
       },
       {
         "company": "ASIANPAINT",
-        "weight": 0.017129577778800874,
+        "weight": 0.015442985750451077,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Industrials",
         "rationale": "ASIANPAINT is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 49%.",
@@ -123,7 +123,7 @@
       },
       {
         "company": "BRITANNIA",
-        "weight": 0.01702393914766293,
+        "weight": 0.015347748384041533,
         "benchmark_weight": 0.016104596948594334,
         "sector": "FMCG",
         "rationale": "BRITANNIA is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
@@ -131,7 +131,7 @@
       },
       {
         "company": "WIPRO",
-        "weight": 0.0168985183344567,
+        "weight": 0.015234676605147438,
         "benchmark_weight": 0.016104596948594334,
         "sector": "IT",
         "rationale": "WIPRO is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
@@ -139,7 +139,7 @@
       },
       {
         "company": "NTPC",
-        "weight": 0.01684299243317149,
+        "weight": 0.015184617828836578,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Energy",
         "rationale": "NTPC is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
@@ -147,7 +147,7 @@
       },
       {
         "company": "POWERGRID",
-        "weight": 0.016789604499556146,
+        "weight": 0.015136486514176381,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Energy",
         "rationale": "POWERGRID is slightly overweight (1.7% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
@@ -155,7 +155,7 @@
       },
       {
         "company": "HINDALCO",
-        "weight": 0.016494655130446678,
+        "weight": 0.01487057809757203,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Metals",
         "rationale": "HINDALCO is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 49%.",
@@ -163,7 +163,7 @@
       },
       {
         "company": "DABUR",
-        "weight": 0.016346562036728775,
+        "weight": 0.014737066369171103,
         "benchmark_weight": 0.016104596948594334,
         "sector": "FMCG",
         "rationale": "DABUR is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
@@ -171,7 +171,7 @@
       },
       {
         "company": "BPCL",
-        "weight": 0.01627752549953009,
+        "weight": 0.014674827225043499,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Energy",
         "rationale": "BPCL is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 49%.",
@@ -179,7 +179,7 @@
       },
       {
         "company": "NMDC",
-        "weight": 0.016242694825647802,
+        "weight": 0.014643426007372597,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Metals",
         "rationale": "NMDC is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
@@ -187,7 +187,7 @@
       },
       {
         "company": "BHARTIARTL",
-        "weight": 0.016233241456406405,
+        "weight": 0.014634903424482707,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Industrials",
         "rationale": "BHARTIARTL is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
@@ -195,7 +195,7 @@
       },
       {
         "company": "ULTRACEMCO",
-        "weight": 0.01615255013200598,
+        "weight": 0.014562157032890795,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Industrials",
         "rationale": "ULTRACEMCO is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
@@ -203,7 +203,7 @@
       },
       {
         "company": "TECHM",
-        "weight": 0.016111338414232113,
+        "weight": 0.014525003054050693,
         "benchmark_weight": 0.016104596948594334,
         "sector": "IT",
         "rationale": "TECHM is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 52%; trimmed for higher volatility (34% a year vs 27% median).",
@@ -211,7 +211,7 @@
       },
       {
         "company": "TCS",
-        "weight": 0.01610677486790408,
+        "weight": 0.014520888838170687,
         "benchmark_weight": 0.016104596948594334,
         "sector": "IT",
         "rationale": "TCS is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 52%; trimmed for higher volatility (33% a year vs 27% median).",
@@ -219,7 +219,7 @@
       },
       {
         "company": "GRASIM",
-        "weight": 0.016008020373925003,
+        "weight": 0.014431857791229222,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Industrials",
         "rationale": "GRASIM is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
@@ -227,7 +227,7 @@
       },
       {
         "company": "JSWSTEEL",
-        "weight": 0.01594549231484924,
+        "weight": 0.014375486295225075,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Metals",
         "rationale": "JSWSTEEL is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 49%.",
@@ -235,7 +235,7 @@
       },
       {
         "company": "ADANIPORTS",
-        "weight": 0.0159322491494605,
+        "weight": 0.014363547062569716,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Industrials",
         "rationale": "ADANIPORTS is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
@@ -243,7 +243,7 @@
       },
       {
         "company": "INFY",
-        "weight": 0.015919311759614658,
+        "weight": 0.014351883498550957,
         "benchmark_weight": 0.016104596948594334,
         "sector": "IT",
         "rationale": "INFY is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; trimmed for higher volatility (33% a year vs 27% median).",
@@ -251,7 +251,7 @@
       },
       {
         "company": "HCLTECH",
-        "weight": 0.015852539607523423,
+        "weight": 0.014291685786348849,
         "benchmark_weight": 0.016104596948594334,
         "sector": "IT",
         "rationale": "HCLTECH is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 52%; trimmed for higher volatility (36% a year vs 27% median).",
@@ -259,7 +259,7 @@
       },
       {
         "company": "NESTLEIND",
-        "weight": 0.015743299719238314,
+        "weight": 0.014193201745472162,
         "benchmark_weight": 0.016104596948594334,
         "sector": "FMCG",
         "rationale": "NESTLEIND is held close to its benchmark weight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
@@ -267,7 +267,7 @@
       },
       {
         "company": "KOTAKBANK",
-        "weight": 0.015536746571794064,
+        "weight": 0.014006985987332462,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "KOTAKBANK is slightly underweight (1.6% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 46%.",
@@ -275,7 +275,7 @@
       },
       {
         "company": "EICHERMOT",
-        "weight": 0.015410660093999454,
+        "weight": 0.013893314085721642,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Autos",
         "rationale": "EICHERMOT is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 47%.",
@@ -283,7 +283,7 @@
       },
       {
         "company": "SBIN",
-        "weight": 0.01539965523229718,
+        "weight": 0.013883392771568515,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "SBIN is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 46%.",
@@ -291,7 +291,7 @@
       },
       {
         "company": "RELIANCE",
-        "weight": 0.0153640463322401,
+        "weight": 0.01385128995249896,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Energy",
         "rationale": "RELIANCE is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
@@ -299,7 +299,7 @@
       },
       {
         "company": "TITAN",
-        "weight": 0.015349765749512606,
+        "weight": 0.013838415447451805,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Industrials",
         "rationale": "TITAN is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
@@ -307,7 +307,7 @@
       },
       {
         "company": "DIVISLAB",
-        "weight": 0.01517596739475545,
+        "weight": 0.0136817294187227,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Pharma",
         "rationale": "DIVISLAB is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; trimmed for higher volatility (36% a year vs 27% median).",
@@ -315,7 +315,7 @@
       },
       {
         "company": "BAJAJFINSV",
-        "weight": 0.015097999768445407,
+        "weight": 0.013611438547712873,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "BAJAJFINSV is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 47%.",
@@ -323,7 +323,7 @@
       },
       {
         "company": "HDFCBANK",
-        "weight": 0.014991945467225947,
+        "weight": 0.01351582643843292,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "HDFCBANK is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 46%.",
@@ -331,7 +331,7 @@
       },
       {
         "company": "TATASTEEL",
-        "weight": 0.014916771869560192,
+        "weight": 0.013448054493756087,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Metals",
         "rationale": "TATASTEEL is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 49%.",
@@ -339,7 +339,7 @@
       },
       {
         "company": "BAJAJ-AUTO",
-        "weight": 0.014689925656087526,
+        "weight": 0.013243543741218005,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Autos",
         "rationale": "BAJAJ-AUTO is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 47%.",
@@ -347,7 +347,7 @@
       },
       {
         "company": "MARUTI",
-        "weight": 0.014677852477256614,
+        "weight": 0.013232659297301405,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Autos",
         "rationale": "MARUTI is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
@@ -355,7 +355,7 @@
       },
       {
         "company": "ICICIBANK",
-        "weight": 0.0146356979255994,
+        "weight": 0.013194655316761695,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "ICICIBANK is slightly underweight (1.5% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 47%.",
@@ -363,7 +363,7 @@
       },
       {
         "company": "AXISBANK",
-        "weight": 0.014482242807018849,
+        "weight": 0.013056309512785951,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "AXISBANK is slightly underweight (1.4% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 47%.",
@@ -371,7 +371,7 @@
       },
       {
         "company": "DLF",
-        "weight": 0.014198898123671371,
+        "weight": 0.01280086317523428,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Realty",
         "rationale": "DLF is slightly underweight (1.4% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 46%.",
@@ -379,7 +379,7 @@
       },
       {
         "company": "OBEROIRLTY",
-        "weight": 0.014179867378658437,
+        "weight": 0.012783706212707222,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Realty",
         "rationale": "OBEROIRLTY is slightly underweight (1.4% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 47%.",
@@ -387,7 +387,7 @@
       },
       {
         "company": "M&M",
-        "weight": 0.013890701417375717,
+        "weight": 0.012523011764935659,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Autos",
         "rationale": "M&M is slightly underweight (1.4% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 46%.",
@@ -395,7 +395,7 @@
       },
       {
         "company": "VEDL",
-        "weight": 0.013790614027816043,
+        "weight": 0.012432779060386295,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Metals",
         "rationale": "VEDL is slightly underweight (1.4% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 48%; trimmed for higher volatility (33% a year vs 27% median).",
@@ -403,7 +403,7 @@
       },
       {
         "company": "HEROMOTOCO",
-        "weight": 0.013682851022802537,
+        "weight": 0.012335626487664455,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Autos",
         "rationale": "HEROMOTOCO is slightly underweight (1.4% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 46%.",
@@ -411,7 +411,7 @@
       },
       {
         "company": "INDUSINDBK",
-        "weight": 0.012690813826866312,
+        "weight": 0.011441266073263569,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "INDUSINDBK is slightly underweight (1.3% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 47%; trimmed for higher volatility (36% a year vs 27% median).",
@@ -419,7 +419,7 @@
       },
       {
         "company": "BAJFINANCE",
-        "weight": 0.012344427430668992,
+        "weight": 0.011128985160698088,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Financials",
         "rationale": "BAJFINANCE is slightly underweight (1.2% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 45%; trimmed for higher volatility (35% a year vs 27% median).",
@@ -427,7 +427,7 @@
       },
       {
         "company": "GODREJPROP",
-        "weight": 0.011405145314246431,
+        "weight": 0.010282185518180421,
         "benchmark_weight": 0.016104596948594334,
         "sector": "Realty",
         "rationale": "GODREJPROP is slightly underweight (1.1% vs 1.6% neutral) because the desk's probability of beating the index over ~4 weeks is 45%; trimmed for higher volatility (38% a year vs 27% median).",
@@ -449,7 +449,10 @@
       "turnover_exempt": 0.0,
       "benchmark_equal_weight": 1.0,
       "k_tilt": 4.0,
-      "a_vol": 0.5
+      "a_vol": 0.5,
+      "stress_cash": 0.23049695599680808,
+      "stress_scaled_by": 0.9015391943613998,
+      "stress_binding_scenario_market_-20pct": 1.0
     },
     "risk": {
       "projected_vol_ann": 0.10934521157273865,
@@ -467,17 +470,17 @@
       "drawdown_input": 0.0
     },
     "stress": {
-      "worst_4w_replay": -0.09783709607435867,
-      "p5_4w_replay": -0.04857089424903978,
+      "worst_4w_replay": -0.0884979582109093,
+      "p5_4w_replay": -0.043849611892488136,
       "benchmark_worst_4w_replay": -0.11744624500716142,
-      "portfolio_beta": 0.8277510336404195,
-      "market_-10pct": -0.08277510336404198,
-      "market_-20pct": -0.16555020672808396,
-      "sector_-15pct_largest": -0.03991285203962633,
-      "largest_sector_weight": 0.12162902261701984,
-      "rate_hike_proxy": -0.023890335680930422,
-      "gap_top3_5sigma": -0.004220113927760222,
-      "liquidity_max_days_to_exit": 0.00021770560692716554,
+      "portfolio_beta": 0.7462499999999996,
+      "market_-10pct": -0.07462499999999997,
+      "market_-20pct": -0.14924999999999994,
+      "sector_-15pct_largest": -0.035983000472470474,
+      "largest_sector_weight": 0.10965333106111255,
+      "rate_hike_proxy": -0.02153807398280941,
+      "gap_top3_5sigma": -0.003804598110546273,
+      "liquidity_max_days_to_exit": 0.0001962701374770764,
       "liquidity_names_over_1day": 0.0,
       "notional_rs": 1000000.0
     },
@@ -487,7 +490,8 @@
       "min_names": true,
       "long_only": true,
       "cash_band": true,
-      "weights_sum_to_1": true
+      "weights_sum_to_1": true,
+      "stress_budget": true
     },
     "sectors_inferred": false,
     "disclaimer": "Educational research, not investment advice. Paper trading only."

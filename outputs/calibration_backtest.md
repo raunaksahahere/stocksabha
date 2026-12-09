@@ -17,7 +17,7 @@
 
 **Caveats**
 
-- Small sample of anonymised history; treat every number as noisy.
+- Real public price history (about 4 years, 53 large caps): a small sample, so treat every number as noisy.
 - The sealed evaluation window will differ from this in-sample history.
 - Brier standard error is about 0.01 at this sample size, larger than any plausible edge (0.001-0.004).
 - Text tilts from news/filings are NOT backtested (no time-stamped text history); they are capped at +/-0.20 logit.
