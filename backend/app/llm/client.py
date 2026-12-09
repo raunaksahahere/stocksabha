@@ -8,7 +8,10 @@ Safety properties:
   * temperature 0, small max_tokens, json_schema response_format (Ollama maps it to `format`)
   * qwen3 thinking disabled ("think": false + "/no_think"), <think> blocks stripped anyway
   * disk cache keyed by sha256(model+system+user+schema) -> deterministic demo replays
-  * circuit breaker: 2 consecutive failures => 60 s of rule-based mode
+  * two providers, tried in order: the local model (LLM_BASE_URL, e.g. Ollama or a tunnel) and, when
+    GROQ_API_KEY is set, Groq's hosted Qwen. Each has its own circuit breaker, so a laptop that is off
+    costs one failed call and then every request goes straight to Groq.
+  * circuit breaker: 2 consecutive failures => 60 s without that provider; with none left, rule-based mode
   * per-run call cap (cfg.max_calls_per_run); reset with .new_run()
 """
 
@@ -20,6 +23,7 @@ import logging
 import re
 import threading
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, Optional
 
@@ -45,6 +49,16 @@ def _strip_json(text: str) -> str:
     return text[i : j + 1] if i >= 0 and j > i else text
 
 
+@dataclass
+class Provider:
+    name: Literal["local", "groq"]
+    base_url: str
+    api_key: str
+    model: str | None  # None => use the model the caller asked for (local Ollama names)
+    fail_streak: int = 0
+    breaker_until: float = 0.0
+
+
 class LLMClient:
     def __init__(
         self,
@@ -58,31 +72,55 @@ class LLMClient:
             cache_dir = cache_dir or cfg.cache_dir
         else:
             self.cfg = cfg or LLMCfg()
-        self.base_url = (self.cfg.base_url or "").rstrip("/")
+        self.local = Provider("local", (self.cfg.base_url or "").rstrip("/"), self.cfg.api_key, None)
+        self.groq = Provider("groq", (self.cfg.groq_base_url or "").rstrip("/"), self.cfg.groq_api_key, self.cfg.groq_model)
         self.cache_dir = Path(cache_dir or BACKEND_DIR / "cache")
         self._transport = transport
         self._now = now
         self._lock = threading.Lock()
-        self.fail_streak = 0
-        self.breaker_until = 0.0
         self.calls_this_run = 0
         self.cache_hits = 0
         self.live_ok = 0
         self.last_error = ""
+        self.last_provider = ""
 
     # ------------------------------------------------------------------ admin
+    @property
+    def base_url(self) -> str:
+        return self.local.base_url
+
+    @property
+    def fail_streak(self) -> int:
+        return self.local.fail_streak
+
     def set_base_url(self, url: str) -> None:
-        self.base_url = (url or "").rstrip("/")
-        self.fail_streak, self.breaker_until = 0, 0.0
+        self.local.base_url = (url or "").rstrip("/")
+        self.local.fail_streak, self.local.breaker_until = 0, 0.0
+
+    def _configured(self) -> list[Provider]:
+        out = [self.local] if self.local.base_url else []
+        if self.groq.api_key and self.groq.base_url:
+            out.append(self.groq)
+        return out
+
+    def _available(self) -> list[Provider]:
+        now = self._now()
+        return [p for p in self._configured() if now >= p.breaker_until]
+
+    def active_provider(self) -> str:
+        """Which provider the next call would use: 'local', 'groq' or '' (rule-based)."""
+        av = self._available()
+        return av[0].name if av else ""
 
     def new_run(self) -> None:
         self.calls_this_run = 0
 
     def breaker_open(self) -> bool:
-        return self._now() < self.breaker_until
+        """True when providers are configured but every one of them is tripped."""
+        return bool(self._configured()) and not self._available()
 
     def status(self) -> Literal["live", "cached", "rule-based"]:
-        if self.base_url and not self.breaker_open():
+        if self._available():
             return "live"
         if self.cache_hits or (self.cache_dir.exists() and any(self.cache_dir.glob("*.json"))):
             return "cached"
@@ -108,38 +146,44 @@ class LLMClient:
             logger.debug("LLM cache write skipped", exc_info=True)
 
     # ------------------------------------------------------------------ call
-    def _fail(self, err: str) -> None:
-        self.last_error = err[:200]
-        self.fail_streak += 1
-        if self.fail_streak >= BREAKER_FAILS:
-            self.breaker_until = self._now() + BREAKER_SECONDS
-            log.warning("LLM circuit breaker open for %ss: %s", BREAKER_SECONDS, self.last_error)
+    def _fail(self, p: Provider, err: str) -> None:
+        self.last_error = f"{p.name}: {err}"[:200]
+        p.fail_streak += 1
+        if p.fail_streak >= BREAKER_FAILS:
+            p.breaker_until = self._now() + BREAKER_SECONDS
+            log.warning("LLM circuit breaker open for %s (%ss): %s", p.name, BREAKER_SECONDS, self.last_error)
 
-    def _post(self, model: str, messages: list[dict], schema: dict, name: str) -> Optional[str]:
+    def _post(self, p: Provider, model: str, messages: list[dict], schema: dict, name: str) -> Optional[str]:
         body: dict[str, Any] = {
             "model": model,
             "messages": messages,
             "temperature": 0,
             "max_tokens": self.cfg.max_tokens,
             "stream": False,
-            "response_format": {"type": "json_schema", "json_schema": {"name": name, "schema": schema, "strict": True}},
         }
-        if "qwen3" in model.lower():
-            body["think"] = False  # native Ollama flag
-            body["reasoning_effort"] = "none"  # honoured by Ollama's OpenAI-compatible endpoint
+        if p.name == "local":
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": name, "schema": schema, "strict": True}}
+            if "qwen3" in model.lower():
+                body["think"] = False  # native Ollama flag
+                body["reasoning_effort"] = "none"  # honoured by Ollama's OpenAI-compatible endpoint
+        else:
+            # Groq: best-effort schema mode (strict mode demands every field be required); thinking off.
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": name, "schema": schema, "strict": False}}
+            if "qwen" in model.lower():
+                body["reasoning_effort"] = "none"
         headers = {"Content-Type": "application/json"}
-        if self.cfg.api_key:
-            headers["Authorization"] = f"Bearer {self.cfg.api_key}"
+        if p.api_key:
+            headers["Authorization"] = f"Bearer {p.api_key}"
         timeout = httpx.Timeout(self.cfg.timeout_s, connect=min(5.0, self.cfg.timeout_s))
         try:
             with httpx.Client(timeout=timeout, transport=self._transport) as c:
-                r = c.post(f"{self.base_url}/chat/completions", json=body, headers=headers)
+                r = c.post(f"{p.base_url}/chat/completions", json=body, headers=headers)
             if r.status_code != 200:
-                self._fail(f"HTTP {r.status_code}")
+                self._fail(p, f"HTTP {r.status_code}")
                 return None
             return r.json()["choices"][0]["message"]["content"] or ""
         except Exception as e:  # network, timeout, bad JSON envelope
-            self._fail(f"{type(e).__name__}: {e}")
+            self._fail(p, f"{type(e).__name__}: {e}")
             return None
 
     def chat_json(
@@ -154,26 +198,36 @@ class LLMClient:
     def _chat_json(self, system, user, schema, purpose, model):
         model = model or self.cfg.model
         js = schema.model_json_schema()
-        key = self._key(model, system, user, js)
-        cached = self._cache_get(key)
-        if cached is not None:
-            try:
-                out = schema.model_validate_json(_strip_json(cached))
-                self.cache_hits += 1
-                return out
-            except ValidationError:
-                pass
-        if not self.base_url or self.breaker_open():
+        providers = self._configured()
+        # a cached answer from any configured provider replays deterministically, with no network call
+        for m in dict.fromkeys([model] + [p.model for p in providers if p.model]):
+            cached = self._cache_get(self._key(m, system, user, js))
+            if cached is not None:
+                try:
+                    out = schema.model_validate_json(_strip_json(cached))
+                    self.cache_hits += 1
+                    return out
+                except ValidationError:
+                    pass
+        available = self._available()
+        if not available:
             return None
         with self._lock:
             if self.calls_this_run >= self.cfg.max_calls_per_run:
                 return None
             self.calls_this_run += 1
-        u = ("/no_think\n" + user) if "qwen3" in model.lower() else user
+        for p in available:  # local first; on failure fall through to Groq within the same call
+            out = self._ask(p, p.model or model, system, user, schema, js, purpose)
+            if out is not None:
+                return out
+        return None
+
+    def _ask(self, p, model, system, user, schema, js, purpose):
+        u = ("/no_think\n" + user) if (p.name == "local" and "qwen3" in model.lower()) else user
         messages = [{"role": "system", "content": system}, {"role": "user", "content": u}]
         name = re.sub(r"[^a-zA-Z0-9_-]", "_", schema.__name__)[:60]
         for attempt in range(2):
-            content = self._post(model, messages, js, name)
+            content = self._post(p, model, messages, js, name)
             if content is None:
                 return None
             raw = _strip_json(content)
@@ -191,11 +245,12 @@ class LLMClient:
                         },
                     ]
                     continue
-                self._fail("schema validation failed twice")
+                self._fail(p, "schema validation failed twice")
                 return None
-            self.fail_streak = 0
+            p.fail_streak = 0
             self.live_ok += 1
-            self._cache_put(key, raw, purpose, model)
+            self.last_provider = p.name
+            self._cache_put(self._key(model, system, user, js), raw, purpose, model)
             return out
         return None
 

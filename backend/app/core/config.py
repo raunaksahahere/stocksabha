@@ -66,6 +66,10 @@ class LLMCfg:
     model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "qwen3:4b"))
     model_extract: str = field(default_factory=lambda: os.getenv("LLM_MODEL_EXTRACT", "") or os.getenv("LLM_MODEL", "qwen3:4b"))
     model_judge: str = field(default_factory=lambda: os.getenv("LLM_MODEL_JUDGE", "") or os.getenv("LLM_MODEL", "qwen3:4b"))
+    # Hosted fallback: used whenever the local model is unset, unreachable or tripped by the circuit breaker.
+    groq_api_key: str = field(default_factory=lambda: os.getenv("GROQ_API_KEY", ""))
+    groq_model: str = field(default_factory=lambda: os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"))
+    groq_base_url: str = field(default_factory=lambda: os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"))
     timeout_s: float = 45.0
     max_tokens: int = 300
     max_calls_per_run: int = 12
@@ -86,6 +90,7 @@ class Config:
     def hash(self) -> str:
         d = asdict(self)
         d["llm"].pop("api_key", None)
+        d["llm"].pop("groq_api_key", None)
         return hashlib.sha256(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:12]
 
 

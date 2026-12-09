@@ -112,6 +112,68 @@ def test_client_breaker_opens_on_failures(tmp_path):
     assert len(calls) == 2  # third call short-circuited by the breaker
 
 
+GOOD = '{"claims": [], "insufficient_evidence": true}'
+
+
+def test_client_falls_back_to_groq_when_local_is_down(tmp_path):
+    calls = []
+
+    def route(r: httpx.Request) -> httpx.Response:
+        if r.url.host == "127.0.0.1":
+            raise httpx.ConnectError("laptop is off")
+        return _ok(GOOD)(r)
+
+    c = LLMClient(
+        LLMCfg(base_url="http://127.0.0.1:9/v1", groq_api_key="gk", groq_model="qwen/qwen3.8-27b", timeout_s=0.5),
+        cache_dir=tmp_path,
+        transport=_llm_transport(route, calls),
+    )
+    out = c.chat_json("s", "u1", LLMAnswer, "t")
+    assert isinstance(out, LLMAnswer) and c.last_provider == "groq"
+    groq_body = calls[-1]
+    assert groq_body["model"] == "qwen/qwen3.8-27b" and groq_body["reasoning_effort"] == "none"
+    assert "think" not in groq_body and not groq_body["messages"][1]["content"].startswith("/no_think")
+    # second failure trips the local breaker; afterwards calls go straight to Groq
+    c.chat_json("s", "u2", LLMAnswer, "t")
+    assert c.active_provider() == "groq" and c.status() == "live"
+    n = len(calls)
+    c.chat_json("s", "u3", LLMAnswer, "t")
+    assert len(calls) == n + 1 and calls[-1]["model"] == "qwen/qwen3.8-27b"
+
+
+def test_client_uses_groq_alone_and_sends_its_key(tmp_path):
+    seen = []
+
+    def route(r: httpx.Request) -> httpx.Response:
+        seen.append((r.url.host, r.headers.get("authorization")))
+        return _ok(GOOD)(r)
+
+    c = LLMClient(LLMCfg(base_url="", groq_api_key="gk"), cache_dir=tmp_path, transport=_llm_transport(route))
+    assert c.active_provider() == "groq"
+    assert isinstance(c.chat_json("s", "u", LLMAnswer, "t"), LLMAnswer)
+    assert seen == [("api.groq.com", "Bearer gk")]
+
+
+def test_client_rule_based_when_both_providers_fail(tmp_path):
+    def boom(r):
+        raise httpx.ConnectError("down")
+
+    c = LLMClient(
+        LLMCfg(base_url="http://127.0.0.1:9/v1", groq_api_key="gk", timeout_s=0.5),
+        cache_dir=tmp_path,
+        transport=_llm_transport(boom),
+    )
+    assert c.chat_json("s", "u1", LLMAnswer, "t") is None
+    assert c.chat_json("s", "u2", LLMAnswer, "t") is None
+    assert c.breaker_open() and c.status() == "rule-based" and c.active_provider() == ""
+
+
+def test_config_hash_never_includes_api_keys():
+    a = Config(llm=LLMCfg(api_key="a", groq_api_key="b"))
+    b = Config(llm=LLMCfg(api_key="x", groq_api_key="y"))
+    assert a.hash() == b.hash()
+
+
 def test_client_http_500_returns_none(tmp_path):
     c = LLMClient(
         LLMCfg(base_url="http://x/v1"), cache_dir=tmp_path, transport=_llm_transport(lambda r: httpx.Response(500, text="err"))

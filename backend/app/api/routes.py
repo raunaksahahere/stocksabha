@@ -128,14 +128,17 @@ def meta():
         "as_of": d.corpus.as_of,
         "synthetic": d.corpus.raw.synthetic,
         "llm_status": d.llm.status(),
-        "llm_model": d.cfg.llm.model,
+        "llm_model": d.cfg.llm.groq_model if d.llm.active_provider() == "groq" else d.cfg.llm.model,
+        "llm_provider": d.llm.active_provider() or "none",
         "n_companies": len(d.corpus.companies()),
         "n_passages": len(d.corpus.passages),
         "n_feed_items": len(d.items),
         "config_hash": d.cfg.hash(),
         "backtest": _bt(bt),
         "models": {
-            "llm": d.cfg.llm.model if d.llm.status() != "rule-based" else "none (rule-based mode)",
+            "llm": {"local": d.cfg.llm.model, "groq": f"{d.cfg.llm.groq_model} (Groq)"}.get(
+                d.llm.active_provider(), "none (rule-based mode)"
+            ),
             "numeric": "L2 logistic (Platt) on z-scored price/fundamental features, shrunk to 50%",
             "retrieval": "BM25 (rank-bm25)",
         },

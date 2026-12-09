@@ -270,7 +270,7 @@ cd backend && ../.venv/bin/python -m pytest -q && ../.venv/bin/python scripts/ru
 cd ../frontend && npm install && npm run dev
 ```
 
-Configuration is through environment variables (see [`.env.example`](.env.example)). With no `LLM_BASE_URL` the desk runs in rule-based mode. `DATA_DIR=data/fixture` switches to the synthetic test dataset; `python scripts/fetch_real_data.py` refreshes the public snapshot.
+Configuration is through environment variables (see [`.env.example`](.env.example)). The LLM is tried in order: the local model at `LLM_BASE_URL` (Ollama or a tunnel), then Groq's hosted Qwen (`GROQ_API_KEY`, model `GROQ_MODEL`, default `qwen/qwen3.8-27b`), then rule-based mode. Each provider has its own circuit breaker, so a laptop that is switched off costs one failed call and then requests go straight to Groq. `DATA_DIR=data/fixture` switches to the synthetic test dataset; `python scripts/fetch_real_data.py` refreshes the public snapshot.
 
 ## Using the app
 
@@ -303,7 +303,7 @@ or set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in the Render dashboard. Qu
 
 ## Deploy
 
-**Backend → Render.** [`render.yaml`](render.yaml) is a Blueprint: *New → Blueprint →* pick this repo. It builds `backend/` and serves `uvicorn app.main:app`, with health check `/health` and region Singapore. In the dashboard, set `LLM_BASE_URL`/`LLM_API_KEY` (optional) and add your Vercel URL to `CORS_ORIGINS`. The free tier sleeps after 15 minutes, so the frontend pings `/health` and shows "waking server".
+**Backend → Render.** [`render.yaml`](render.yaml) is a Blueprint: *New → Blueprint →* pick this repo. It builds `backend/` and serves `uvicorn app.main:app`, with health check `/health` and region Singapore. In the dashboard, set `GROQ_API_KEY` for a hosted model that works when your laptop is off, optionally `LLM_BASE_URL`/`LLM_API_KEY` for the local model, and add your Vercel URL to `CORS_ORIGINS`. The free tier sleeps after 15 minutes, so the frontend pings `/health` and shows "waking server".
 
 **Frontend → Vercel.** *Add New Project →* import the repo, set **Root Directory = `frontend`** (framework auto-detected as Vite), and set the env var `VITE_API_BASE_URL=https://<render-app>.onrender.com`. `frontend/vercel.json` handles SPA routing.
 

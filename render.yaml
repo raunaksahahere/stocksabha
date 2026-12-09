@@ -21,6 +21,10 @@ services:
         sync: false
       - key: LLM_MODEL
         value: qwen3:4b
+      - key: GROQ_API_KEY # hosted fallback when the local model is off; empty => rule-based fallback
+        sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
       - key: ADMIN_KEY # protects POST /admin/llm (hot-swap tunnel URL without redeploy)
         generateValue: true
       - key: CORS_ORIGINS # add the Vercel production URL here
