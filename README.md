@@ -1,41 +1,66 @@
-# promptwaves: Signal in the Noise
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Signal in the Noise: an AI research desk that shows its evidence" width="100%">
+</p>
 
-**An autonomous multi-agent AI research desk for first-time Indian retail investors. It is built to be right, sourced and hard to fool.**
+<p align="center">
+  <a href="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml"><img src="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/tests-97%20passing-3ddc97" alt="97 tests passing">
+  <img src="https://img.shields.io/badge/LLM-optional%20%7C%20qwen3%3A4b%20local-7c3aed" alt="Optional local LLM, qwen3:4b">
+  <img src="https://img.shields.io/badge/cost-%E2%82%B90-3ddc97" alt="Runs at zero cost">
+</p>
 
-> ⚠️ **Educational research, not investment advice. Paper trading only.** This project is not a SEBI-registered research analyst or investment adviser. Forecasts are uncertain probabilities, not promises. No real money, real trades or brokerage connections are involved. See [Risk disclosures](#risk-disclosures).
+<p align="center">
+  <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="#how-each-requirement-is-met"><b>Requirements</b></a> ·
+  <a href="#architecture"><b>Architecture</b></a> ·
+  <a href="#market-shock-round"><b>Market Shock</b></a> ·
+  <a href="#outputs"><b>Outputs</b></a> ·
+  <a href="#evaluation-and-honest-numbers"><b>Evaluation</b></a> ·
+  <a href="#data-sources"><b>Data</b></a> ·
+  <a href="#risk-disclosures"><b>Risk disclosures</b></a>
+</p>
 
-The desk reads an anonymised Indian market dataset: about 50 NSE companies coded like `Company A17`, with prices, filings, results, earnings-call transcripts, macro events and a news/social feed that contains planted rumours. Its agents then do the following:
+---
 
-1. They screen every feed item for manipulation and prompt injection **before** any model sees it.
-2. They research each company: CA/forensic accounting checks, price behaviour, and verified news.
-3. A **bull**, a **bear** and a **risk-skeptic** agent debate, and a **judge** forms the thesis.
-4. The desk commits to a calibrated probability, for example *"about 56 in 100: Company A7 beats the index over the next 4 weeks"*.
-5. Every claim carries a verbatim quote from a dataset passage. Unsupported claims become "insufficient evidence".
-6. It builds a risk-limited **paper** portfolio and stress-tests it.
-7. It explains the result in plain English or **Hindi**, with optional read-aloud.
+**An autonomous multi-agent AI research desk for first-time Indian retail investors. Every claim is cited, manipulation is screened out before any model sees it, and every forecast is a calibrated probability, not a promise.**
+
+> ⚠️ **Educational research, not investment advice. Paper trading only.** This project is not a SEBI-registered research analyst or investment adviser. Forecasts are uncertain probabilities, not promises. No real money, real trades or brokerage connections are involved.
+
+The desk reads an anonymised Indian market dataset (about 50 NSE companies coded like `Company A17`, with prices, filings, results, earnings-call transcripts, macro events, and a news and social feed containing planted rumours). Its agents:
+
+1. screen every feed item for manipulation and prompt injection **before** any model sees it;
+2. research each company: CA-style forensic checks, price behaviour, and verified news;
+3. run a **bull**, **bear** and **risk-skeptic** debate, and a **judge** forms the thesis;
+4. commit to a calibrated probability, for example *"about 56 in 100 that Company A7 beats the index over the next 4 weeks"*;
+5. attach a verbatim quote from a dataset passage to every claim, or say "insufficient evidence";
+6. build a risk-limited **paper** portfolio and stress-test it;
+7. explain the result in plain English or **Hindi**.
 
 Judges can **add any item to the feed and re-run the analysis live** from the *Judge console*.
 
----
+```mermaid
+flowchart LR
+  N[Feed and documents] --> G[Guard<br/>injection · hype · corroboration]
+  G -- quarantined --> L[(Ledger)]
+  G -- accepted --> I[Cited passage index]
+  I --> A[Analysts and debate] --> V[Citation verifier]
+  V --> F[Forecast<br/>probability in 0.38 to 0.62]
+  F --> P[Paper portfolio]
+  F --> E[Explainer EN and हिंदी]
+```
 
-## Contents
-- [How each requirement is met](#how-each-requirement-is-met)
-- [Architecture](#architecture)
-- [Agent roster](#agent-roster)
-- [Market Shock round](#market-shock-round)
-- [Outputs (forecasts and paper portfolio)](#outputs)
-- [Evaluation and honest numbers](#evaluation-and-honest-numbers)
-- [Quick start](#quick-start)
-- [Using the app](#using-the-app)
-- [Data sources](#data-sources)
-- [Running the LLM (local model behind a Cloudflare tunnel)](#running-the-llm)
-- [Deploy: backend on Render, frontend on Vercel](#deploy)
-- [Repository layout](#repository-layout)
-- [Models, tools and AI-assistant disclosure](#models-tools-and-ai-assistant-disclosure)
-- [Limitations](#limitations)
-- [Risk disclosures](#risk-disclosures)
+## Why this desk
 
----
+| | Feature | What it means |
+|:-:|---|---|
+| 🔍 | **Every claim is sourced** | Claims cite a dataset passage. The quote is copied verbatim by code, not written by a model, and it is checked before it is shown. |
+| 🛡️ | **Manipulation is screened first** | Rumours, coordinated hype and prompt injections are held out of the analysis, and each decision is logged to a tamper-evident ledger. |
+| 🎯 | **Calibrated, not bold** | Probabilities stay inside 38–62%, and the desk reports its own backtest, including where it does not beat a coin toss. |
+| 📊 | **Risk-limited paper portfolio** | Position, sector and cash limits, a drawdown breaker, and stress tests. |
+| 🗣️ | **Plain language** | Natural-frequency wording ("56 in 100"), a glossary, and an English and Hindi toggle. |
+| 🔌 | **Runs with or without an LLM** | Every agent has a deterministic fallback, so the committed outputs reproduce exactly without any model. |
 
 ## How each requirement is met
 
@@ -198,7 +223,7 @@ Stress tests (portfolio return): worst_4w_replay: -7.5%, p5_4w_replay: -5.7%, be
 Requirements: Python 3.12, Node 20+ (optional, for the UI).
 
 ```bash
-git clone <this repo> && cd promptwaves
+git clone https://github.com/raunaksahahere/stocksabha && cd stocksabha
 make setup          # venv + backend deps + frontend deps
 make test           # unit tests: guard / citations / forecast / portfolio / agents
 make demo           # regenerates outputs/*.json deterministically (no LLM needed)
@@ -311,3 +336,17 @@ render.yaml        Render blueprint (backend)
 - **Paper trading only.** No real money, real orders or brokerage connections are involved.
 - Probabilities are uncertain estimates. **Past patterns do not guarantee future results, and no returns are promised.** You can lose money investing in equities.
 - Before making any investment decision, consult a SEBI-registered investment adviser and read the company's official filings yourself.
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Run flow, live re-run, LLM usage, deploy topology |
+| [`docs/INTERFACES.md`](docs/INTERFACES.md) | Module contracts between the guard, forecast, portfolio, agents and API layers |
+| [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) | Manipulation and prompt-injection defences, and advice boundaries |
+| [`llm_server/README.md`](llm_server/README.md) | Running the bearer-key proxy and the Cloudflare tunnel |
+| [`render.yaml`](render.yaml) | Render Blueprint for the backend |
+
+## License
+
+MIT. See [LICENSE](LICENSE). This software is for educational research only and is not investment advice.
