@@ -67,6 +67,7 @@ export interface FeedItem {
   company?: string | null;
   headline: string;
   body: string;
+  url?: string | null;
   added_by: "dataset" | "judge";
 }
 
