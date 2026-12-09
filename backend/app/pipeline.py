@@ -150,9 +150,11 @@ class Desk:
 
     def _portfolio(self) -> None:
         from app.portfolio.construct import build_portfolio
+        from app.portfolio.shock import shock_cash_bump
 
         probs = {c: r.probability for c, r in self.state.records.items()}
-        self.state.portfolio = build_portfolio(probs, self.corpus, self.cfg, prev=self.state.portfolio)
+        extra = min(0.10, sum(shock_cash_bump(s) for s in self.state.shocks))
+        self.state.portfolio = build_portfolio(probs, self.corpus, self.cfg, prev=self.state.portfolio, extra_cash=extra)
 
     # ───────────── public API ─────────────
     def run_all(self, use_llm: bool = True, with_backtest: bool = True) -> DeskState:
