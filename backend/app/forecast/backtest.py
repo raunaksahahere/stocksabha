@@ -11,6 +11,7 @@ Protocol:
   reliability table and a date-block bootstrap CI for (model - constant-b) Brier.
 - recommends lam: 0.5 default; 0.3 if IC t < 1; 0 if model Brier >= constant-b Brier.
 """
+
 from __future__ import annotations
 
 import itertools
@@ -105,8 +106,9 @@ def long_rows(P: Panels, idx_positions) -> pd.DataFrame:
     for i in idx_positions:
         t = dates[i]
         y = P.Y.loc[t]
-        df = pd.DataFrame({"i": i, "company": P.px.columns, "S": P.S.loc[t].fillna(0.0).values,
-                           "y": y.values, "fwd": P.fwd.loc[t].values})
+        df = pd.DataFrame(
+            {"i": i, "company": P.px.columns, "S": P.S.loc[t].fillna(0.0).values, "y": y.values, "fwd": P.fwd.loc[t].values}
+        )
         frames.append(df)
     if not frames:
         return pd.DataFrame(columns=["i", "company", "S", "y", "fwd"])
@@ -137,8 +139,9 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
     P = get_panels(corpus, cfg)
     H = cfg.forecast.horizon_days
     lam = cfg.forecast.lam
-    rep = BacktestReport(as_of=corpus.as_of, horizon_days=H, lam_used=lam,
-                         synthetic=bool(getattr(corpus.raw, "synthetic", False)))
+    rep = BacktestReport(
+        as_of=corpus.as_of, horizon_days=H, lam_used=lam, synthetic=bool(getattr(corpus.raw, "synthetic", False))
+    )
     n_dates = len(P.px)
     last_label = n_dates - 1 - H
     origins = []
@@ -161,8 +164,9 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
         te = te.assign(b=b, c=c, p=_predict(te["S"], b, c, lam, cfg), origin=P.px.index[t0])
         preds.append(te)
     caveats = [
-        "Synthetic development fixture: these numbers say nothing about real markets." if rep.synthetic else
-        "Real public price history (about 4 years, 53 large caps): a small sample, so treat every number as noisy.",
+        "Synthetic development fixture: these numbers say nothing about real markets."
+        if rep.synthetic
+        else "Real public price history (about 4 years, 53 large caps): a small sample, so treat every number as noisy.",
         "The sealed evaluation window will differ from this in-sample history.",
         "Brier standard error is about 0.01 at this sample size, larger than any plausible edge (0.001-0.004).",
         "Text tilts from news/filings are NOT backtested (no time-stamped text history); they are capped at +/-0.20 logit.",
@@ -195,8 +199,15 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
     bins = []
     for lo, hi in itertools.pairwise(REL_EDGES):
         g = R[(R["p"] >= lo) & (R["p"] < hi)]
-        bins.append(ReliabilityBin(lo=lo, hi=hi, n=len(g), mean_p=float(g["p"].mean()) if len(g) else None,
-                                   freq=float(g["y"].mean()) if len(g) else None))
+        bins.append(
+            ReliabilityBin(
+                lo=lo,
+                hi=hi,
+                n=len(g),
+                mean_p=float(g["p"].mean()) if len(g) else None,
+                freq=float(g["y"].mean()) if len(g) else None,
+            )
+        )
     rep.reliability = bins
 
     # date-block bootstrap of the Brier difference (model - constant-b)
@@ -216,8 +227,9 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
     if rep.brier_model >= rep.brier_const:
         lam_rec = 0.0
     rep.lam_recommended = lam_rec
-    rep.brier_model_at_recommended = brier(_predict(R["S"], R["b"], R["c"], lam_rec, cfg), R["y"]) if lam_rec != lam \
-        else rep.brier_model
+    rep.brier_model_at_recommended = (
+        brier(_predict(R["S"], R["b"], R["c"], lam_rec, cfg), R["y"]) if lam_rec != lam else rep.brier_model
+    )
     if rep.brier_diff_ci90 and rep.brier_diff_ci90[0] <= 0 <= rep.brier_diff_ci90[1]:
         caveats.append("The 90% bootstrap interval for (model - constant base rate) Brier includes 0: no demonstrated edge.")
     rep.caveats = caveats

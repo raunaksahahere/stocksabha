@@ -4,6 +4,7 @@ The real hackathon dataset format was not known when this was written. Every dat
 (synthetic fixture today, the organisers' dump later) is converted into `RawDataset`
 by an adapter; nothing downstream knows about file formats.
 """
+
 from __future__ import annotations
 
 import json

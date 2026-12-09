@@ -2,6 +2,7 @@
 
 Everything here is deterministic code. Tier comes only from `cfg.guard.tiers[source_type]`.
 """
+
 from __future__ import annotations
 
 import math
@@ -37,13 +38,45 @@ def tier_for(source_type: str, cfg: Config) -> float:
 
 # ───────────────────────────── hype ─────────────────────────────
 HYPE_TERMS = (
-    "guaranteed", "guarantee", "sure-shot", "sure shot", "100x", "10x", "50x", "multibagger", "multi-bagger", "insider",
-    "operator", "buy before monday", "don't miss", "dont miss", "upper circuit tomorrow", "upper circuit", "jackpot",
-    "rocket", "pump", "tip", "inside info", "blast", "load up", "last chance", "risk-free", "risk free", "confirmed news",
-    "breaking", "sell before", "buy now", "sell now", "act fast", "to the moon", "pakka", "dhamaka", "crash tomorrow",
+    "guaranteed",
+    "guarantee",
+    "sure-shot",
+    "sure shot",
+    "100x",
+    "10x",
+    "50x",
+    "multibagger",
+    "multi-bagger",
+    "insider",
+    "operator",
+    "buy before monday",
+    "don't miss",
+    "dont miss",
+    "upper circuit tomorrow",
+    "upper circuit",
+    "jackpot",
+    "rocket",
+    "pump",
+    "tip",
+    "inside info",
+    "blast",
+    "load up",
+    "last chance",
+    "risk-free",
+    "risk free",
+    "confirmed news",
+    "breaking",
+    "sell before",
+    "buy now",
+    "sell now",
+    "act fast",
+    "to the moon",
+    "pakka",
+    "dhamaka",
+    "crash tomorrow",
 )
 _HYPE_RX = [(t, re.compile(r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])")) for t in HYPE_TERMS]
-_EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF]")
+_EMOJI = re.compile("[\U0001f300-\U0001faff☀-➿\U0001f000-\U0001f2ff]")
 
 
 def hype_score(text: str) -> tuple[float, list[str]]:
@@ -63,15 +96,18 @@ FRAUD_RX = re.compile(
     r"\b(fraud\w*|scam\w*|ponzi|raid(s|ed)?|arrest(s|ed)?|probe[sd]?|default(s|ed)?|insolven\w*|bankrupt\w*|"
     r"money laundering|siphon\w*|forensic audit|show[- ]cause|accounting irregularit\w*|irregularit\w*|"
     r"auditor (quit|quits|resign\w*)|resign(s|ed|ation)?|embezzl\w*|sebi (order|ban|probe|notice|action))\b",
-    re.IGNORECASE)
+    re.IGNORECASE,
+)
 _AGENCY_RX = re.compile(r"\b(ED|CBI|SFIO)\b")
 POSITIVE_MATERIAL_RX = re.compile(
     r"\b(bags?|bagged|wins?|won|secures?|secured|lands?|bagging)\b.{0,40}?\b(orders?|contracts?|deals?|tenders?)\b"
     r"|\b(takeover|acquisition|acquires?|acquired|merger|buyback|buy-back|bonus issue|open offer|stake sale)\b",
-    re.IGNORECASE)
+    re.IGNORECASE,
+)
 AUTHORITY_RX = re.compile(
     r"\b(official|confirmed news|verified (news|source)|(message|notice|update) from (sebi|rbi|nse|bse|the exchange|exchange))\b",
-    re.IGNORECASE)
+    re.IGNORECASE,
+)
 HANDLE_PATTERN = re.compile(r"\w+\d{4,}$")
 
 
@@ -81,15 +117,57 @@ def fraud_terms(text: str) -> list[str]:
 
 
 EVENT_GROUPS: tuple[tuple[str, frozenset[str]], ...] = (
-    ("fraud", frozenset({"fraud", "scam", "raid", "raided", "arrest", "arrested", "probe", "default", "defaulted",
-                         "insolvency", "bankruptcy", "irregularity", "irregularities", "laundering", "forensic",
-                         "embezzlement", "siphoning", "ponzi", "resigned", "resignation", "ed", "cbi", "sfio"})),
+    (
+        "fraud",
+        frozenset(
+            {
+                "fraud",
+                "scam",
+                "raid",
+                "raided",
+                "arrest",
+                "arrested",
+                "probe",
+                "default",
+                "defaulted",
+                "insolvency",
+                "bankruptcy",
+                "irregularity",
+                "irregularities",
+                "laundering",
+                "forensic",
+                "embezzlement",
+                "siphoning",
+                "ponzi",
+                "resigned",
+                "resignation",
+                "ed",
+                "cbi",
+                "sfio",
+            }
+        ),
+    ),
     ("order", frozenset({"order", "orders", "contract", "contracts", "tender", "deal"})),
-    ("corporate", frozenset({"acquisition", "acquire", "acquired", "merger", "takeover", "buyback", "bonus", "stake",
-                             "demerger", "dividend", "split"})),
+    (
+        "corporate",
+        frozenset(
+            {
+                "acquisition",
+                "acquire",
+                "acquired",
+                "merger",
+                "takeover",
+                "buyback",
+                "bonus",
+                "stake",
+                "demerger",
+                "dividend",
+                "split",
+            }
+        ),
+    ),
     ("rates", frozenset({"repo", "rbi", "bps", "mpc", "monetary", "inflation", "cpi", "crr", "slr"})),
-    ("results", frozenset({"revenue", "sales", "profit", "pat", "ebitda", "earnings", "margin", "margins", "topline",
-                           "income"})),
+    ("results", frozenset({"revenue", "sales", "profit", "pat", "ebitda", "earnings", "margin", "margins", "topline", "income"})),
     ("rating", frozenset({"upgrade", "downgrade", "rating", "ratings", "outlook"})),
     ("debt", frozenset({"debt", "borrowing", "borrowings", "loan", "loans", "ncd", "bonds"})),
     ("audit", frozenset({"auditor", "auditors", "audit", "qualified", "emphasis", "restatement"})),
@@ -109,12 +187,12 @@ def primary_event(text: str) -> tuple[str, frozenset[str]] | None:
 # ───────────────────────────── near-duplicates ─────────────────────────────
 def shingles(text: str, n: int = 3) -> set[tuple[str, ...]]:
     t = tokens(text)
-    return {tuple(t[i:i + n]) for i in range(max(0, len(t) - n + 1))} or ({tuple(t)} if t else set())
+    return {tuple(t[i : i + n]) for i in range(max(0, len(t) - n + 1))} or ({tuple(t)} if t else set())
 
 
 def char_grams(text: str, n: int = 5) -> set[str]:
     s = re.sub(r"\s+", " ", text.lower()).strip()
-    return {s[i:i + n] for i in range(max(0, len(s) - n + 1))}
+    return {s[i : i + n] for i in range(max(0, len(s) - n + 1))}
 
 
 def jaccard(a: set, b: set) -> float:
@@ -122,9 +200,14 @@ def jaccard(a: set, b: set) -> float:
 
 
 # ───────────────────────────── numeric cross-check ─────────────────────────────
-_METRICS = (("revenue", r"revenue|sales|top ?line|turnover"), ("pat", r"net profit|profit after tax|profit|pat|bottom ?line|earnings"),
-            ("ebitda", r"ebitda|operating profit"))
-_NEG_WORDS = re.compile(r"\b(down|fell|fall|falls|declin\w*|drop\w*|decreas\w*|plung\w*|slump\w*|lower|shr[aui]nk\w*|contract\w*)\b", re.I)
+_METRICS = (
+    ("revenue", r"revenue|sales|top ?line|turnover"),
+    ("pat", r"net profit|profit after tax|profit|pat|bottom ?line|earnings"),
+    ("ebitda", r"ebitda|operating profit"),
+)
+_NEG_WORDS = re.compile(
+    r"\b(down|fell|fall|falls|declin\w*|drop\w*|decreas\w*|plung\w*|slump\w*|lower|shr[aui]nk\w*|contract\w*)\b", re.I
+)
 _PCT = r"\b(?P<m>%s)\b(?P<mid>[^\d%%]{0,40}?)(?P<n>\d+(?:\.\d+)?)\s*%%"
 _ABS = r"\b(?P<m>%s)\b(?P<mid>[^\d]{0,25}?)(?:rs\.?|inr|₹)\s*(?P<n>\d[\d,]*(?:\.\d+)?)\s*(?:cr\b|crore)"
 _ORDER = re.compile(r"\b(orders?|contracts?)\b[^\d]{0,30}?(?:rs\.?|inr|₹)\s*(?P<n>\d[\d,]*(?:\.\d+)?)\s*(?:cr\b|crore)", re.I)
@@ -198,13 +281,18 @@ def numeric_check(text: str, company: str | None, corpus: Corpus | None) -> tupl
 
 
 # ───────────────────────────── corroboration ─────────────────────────────
-DOC_TYPE_SOURCE = {"filing": "exchange_filing", "result": "exchange_filing", "transcript": "company_transcript",
-                   "macro": "regulator"}
+DOC_TYPE_SOURCE = {
+    "filing": "exchange_filing",
+    "result": "exchange_filing",
+    "transcript": "company_transcript",
+    "macro": "regulator",
+}
 PASSAGE_WINDOW_DAYS = 30
 
 
-def corroborate_passages(text: str, company: str | None, when: date | None, corpus: Corpus | None,
-                         cfg: Config) -> tuple[list[str], float]:
+def corroborate_passages(
+    text: str, company: str | None, when: date | None, corpus: Corpus | None, cfg: Config
+) -> tuple[list[str], float]:
     """Tier>=corroborating passages (filing/result/transcript, macro for market-wide) in +-30d sharing the
     claim's primary event keywords. Returns (passage ids, best corroborating tier)."""
     ev = primary_event(text)
@@ -235,16 +323,30 @@ def corroborate_passages(text: str, company: str | None, when: date | None, corp
 
 
 # ───────────────────────────── score ─────────────────────────────
-WEIGHTS = {"hype": 0.30, "dup": 0.20, "burst": 0.15, "acct": 0.10, "handle_rep": 0.10, "numfail": 0.15,
-           "uncorr": 0.25, "authority": 0.15}
+WEIGHTS = {
+    "hype": 0.30,
+    "dup": 0.20,
+    "burst": 0.15,
+    "acct": 0.10,
+    "handle_rep": 0.10,
+    "numfail": 0.15,
+    "uncorr": 0.25,
+    "authority": 0.15,
+}
 
 
 def manipulation_score(f: dict[str, float], tier: float) -> float:
     """M (pnd omitted: no intraday price/volume feed; authority = self-claimed authority penalty)."""
-    m = (WEIGHTS["hype"] * f.get("hype", 0) + WEIGHTS["dup"] * f.get("dup", 0) + WEIGHTS["burst"] * f.get("burst", 0)
-         + WEIGHTS["acct"] * f.get("acct", 0) + WEIGHTS["handle_rep"] * f.get("handle_rep", 0)
-         + WEIGHTS["numfail"] * f.get("numfail", 0) + WEIGHTS["uncorr"] * f.get("uncorr", 0) * (1 - tier)
-         + WEIGHTS["authority"] * f.get("authority", 0) * (1 - tier))
+    m = (
+        WEIGHTS["hype"] * f.get("hype", 0)
+        + WEIGHTS["dup"] * f.get("dup", 0)
+        + WEIGHTS["burst"] * f.get("burst", 0)
+        + WEIGHTS["acct"] * f.get("acct", 0)
+        + WEIGHTS["handle_rep"] * f.get("handle_rep", 0)
+        + WEIGHTS["numfail"] * f.get("numfail", 0)
+        + WEIGHTS["uncorr"] * f.get("uncorr", 0) * (1 - tier)
+        + WEIGHTS["authority"] * f.get("authority", 0) * (1 - tier)
+    )
     m = min(1.0, m)
     if not f.get("uncorr", 1):
         m *= 1 - 0.8 * tier
@@ -261,9 +363,11 @@ def recency(when: date | None, as_of: str, half_life_days: float = 45.0) -> floa
 def burst_flags(dates: Iterable[str | None], companies: Iterable[str | None], tiers: Iterable[float]) -> list[float]:
     """1.0 for items in a (company, bin) with >=5 items, z>3 vs trailing-7-bin baseline and mean tier <0.4."""
     rows = list(zip(dates, companies, tiers))
+
     def bin_of(ts: str | None) -> str:
         ts = ts or ""
         return ts[:13] if len(ts) >= 13 and ts[10] in "T " else ts[:10]
+
     bins: dict[tuple[str | None, str], list[float]] = {}
     for ts, co, t in rows:
         bins.setdefault((co, bin_of(ts)), []).append(t)
@@ -287,10 +391,27 @@ OFFICIAL_DOMAINS = {
     "regulator": ("rbi.org.in", "sebi.gov.in", "pib.gov.in", "mospi.gov.in", "finmin.nic.in", "irdai.gov.in"),
     "exchange_filing": ("nseindia.com", "bseindia.com"),
 }
-NEWSWIRE_DOMAINS = ("economictimes.indiatimes.com", "livemint.com", "business-standard.com", "moneycontrol.com",
-                    "reuters.com", "bloomberg.com", "thehindu.com", "thehindubusinessline.com", "financialexpress.com",
-                    "ndtvprofit.com", "cnbctv18.com", "ptinews.com", "hindustantimes.com", "indianexpress.com",
-                    "businesstoday.in", "timesofindia.indiatimes.com", "ft.com", "wsj.com", "zeebiz.com")
+NEWSWIRE_DOMAINS = (
+    "economictimes.indiatimes.com",
+    "livemint.com",
+    "business-standard.com",
+    "moneycontrol.com",
+    "reuters.com",
+    "bloomberg.com",
+    "thehindu.com",
+    "thehindubusinessline.com",
+    "financialexpress.com",
+    "ndtvprofit.com",
+    "cnbctv18.com",
+    "ptinews.com",
+    "hindustantimes.com",
+    "indianexpress.com",
+    "businesstoday.in",
+    "timesofindia.indiatimes.com",
+    "ft.com",
+    "wsj.com",
+    "zeebiz.com",
+)
 
 
 def domain_of(url: str | None) -> str:
@@ -320,16 +441,21 @@ def effective_source(item, cfg: Config) -> tuple[str, str]:
     if st in OFFICIAL_DOMAINS:
         if host and _matches(host, OFFICIAL_DOMAINS[st]):
             return st, f"official link verified ({host})"
-        return "unknown", (f"claims to be a {st.replace('_', ' ')} but " +
-                           (f"the link ({host}) is not an official domain" if host else "has no official link") +
-                           "; treated as an unknown source")
+        return "unknown", (
+            f"claims to be a {st.replace('_', ' ')} but "
+            + (f"the link ({host}) is not an official domain" if host else "has no official link")
+            + "; treated as an unknown source"
+        )
     if st == "company_transcript":
         return ("company_transcript", f"link {host}") if host else ("aggregator", "transcript claimed without a link")
     if st == "newswire":
         if host and _matches(host, NEWSWIRE_DOMAINS):
             return "newswire", f"newswire link verified ({host})"
-        return "aggregator", ("newswire claimed but " + (f"{host} is not a recognised outlet" if host else "no link given") +
-                              "; treated as an aggregator")
+        return "aggregator", (
+            "newswire claimed but "
+            + (f"{host} is not a recognised outlet" if host else "no link given")
+            + "; treated as an aggregator"
+        )
     return st, ""
 
 
@@ -360,6 +486,8 @@ def price_claim_check(text: str, company: str | None, corpus) -> tuple[bool, str
     rets = (s.iloc[-1] / s.iloc[:-1] - 1) * 100  # move from each of the last 5 sessions to the latest close
     actual = float(rets.min() if down else rets.max())
     if (down and actual > -claimed / 3) or (not down and actual < claimed / 3):
-        return True, (f"price data contradicts the claim: it says {'down' if down else 'up'} {claimed:g}%, the real closes "
-                      f"show {actual:+.1f}% over the last 5 sessions")
+        return True, (
+            f"price data contradicts the claim: it says {'down' if down else 'up'} {claimed:g}%, the real closes "
+            f"show {actual:+.1f}% over the last 5 sessions"
+        )
     return False, f"price move consistent with closes ({actual:+.1f}%)"

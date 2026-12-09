@@ -6,6 +6,7 @@ rule the corpus uses for result documents) is <= corpus.as_of. Rolling windows o
 look backwards; forward labels are NaN wherever t+H is beyond as_of. So nothing
 after T can leak into a feature, a label or a calibration fit.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -19,14 +20,14 @@ from app.core.config import Config
 
 # prior signs for the composite S. 0 => reported but not in S.
 FEATURE_SIGNS: dict[str, int] = {
-    "mom3": +1,     # 3-month momentum skipping the last week
-    "rev1w": +1,    # 1-week reversal (last week's losers tend to bounce)
-    "vol60": -1,    # high-vol names beat the EW mean less often (mechanical skew effect)
-    "d52": +1,      # closeness to 52-week high
-    "eg": +1,       # PAT growth year on year (earnings-surprise proxy)
+    "mom3": +1,  # 3-month momentum skipping the last week
+    "rev1w": +1,  # 1-week reversal (last week's losers tend to bounce)
+    "vol60": -1,  # high-vol names beat the EW mean less often (mechanical skew effect)
+    "d52": +1,  # closeness to 52-week high
+    "eg": +1,  # PAT growth year on year (earnings-surprise proxy)
     "cfo_pat": +1,  # cash conversion (earnings quality)
-    "beta": 0,      # weak/unstable prior: reported only
-    "voltr": 0,     # volume trend: sign ambiguous, reported only
+    "beta": 0,  # weak/unstable prior: reported only
+    "voltr": 0,  # volume trend: sign ambiguous, reported only
 }
 MIN_CS = 5  # minimum names per date for a cross-sectional z-score
 WEIGHT_OVERRIDE: dict[str, float] | None = None  # set by scripts/learn_priors.py for out-of-sample tests
@@ -45,6 +46,8 @@ def composite_weights(keys: list[str]) -> dict[str, float]:
         return {k: float(FEATURE_SIGNS.get(k, 0)) for k in keys}
     mag = float(np.mean([abs(v) for v in learned.values()])) if learned else 1.0
     return {k: float(learned[k]) if k in learned else float(FEATURE_SIGNS.get(k, 0)) * mag for k in keys}
+
+
 PUBLISH_LAG_DAYS = 20
 
 
@@ -99,7 +102,10 @@ def fingerprint(corpus, cfg: Config) -> str:
     r = published_results(corpus)
     h = hashlib.sha256()
     from app.forecast.priors import load_priors
-    h.update(f"{corpus.as_of}|{cfg.forecast.horizon_days}|{cfg.forecast.lam}|{cfg.forecast.prob_floor}|{cfg.forecast.prob_cap}".encode())
+
+    h.update(
+        f"{corpus.as_of}|{cfg.forecast.horizon_days}|{cfg.forecast.lam}|{cfg.forecast.prob_floor}|{cfg.forecast.prob_cap}".encode()
+    )
     h.update(repr((WEIGHT_OVERRIDE, (load_priors() or {}).get("weights"))).encode())
     h.update(pd.util.hash_pandas_object(p.reset_index(drop=True), index=False).values.tobytes())
     if len(r):
@@ -141,8 +147,11 @@ def build_panels(corpus, cfg: Config) -> Panels:
     cols = [c for c in corpus.companies() if c in set(p["company"])]
     px = p.pivot_table(index="date", columns="company", values="close", aggfunc="last").sort_index().reindex(columns=cols)
     px.index = px.index.astype(str)
-    vol = p.pivot_table(index="date", columns="company", values="volume", aggfunc="last").sort_index().reindex(columns=cols) \
-        if "volume" in p.columns else None
+    vol = (
+        p.pivot_table(index="date", columns="company", values="volume", aggfunc="last").sort_index().reindex(columns=cols)
+        if "volume" in p.columns
+        else None
+    )
     ret = px.pct_change(fill_method=None)
     idx_ret = ret.mean(axis=1).fillna(0.0)
     idx = (1 + idx_ret).cumprod()
@@ -175,8 +184,20 @@ def build_panels(corpus, cfg: Config) -> Panels:
     fwd = px.shift(-H) / px - 1
     fwd = fwd.sub(idx.shift(-H) / idx - 1, axis=0)
     Y = (fwd > 0).astype(float).where(fwd.notna())
-    return Panels(as_of=corpus.as_of, horizon=H, px=px, ret=ret, idx=idx, idx_ret=idx_ret, raw=raw, z=z, S=S, fwd=fwd, Y=Y,
-                  fingerprint=fingerprint(corpus, cfg))
+    return Panels(
+        as_of=corpus.as_of,
+        horizon=H,
+        px=px,
+        ret=ret,
+        idx=idx,
+        idx_ret=idx_ret,
+        raw=raw,
+        z=z,
+        S=S,
+        fwd=fwd,
+        Y=Y,
+        fingerprint=fingerprint(corpus, cfg),
+    )
 
 
 _CACHE: dict[str, Panels] = {}

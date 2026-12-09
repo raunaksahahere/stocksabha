@@ -4,6 +4,7 @@ Conventions: returns are simple daily returns; Sharpe is annualised with excess 
 rf/periods per period (rf is an annual parameter; the organiser's definition is unknown, so we
 also report rf=0 where it matters). Max drawdown is reported as a negative number (e.g. -0.083).
 """
+
 from __future__ import annotations
 
 import math
@@ -53,8 +54,8 @@ def ledoit_wolf(returns) -> tuple[np.ndarray, float]:
     F = mu * np.eye(N)
     d2 = float(((S - F) ** 2).sum())
     # b2 = sum_t ||x_t x_t' - S||_F^2 / T^2, vectorised
-    sq = (X ** 2).sum(1)
-    b2 = float((sq ** 2).sum() - 2.0 * np.einsum("ti,ij,tj->", X, S, X) + T * (S ** 2).sum()) / T ** 2
+    sq = (X**2).sum(1)
+    b2 = float((sq**2).sum() - 2.0 * np.einsum("ti,ij,tj->", X, S, X) + T * (S**2).sum()) / T**2
     k = min(b2, d2) / d2 if d2 > 0 else 1.0
     k = float(min(max(k, 0.0), 1.0))
     return k * F + (1 - k) * S, k

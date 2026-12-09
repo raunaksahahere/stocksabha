@@ -6,6 +6,7 @@ translates (hi) the TEMPLATE text — never raw feed text — and its output is 
   * no banned words, * every number is one already in the template,
   * Hindi output is mostly Devanagari. Otherwise the template is returned.
 """
+
 from __future__ import annotations
 
 import json
@@ -21,8 +22,11 @@ from app.core.schemas import ForecastRecord
 I18N_DIR = BACKEND_DIR / "data" / "i18n"
 DISCLAIMER_HI = "शैक्षिक शोध, निवेश सलाह नहीं। केवल पेपर ट्रेडिंग।"
 
-BANNED_EN = re.compile(r"\b(will|won't|guarantee[sd]?|guaranteed|assured|certain(ly)?|sure[- ]shot|buy|buying|sell|"
-                       r"selling|target price|expected return|multibagger)\b", re.I)
+BANNED_EN = re.compile(
+    r"\b(will|won't|guarantee[sd]?|guaranteed|assured|certain(ly)?|sure[- ]shot|buy|buying|sell|"
+    r"selling|target price|expected return|multibagger)\b",
+    re.I,
+)
 BANNED_HI = re.compile(r"गारंटी|पक्का|पक्की|ज़रूर बढ़ेगा|जरूर बढ़ेगा|खरीद|ख़रीद|बेच|निश्चित")
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 _NUM = re.compile(r"\d+(?:[.,]\d+)*")
@@ -91,12 +95,16 @@ def explain(forecast: ForecastRecord, lang: Literal["en", "hi"] = "en", llm=None
     disc = load_templates(lang)["disclaimer"]
     body = template_text(forecast, "en").replace(load_templates("en")["disclaimer"], "").strip()
     if lang == "en":
-        system = ("Rewrite the text for a first-time Indian retail investor in at most 4 short sentences. Keep every "
-                  "number exactly; add no new numbers or facts. Never say will, guaranteed, buy or sell. JSON only.")
+        system = (
+            "Rewrite the text for a first-time Indian retail investor in at most 4 short sentences. Keep every "
+            "number exactly; add no new numbers or facts. Never say will, guaranteed, buy or sell. JSON only."
+        )
     else:
-        system = ("Translate the text into simple spoken Hindi in Devanagari script (आप form, short sentences). Keep "
-                  "numbers as Western digits and keep 'Company A..' codes unchanged. Add no new numbers or facts. Never "
-                  "use गारंटी, पक्का, खरीदें, बेचें. JSON only.")
+        system = (
+            "Translate the text into simple spoken Hindi in Devanagari script (आप form, short sentences). Keep "
+            "numbers as Western digits and keep 'Company A..' codes unchanged. Add no new numbers or facts. Never "
+            "use गारंटी, पक्का, खरीदें, बेचें. JSON only."
+        )
     out = llm.chat_json(system, body, ExplainOut, purpose=f"explain_{lang}")
     if isinstance(out, ExplainOut):
         cand = out.text.replace(disc, "").strip()

@@ -3,6 +3,7 @@
 Loaded once from environment variables before any untrusted text is ingested.
 Nothing in feed/document text can modify these values (invariant tested in guard tests).
 """
+
 from __future__ import annotations
 
 import hashlib

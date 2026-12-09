@@ -4,6 +4,7 @@ Numbers are formatted exactly as downstream claims will cite them (features.fmt_
 citation verifier can match them verbatim. Source is "derived:prices.csv"; passages are
 flagged derived=True when registered.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -75,9 +76,18 @@ def build_price_documents(corpus, cfg: Config | None = None) -> list[Document]:
         text = _text(c, corpus.as_of, P, t)
         if not text:
             continue
-        docs.append(Document(doc_id=doc_id_for(text, c, corpus.as_of, "price_summary"), doc_type="price_summary", company=c,
-                             date=corpus.as_of, title=f"{c} price summary", source="derived:prices.csv",
-                             source_path="derived/prices.csv", text=text))
+        docs.append(
+            Document(
+                doc_id=doc_id_for(text, c, corpus.as_of, "price_summary"),
+                doc_type="price_summary",
+                company=c,
+                date=corpus.as_of,
+                title=f"{c} price summary",
+                source="derived:prices.csv",
+                source_path="derived/prices.csv",
+                text=text,
+            )
+        )
     return docs
 
 

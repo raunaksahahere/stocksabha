@@ -43,16 +43,27 @@ def encode(tok, row, max_len):
     return torch.tensor(ids), torch.tensor(labels[: len(ids)])
 
 
+# Set by main() when the vocabulary table lives on the CPU (fp16 model too large for the GPU).
+CPU_VOCAB: dict = {}
+
+
 def lm_loss(model, ids, lab):
     """Next-token loss on the response only, computing vocabulary logits just where labels exist.
 
     A full forward pass would materialise (sequence x 152k vocabulary) logits; on a 4 GB GPU that alone
     overflows. The prompt positions carry no loss, so we run the transformer body, keep the hidden states
-    at labelled positions and apply the LM head to those rows only."""
+    at labelled positions and apply the LM head to those rows only. On small GPUs the tied embedding /
+    LM-head matrix (152k x 2048) stays on the CPU in fp32 and only the transformer layers sit on the GPU."""
     causal_lm = model.get_base_model()
-    hidden = causal_lm.model(input_ids=ids[None]).last_hidden_state[0, :-1]
     target = lab[1:]
     keep = target != -100
+    if CPU_VOCAB:
+        w = CPU_VOCAB["weight"]  # (vocab, hidden) fp32 on CPU, frozen
+        emb = torch.nn.functional.embedding(ids.cpu(), w).to("cuda", torch.float16).requires_grad_(True)
+        hidden = causal_lm.model(inputs_embeds=emb[None]).last_hidden_state[0, :-1]
+        logits = hidden[keep].float().cpu() @ w.T
+        return torch.nn.functional.cross_entropy(logits, target[keep].cpu())
+    hidden = causal_lm.model(input_ids=ids[None]).last_hidden_state[0, :-1]
     logits = causal_lm.lm_head(hidden[keep]).float()
     return torch.nn.functional.cross_entropy(logits, target[keep])
 
@@ -60,12 +71,18 @@ def lm_loss(model, ids, lab):
 @torch.no_grad()
 def eval_loss(model, data):
     model.eval()
-    tot, n = 0.0, 0
+    tot, n, bad = 0.0, 0, 0
     for ids, lab in data:
         with torch.autocast("cuda", dtype=torch.float16):
-            tot += float(lm_loss(model, ids.cuda(), lab.cuda()))
-        n += 1
+            v = float(lm_loss(model, ids.cuda(), lab.cuda()))
+        if math.isfinite(v):
+            tot += v
+            n += 1
+        else:
+            bad += 1  # fp16 activation overflow on this example
     model.train()
+    if bad:
+        print(f"  ({bad} of {len(data)} held-out examples overflowed in fp16 and were not averaged)", flush=True)
     return tot / max(n, 1)
 
 
@@ -75,7 +92,7 @@ def main() -> None:
     ap.add_argument("--data", default=str(HERE / "seat_voice.jsonl"))
     ap.add_argument("--out", default=str(HERE / "out" / "adapter"))
     ap.add_argument("--epochs", type=float, default=2.0)
-    ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--max-len", type=int, default=768)
     ap.add_argument("--accum", type=int, default=8)
     ap.add_argument("--no-4bit", action="store_true")
@@ -97,11 +114,18 @@ def main() -> None:
                                        bnb_4bit_use_double_quant=True)
         except Exception as e:
             print("4-bit unavailable, using fp16:", e, flush=True)
-    model = AutoModelForCausalLM.from_pretrained(a.base, torch_dtype=torch.float16, quantization_config=quant,
-                                                 device_map={"": 0}, low_cpu_mem_usage=True)
+    vram = torch.cuda.get_device_properties(0).total_memory / 2**30
+    split = quant is None and vram < 6  # fp16 weights (~4.1 GB) do not fit: keep the vocabulary table on the CPU
     if quant is not None:
+        model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.float16, quantization_config=quant,
+                                                     device_map={"": 0}, low_cpu_mem_usage=True)
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    elif split:
+        print(f"{vram:.1f} GiB GPU: transformer layers on the GPU, 152k-token embedding/LM head on the CPU", flush=True)
+        model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.float16, low_cpu_mem_usage=True)
+        model.gradient_checkpointing_enable()
     else:
+        model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.float16, device_map={"": 0}, low_cpu_mem_usage=True)
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()
     model.config.use_cache = False
@@ -111,6 +135,13 @@ def main() -> None:
     for p in model.parameters():  # LoRA weights in fp32 for stable fp16 training
         if p.requires_grad:
             p.data = p.data.float()
+    if split:
+        body = model.get_base_model().model
+        for part in (body.layers, body.norm, body.rotary_emb):
+            part.to("cuda")
+        CPU_VOCAB["weight"] = body.embed_tokens.weight.detach().float()  # tied with lm_head in Qwen3-1.7B
+        body.embed_tokens.weight.data = torch.empty(0, dtype=torch.float16)  # free the fp16 CPU copy
+        print(f"GPU memory after placement: {torch.cuda.memory_allocated() / 2**30:.2f} GiB", flush=True)
     model.print_trainable_parameters()
 
     tr_rows, te_rows = load_rows(Path(a.data))
@@ -125,7 +156,7 @@ def main() -> None:
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 10) * max(0.05, 1 - s / steps))
     scaler = torch.amp.GradScaler("cuda")
     model.train()
-    t0, step, run = time.time(), 0, 0.0
+    t0, step, run, run_n, skipped = time.time(), 0, 0.0, 0, 0
     order = []
     while len(order) < steps * a.accum:
         idx = list(range(len(tr)))
@@ -135,8 +166,12 @@ def main() -> None:
         ids, lab = tr[i]
         with torch.autocast("cuda", dtype=torch.float16):
             loss = lm_loss(model, ids.cuda(), lab.cuda()) / a.accum
-        scaler.scale(loss).backward()
-        run += float(loss)
+        if not torch.isfinite(loss):
+            skipped += 1  # fp16 overflow: never backpropagate a non-finite loss into the adapter
+        else:
+            scaler.scale(loss).backward()
+            run += float(loss) * a.accum
+            run_n += 1
         if (k + 1) % a.accum == 0:
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
@@ -146,9 +181,9 @@ def main() -> None:
             sched.step()
             step += 1
             if step % 5 == 0 or step == steps:
-                print(f"step {step}/{steps} loss {run / 5 if step % 5 == 0 else run:.4f} "
+                print(f"step {step}/{steps} loss {run / max(run_n, 1):.4f} skipped {skipped} "
                       f"mem {torch.cuda.max_memory_allocated() / 2**30:.2f} GiB {time.time() - t0:.0f}s", flush=True)
-                run = 0.0
+                run, run_n = 0.0, 0
     after = eval_loss(model, te)
     print(f"held-out loss after: {after:.4f} (before {before:.4f})", flush=True)
     Path(a.out).mkdir(parents=True, exist_ok=True)
@@ -156,7 +191,7 @@ def main() -> None:
     tok.save_pretrained(a.out)
     (Path(a.out) / "train_report.json").write_text(json.dumps(
         {"base": a.base, "train": len(tr), "held_out": len(te), "loss_before": before, "loss_after": after, "steps": steps,
-         "epochs": a.epochs, "lr": a.lr, "four_bit": quant is not None, "seconds": round(time.time() - t0)}, indent=2))
+         "epochs": a.epochs, "lr": a.lr, "four_bit": quant is not None, "skipped_nonfinite": skipped, "cpu_vocab": bool(CPU_VOCAB), "seconds": round(time.time() - t0)}, indent=2))
     print("saved", a.out)
 
 

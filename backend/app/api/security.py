@@ -3,6 +3,7 @@
 There are no user accounts by design: the desk is a public, read-mostly demo with paper trading only.
 What needs protecting is availability (LLM-backed routes are slow and costly) and the browser context.
 """
+
 from __future__ import annotations
 
 import os
@@ -22,7 +23,8 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "no-referrer",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
     "Cross-Origin-Opener-Policy": "same-origin",
-    "Cross-Origin-Resource-Policy": "cross-origin",  # the SPA on another origin reads this JSON API
+    "Cross-Origin-Resource-Policy": "cross-origin",
+    "Cache-Control": "no-store",  # research output changes on every re-run; never serve a stale forecast  # the SPA on another origin reads this JSON API
     # The API serves JSON only; the interactive docs page needs its CDN assets.
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
 }
@@ -98,6 +100,9 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             length = request.headers.get("content-length")
             if length and (not length.isdigit() or int(length) > MAX_BODY_BYTES):
                 return self._headers(JSONResponse({"detail": "request body too large"}, status_code=413), request)
+            ctype = request.headers.get("content-type", "").split(";")[0].strip().lower()
+            if request.method == "POST" and length not in (None, "0") and ctype != "application/json":
+                return self._headers(JSONResponse({"detail": "request body must be application/json"}, status_code=415), request)
             wait = self.limiter.check(client_id(request), request.method, request.url.path)
             if wait > 0:
                 resp = JSONResponse({"detail": "rate limit exceeded, try again shortly"}, status_code=429)

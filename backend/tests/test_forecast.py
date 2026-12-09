@@ -1,4 +1,5 @@
 """Forecast track: probability bounds, no lookahead, Brier, tilt caps, price passages, backtest."""
+
 from __future__ import annotations
 
 import itertools
@@ -57,8 +58,13 @@ def test_probabilities_within_floor_and_cap(bases, cfg):
 def test_probability_bounds_extreme_inputs(cfg):
     rng = np.random.default_rng(0)
     for _ in range(500):
-        b = BaseForecast(company="Company A1", base_logit=float(rng.normal(0, 5)), signal=float(rng.normal(0, 50)),
-                         signal_confidence=float(rng.uniform()), features={"lam": float(rng.uniform(0, 1))})
+        b = BaseForecast(
+            company="Company A1",
+            base_logit=float(rng.normal(0, 5)),
+            signal=float(rng.normal(0, 50)),
+            signal_confidence=float(rng.uniform()),
+            features={"lam": float(rng.uniform(0, 1))},
+        )
         p = final_probability(b, float(rng.normal(0, 3)), cfg)
         assert cfg.forecast.prob_floor <= p <= cfg.forecast.prob_cap
     b = BaseForecast(company="Company A1", base_logit=float("nan"), signal=float("nan"), features={"lam": 0.5})
@@ -177,8 +183,15 @@ def test_lam_follows_backtest(corpus, cfg, bases):
 
 # ───────────── tilt ─────────────
 def _ev(i, pol="positive", mag="high", cred=1.0, src=None):
-    return Evidence(evidence_id=f"E{i}", company="Company A1", source_item=src, polarity=pol, magnitude=mag, credibility=cred,
-                    claim=Claim(claim_id=f"C{i}", text="x"))
+    return Evidence(
+        evidence_id=f"E{i}",
+        company="Company A1",
+        source_item=src,
+        polarity=pol,
+        magnitude=mag,
+        credibility=cred,
+        claim=Claim(claim_id=f"C{i}", text="x"),
+    )
 
 
 def test_tilt_single_items(cfg):
@@ -221,9 +234,12 @@ def test_price_documents_and_register(cfg):
     assert len(docs) == 50
     d = docs[0]
     assert d.doc_type == "price_summary" and d.source == "derived:prices.csv" and d.date == c.as_of
-    assert re.search(r"price summary as of \d{4}-\d{2}-\d{2}: 20-day return -?\d+\.\d%, 60-day return -?\d+\.\d%, "
-                     r"60-day volatility \d+\.\d% annualised, (?:\d+\.\d% below its 52-week high|at its 52-week high), "
-                     r"20-day return versus equal-weight index -?\d+\.\d percentage points\.", d.text)
+    assert re.search(
+        r"price summary as of \d{4}-\d{2}-\d{2}: 20-day return -?\d+\.\d%, 60-day return -?\d+\.\d%, "
+        r"60-day volatility \d+\.\d% annualised, (?:\d+\.\d% below its 52-week high|at its 52-week high), "
+        r"20-day return versus equal-weight index -?\d+\.\d percentage points\.",
+        d.text,
+    )
     ps = register(c, cfg)
     assert ps and all(p.derived and p.doc_type == "price_summary" for p in ps)
     hits = c.retrieve("price summary 20-day return volatility", "Company A7", k=3, doc_types=["price_summary"])

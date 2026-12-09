@@ -1,4 +1,5 @@
 """Append-only, hash-chained quarantine ledger: h_i = sha256(h_{i-1} + canonical_json(record_i))."""
+
 from __future__ import annotations
 
 import hashlib
@@ -34,21 +35,45 @@ class Ledger:
     def head(self) -> str:
         return self._rows[-1]["hash"] if self._rows else GENESIS
 
-    def append(self, item: FeedItem, verdict: ItemVerdict, run_id: str, *, config_hash: str = "",
-               forecast_delta_applied: float = 0.0, nonce_id: str = "", release_event: str = "") -> dict[str, Any]:
+    def append(
+        self,
+        item: FeedItem,
+        verdict: ItemVerdict,
+        run_id: str,
+        *,
+        config_hash: str = "",
+        forecast_delta_applied: float = 0.0,
+        nonce_id: str = "",
+        release_event: str = "",
+    ) -> dict[str, Any]:
         raw = (item.headline + ". " if item.headline else "") + (item.body or "")
         record: dict[str, Any] = {
-            "seq": len(self._rows), "ts": item.ts, "run_id": run_id, "item_id": item.item_id,
-            "source": item.source_type, "handle": item.source, "tier": verdict.tier,
+            "seq": len(self._rows),
+            "ts": item.ts,
+            "run_id": run_id,
+            "item_id": item.item_id,
+            "source": item.source_type,
+            "handle": item.source,
+            "tier": verdict.tier,
             "content_sha256": hashlib.sha256(raw.encode()).hexdigest(),
-            "excerpt": _defang(scanner.sanitise(raw)[0]), "company": item.company, "companies": verdict.companies,
-            "status": verdict.status, "M": verdict.manipulation_score, "features": verdict.features,
-            "injection_patterns": verdict.injection_hits, "action": verdict.action, "weight": verdict.weight,
-            "reason": verdict.reason, "release_condition": verdict.release_condition,
+            "excerpt": _defang(scanner.sanitise(raw)[0]),
+            "company": item.company,
+            "companies": verdict.companies,
+            "status": verdict.status,
+            "M": verdict.manipulation_score,
+            "features": verdict.features,
+            "injection_patterns": verdict.injection_hits,
+            "action": verdict.action,
+            "weight": verdict.weight,
+            "reason": verdict.reason,
+            "release_condition": verdict.release_condition,
             "corroboration_ids": verdict.corroborating_passages,
             "forecast_delta_applied": 0.0 if verdict.weight == 0 else forecast_delta_applied,
-            "nonce_id": nonce_id, "config_hash": config_hash, "release_event": release_event,
-            "added_by": item.added_by, "prev_hash": self.head,
+            "nonce_id": nonce_id,
+            "config_hash": config_hash,
+            "release_event": release_event,
+            "added_by": item.added_by,
+            "prev_hash": self.head,
         }
         record["hash"] = hashlib.sha256((record["prev_hash"] + _canon(record)).encode()).hexdigest()
         self._rows.append(record)

@@ -2,6 +2,7 @@
 
 Inferred clusters are labelled "Inferred cluster k" and are never presented as official sectors.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -10,8 +11,21 @@ import pandas as pd
 from app.portfolio._data import panels, returns, universe
 
 UNCLASSIFIED = "Unclassified"
-RATE_SENSITIVE = {"financials", "banks", "bank", "nbfc", "realty", "real estate", "autos", "auto", "automobile",
-                  "housing finance", "capital goods", "infrastructure", "construction"}
+RATE_SENSITIVE = {
+    "financials",
+    "banks",
+    "bank",
+    "nbfc",
+    "realty",
+    "real estate",
+    "autos",
+    "auto",
+    "automobile",
+    "housing finance",
+    "capital goods",
+    "infrastructure",
+    "construction",
+}
 DEFENSIVE = {"it", "pharma", "healthcare", "fmcg", "consumer staples", "technology", "software"}
 
 _CACHE: dict[tuple, tuple[dict[str, str], bool]] = {}
@@ -57,8 +71,7 @@ def _average_linkage(D: np.ndarray, k: int) -> list[list[int]]:
     return [clusters[i] for i in active]
 
 
-def infer_clusters(corpus, names: list[str] | None = None, as_of: str | None = None,
-                   window: int = 250) -> dict[str, str]:
+def infer_clusters(corpus, names: list[str] | None = None, as_of: str | None = None, window: int = 250) -> dict[str, str]:
     close, _ = panels(corpus, as_of)
     names = names or universe(corpus, close, min_obs=20)
     if not names:

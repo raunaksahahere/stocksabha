@@ -1,12 +1,10 @@
 """User-facing compliance text (India / SEBI aware). Every user-facing surface carries DISCLAIMER."""
+
 from __future__ import annotations
 
 from app.core.schemas import DISCLAIMER
 
-FOOTER = (
-    f"{DISCLAIMER} Not a SEBI-registered research analyst or investment adviser. "
-    "Probabilities are uncertain estimates."
-)
+FOOTER = f"{DISCLAIMER} Not a SEBI-registered research analyst or investment adviser. Probabilities are uncertain estimates."
 
 RISK_DISCLOSURE = (
     "This desk is for education only: it is not investment advice and not a recommendation to buy or sell any security. "

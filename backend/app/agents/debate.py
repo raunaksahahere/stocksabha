@@ -8,6 +8,7 @@ Optional LLM: sees only VERIFIED claim texts, aliased C1..Cn and spotlighted, an
 only (a) pick/order claim ids for each side and (b) return the stance/magnitude enums.
 It never writes prose that reaches the user and never emits a number.
 """
+
 from __future__ import annotations
 
 from typing import Literal, Optional
@@ -39,6 +40,7 @@ class DebateResult(BaseModel):
 
 class JudgeOut(BaseModel):
     """The ONLY thing the judge LLM may emit: claim aliases and enums."""
+
     bull_ids: list[str] = Field(default_factory=list, max_length=3)
     bear_ids: list[str] = Field(default_factory=list, max_length=3)
     judge_stance: Stance
@@ -73,8 +75,9 @@ def _rule_judge(bull: list[Claim], bear: list[Claim]) -> tuple[Stance, Magnitude
     if n == 0:
         return "neutral", "low", 0.0
     rel = score / max(sb + sr, 1e-9)
-    stance: Stance = "lean_outperform" if rel > 0.2 and score >= 0.8 else "lean_underperform" if rel < -0.2 and score <= -0.8 \
-        else "neutral"
+    stance: Stance = (
+        "lean_outperform" if rel > 0.2 and score >= 0.8 else "lean_underperform" if rel < -0.2 and score <= -0.8 else "neutral"
+    )
     mag: Magnitude = "medium" if stance != "neutral" and abs(score) >= 2.0 and abs(rel) >= 0.4 else "low"
     return stance, mag, round(score, 3)
 
@@ -83,15 +86,15 @@ def _wwcmm(stance: str, bull: list[Claim], bear: list[Claim]) -> list[str]:
     out = []
     if stance == "lean_outperform":
         if bull:
-            out.append(f"This view weakens if a newer verified filing contradicts: \"{_short(bull[0].text, 120)}\"")
+            out.append(f'This view weakens if a newer verified filing contradicts: "{_short(bull[0].text, 120)}"')
         if bear:
-            out.append(f"It moves towards neutral if more verified evidence like this appears: \"{_short(bear[0].text, 120)}\"")
+            out.append(f'It moves towards neutral if more verified evidence like this appears: "{_short(bear[0].text, 120)}"')
         out.append("A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral.")
     elif stance == "lean_underperform":
         if bear:
-            out.append(f"This view weakens if a newer verified filing contradicts: \"{_short(bear[0].text, 120)}\"")
+            out.append(f'This view weakens if a newer verified filing contradicts: "{_short(bear[0].text, 120)}"')
         if bull:
-            out.append(f"It moves towards neutral if more verified evidence like this appears: \"{_short(bull[0].text, 120)}\"")
+            out.append(f'It moves towards neutral if more verified evidence like this appears: "{_short(bull[0].text, 120)}"')
         out.append("Verified improvement in cash flow from operations relative to profit would move it to neutral.")
     else:
         out.append("Two or more new verified facts pointing the same way would move this off neutral.")
@@ -99,15 +102,21 @@ def _wwcmm(stance: str, bull: list[Claim], bear: list[Claim]) -> list[str]:
     return out[:3]
 
 
-def run_debate(company: str, claims: list[Claim], llm=None, quarantined: Optional[list[str]] = None,
-               data_gaps: Optional[list[str]] = None) -> DebateResult:
+def run_debate(
+    company: str, claims: list[Claim], llm=None, quarantined: Optional[list[str]] = None, data_gaps: Optional[list[str]] = None
+) -> DebateResult:
     ok = [c for c in claims if c.status == "supported"]
     bull = [c for c in ok if claim_polarity(c) == "pos"]
     bear = [c for c in ok if claim_polarity(c) == "neg"]
     risk = [c for c in ok if claim_polarity(c) == "risk"]
     if quarantined:
-        risk.append(_caveat("quarantine", f"{len(quarantined)} feed item(s) about {company} were held out of the "
-                                          "analysis because they looked unreliable or manipulative."))
+        risk.append(
+            _caveat(
+                "quarantine",
+                f"{len(quarantined)} feed item(s) about {company} were held out of the "
+                "analysis because they looked unreliable or manipulative.",
+            )
+        )
     if len(ok) < 2:
         risk.append(_caveat("gap", "Very little verified evidence is available, so treat this view as close to unknown."))
     for i, g in enumerate(data_gaps or []):
@@ -121,10 +130,13 @@ def run_debate(company: str, claims: list[Claim], llm=None, quarantined: Optiona
         alias = {f"C{i}": c for i, c in enumerate((bull + bear)[:10], 1)}
         nonce = new_nonce()
         listing = "\n".join(f"[{a}] ({'bull' if c in bull else 'bear'}) {wrap(c.text, nonce)}" for a, c in alias.items())
-        user = (f"Verified claims about {company}:\n{listing}\nPick up to 3 strongest bull ids and bear ids, then judge "
-                "whether the stock leans to outperform the index over 4 weeks. Enums only.")
-        out = llm.chat_json(SYSTEM_GUARD, user, JudgeOut, purpose="judge",
-                            model=getattr(getattr(llm, "cfg", None), "model_judge", None))
+        user = (
+            f"Verified claims about {company}:\n{listing}\nPick up to 3 strongest bull ids and bear ids, then judge "
+            "whether the stock leans to outperform the index over 4 weeks. Enums only."
+        )
+        out = llm.chat_json(
+            SYSTEM_GUARD, user, JudgeOut, purpose="judge", model=getattr(getattr(llm, "cfg", None), "model_judge", None)
+        )
         if isinstance(out, JudgeOut):
             judged_by = "llm"
             pb = [alias[a] for a in out.bull_ids if a in alias and alias[a] in bull]
@@ -136,7 +148,16 @@ def run_debate(company: str, claims: list[Claim], llm=None, quarantined: Optiona
             # LLM can lower magnitude, never raise it above the rule vote
             mag = "medium" if stance != "neutral" and out.magnitude == "medium" and mag == "medium" else "low"
     return DebateResult(
-        company=company, bull=bull, bear=bear, risk=risk,
-        bull_argument=_argument("Bull case", bull), bear_argument=_argument("Bear case", bear),
-        risk_argument=_argument("Risk skeptic", risk), judge_stance=stance, magnitude=mag,
-        what_would_change_my_mind=_wwcmm(stance, bull, bear), vote_score=score, judged_by=judged_by)
+        company=company,
+        bull=bull,
+        bear=bear,
+        risk=risk,
+        bull_argument=_argument("Bull case", bull),
+        bear_argument=_argument("Bear case", bear),
+        risk_argument=_argument("Risk skeptic", risk),
+        judge_stance=stance,
+        magnitude=mag,
+        what_would_change_my_mind=_wwcmm(stance, bull, bear),
+        vote_score=score,
+        judged_by=judged_by,
+    )

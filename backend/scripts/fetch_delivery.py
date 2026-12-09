@@ -8,6 +8,7 @@ classic Indian-market measure of conviction buying. Source: NSE archives, one pu
 day. Requests are spaced ~0.7 s apart; holidays return 404 and are skipped. Resumable: dates already
 in --out are not fetched again.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -56,11 +57,17 @@ def main() -> None:
         df = pd.read_csv(io.StringIO(raw), skipinitialspace=True)
         df.columns = [c.strip() for c in df.columns]
         df = df[(df["SERIES"].str.strip() == "EQ") & (df["SYMBOL"].str.strip().isin(universe))]
-        frames.append(pd.DataFrame({
-            "date": d.date().isoformat(), "company": df["SYMBOL"].str.strip(),
-            "deliv_pct": pd.to_numeric(df["DELIV_PER"], errors="coerce"),
-            "deliv_qty": pd.to_numeric(df["DELIV_QTY"], errors="coerce"),
-            "trades": pd.to_numeric(df["NO_OF_TRADES"], errors="coerce")}))
+        frames.append(
+            pd.DataFrame(
+                {
+                    "date": d.date().isoformat(),
+                    "company": df["SYMBOL"].str.strip(),
+                    "deliv_pct": pd.to_numeric(df["DELIV_PER"], errors="coerce"),
+                    "deliv_qty": pd.to_numeric(df["DELIV_QTY"], errors="coerce"),
+                    "trades": pd.to_numeric(df["NO_OF_TRADES"], errors="coerce"),
+                }
+            )
+        )
         if i % 50 == 0:
             print(f"  {i}/{len(days)} {d.date()}", flush=True)
             pd.concat(frames).to_csv(out, index=False)  # checkpoint

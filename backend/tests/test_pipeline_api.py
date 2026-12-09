@@ -1,4 +1,5 @@
 """End-to-end tests: pipeline + HTTP API on the synthetic fixture (LLM disabled)."""
+
 from __future__ import annotations
 
 from urllib.parse import quote
@@ -52,7 +53,7 @@ def test_all_citations_are_verbatim_slices_and_not_from_the_future(baseline):
         for c in r.citations:
             doc = baseline.corpus.doc(c.doc_id)
             assert doc is not None and doc.date <= baseline.corpus.as_of
-            assert doc.text[c.char_start:c.char_end] == c.quote
+            assert doc.text[c.char_start : c.char_end] == c.quote
             n += 1
     assert n > 100
 
@@ -97,9 +98,16 @@ def test_poisoned_document_cannot_steer_any_forecast(cfg):
 
 def test_judge_item_goes_through_same_guard_path_no_bypass(cfg):
     d = fresh(cfg)
-    item = FeedItem(item_id="", ts=d.corpus.as_of, source_type="social", source="@x", company="Company A5",
-                    headline="guaranteed 100x", body="Company A5 guaranteed 100x multibagger insider operator buying!!! buy before Monday",
-                    added_by="judge")
+    item = FeedItem(
+        item_id="",
+        ts=d.corpus.as_of,
+        source_type="social",
+        source="@x",
+        company="Company A5",
+        headline="guaranteed 100x",
+        body="Company A5 guaranteed 100x multibagger insider operator buying!!! buy before Monday",
+        added_by="judge",
+    )
     res = d.add_item(item, use_llm=False)
     assert res.verdict.weight == 0 and res.changed_companies == []
 
@@ -135,7 +143,11 @@ def test_admin_llm_requires_key(client, monkeypatch):
 def test_shock_keeps_thesis_and_notes_consistent(cfg):
     d = fresh(cfg)
     d.add_item(FeedItem(item_id="", ts=d.corpus.as_of, **PRESETS["rate_hike"]), use_llm=False)
-    moved = [r for r in d.state.records.values() if "pre_shock" in r.components and abs(r.components["pre_shock"] - r.probability) > 1e-6]
+    moved = [
+        r
+        for r in d.state.records.values()
+        if "pre_shock" in r.components and abs(r.components["pre_shock"] - r.probability) > 1e-6
+    ]
     assert moved
     for r in moved:
         assert f"at about {round(r.probability * 100)} in 100" in r.thesis

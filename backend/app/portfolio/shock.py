@@ -4,6 +4,7 @@ Update rule per affected company: p' = sigmoid(logit(p) + clip(s_i * 0.4 * sever
 then |p' - p| <= 0.10 and p' within [prob_floor, prob_cap]. s_i in [-1, 1] is a sensitivity
 from sector / beta / leverage; the desk keeps updates small because the model is weak.
 """
+
 from __future__ import annotations
 
 import math
@@ -17,8 +18,22 @@ from app.portfolio.sectors import high_beta_cluster, is_defensive, is_rate_sensi
 
 MAX_DP = 0.10
 MAX_DLOGIT = 0.4
-_POSITIVE_WORDS = ("boost", "positive", "windfall", "upgrade", "approval", "approved", "beat", "tailwind", "relief",
-                   "stimulus", "tax cut", "rally", "wins", "order win")
+_POSITIVE_WORDS = (
+    "boost",
+    "positive",
+    "windfall",
+    "upgrade",
+    "approval",
+    "approved",
+    "beat",
+    "tailwind",
+    "relief",
+    "stimulus",
+    "tax cut",
+    "rally",
+    "wins",
+    "order win",
+)
 
 
 def _logit(p: float) -> float:
@@ -100,7 +115,10 @@ def sensitivities(shock: ShockEvent, corpus, cfg) -> dict[str, tuple[float, str]
         beta = _betas(corpus)
         for c in companies:
             b = beta.get(c, 1.0)
-            out[c] = (float(np.clip(b / 1.5, 0.0, 1.0)), f"its beta to the market is {b:.2f}, so it tends to fall {'more' if b > 1 else 'less'} than the market")
+            out[c] = (
+                float(np.clip(b / 1.5, 0.0, 1.0)),
+                f"its beta to the market is {b:.2f}, so it tends to fall {'more' if b > 1 else 'less'} than the market",
+            )
     else:  # sector_shock / company_event
         secs = {s.strip().lower() for s in shock.sectors}
         tgt = set(shock.companies)
@@ -120,8 +138,10 @@ def apply_shock(probs: dict[str, float], shock: ShockEvent, corpus, cfg) -> tupl
         # forecasts are RELATIVE to an equal-weight index of these same stocks, so a market-wide shock
         # cannot lower everyone: centre the sensitivities so the more exposed names move against the rest
         mu = float(np.mean([v[0] for v in sens.values()]))
-        sens = {c: (v[0] - mu, v[1] if v[0] >= mu else v[1] + ", so it should hold up better than the average stock")
-                for c, v in sens.items()}
+        sens = {
+            c: (v[0] - mu, v[1] if v[0] >= mu else v[1] + ", so it should hold up better than the average stock")
+            for c, v in sens.items()
+        }
     new = dict(probs)
     reasons: dict[str, str] = {}
     cause = shock.description.strip() or shock.kind.replace("_", " ")
@@ -139,8 +159,10 @@ def apply_shock(probs: dict[str, float], shock: ShockEvent, corpus, cfg) -> tupl
             continue
         new[c] = q
         verb = "lowered" if q < p else "raised"
-        reasons[c] = (f"Shock: \"{cause}\". {c}: {why}, so the desk {verb} its probability of beating the index "
-                      f"from {p * 100:.0f}% to {q * 100:.0f}% (bounded update, at most 10 points).")
+        reasons[c] = (
+            f'Shock: "{cause}". {c}: {why}, so the desk {verb} its probability of beating the index '
+            f"from {p * 100:.0f}% to {q * 100:.0f}% (bounded update, at most 10 points)."
+        )
     return new, reasons
 
 
@@ -160,8 +182,11 @@ def diff_portfolios(old: Portfolio, new: Portfolio, reasons: dict[str, str]) -> 
         r = reasons.get(c)
         if not r:
             if new.cash_weight - old.cash_weight > 0.005:
-                r = (f"Trimmed pro rata as cash rose from {old.cash_weight * 100:.0f}% to {new.cash_weight * 100:.0f}%."
-                     if nw < ow else "Rebalanced to keep sector and single-name limits after other changes.")
+                r = (
+                    f"Trimmed pro rata as cash rose from {old.cash_weight * 100:.0f}% to {new.cash_weight * 100:.0f}%."
+                    if nw < ow
+                    else "Rebalanced to keep sector and single-name limits after other changes."
+                )
             else:
                 r = "Rebalanced to keep sector, single-name and turnover limits after other positions changed."
         diffs.append(TradeDiff(company=c, old_weight=ow, new_weight=nw, reason=r))

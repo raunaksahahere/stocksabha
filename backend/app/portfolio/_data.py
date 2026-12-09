@@ -1,4 +1,5 @@
 """Price panels for the portfolio track. Everything is sliced to dates <= corpus.as_of (no lookahead)."""
+
 from __future__ import annotations
 
 import numpy as np

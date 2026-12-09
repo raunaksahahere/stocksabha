@@ -6,6 +6,7 @@ The probability is NEVER produced by an LLM:
 The thesis is composed only of verified claim texts plus the probability phrased as a
 natural frequency ("about 56 in 100").
 """
+
 from __future__ import annotations
 
 import math
@@ -59,8 +60,9 @@ def _fallback_tilt(evidence: list[Evidence], cfg: Config) -> float:
         if ev.claim.status != "supported" or ev.polarity == "neutral":
             continue
         s = 1.0 if ev.polarity == "positive" else -1.0
-        tot += s * min(cfg.forecast.per_item_tilt_cap_logit, _MAGW[ev.magnitude] * ev.credibility
-                       * cfg.forecast.per_item_tilt_cap_logit)
+        tot += s * min(
+            cfg.forecast.per_item_tilt_cap_logit, _MAGW[ev.magnitude] * ev.credibility * cfg.forecast.per_item_tilt_cap_logit
+        )
     cap = cfg.forecast.text_tilt_cap_logit
     return max(-cap, min(cap, tot))
 
@@ -68,6 +70,7 @@ def _fallback_tilt(evidence: list[Evidence], cfg: Config) -> float:
 def final_probability(base: BaseForecast, tilt: float, cfg: Config) -> float:
     try:
         from app.forecast.engine import final_probability as fp
+
         p = float(fp(base, tilt, cfg))
     except Exception:
         p = _fallback_final(base, tilt, cfg)
@@ -77,6 +80,7 @@ def final_probability(base: BaseForecast, tilt: float, cfg: Config) -> float:
 def evidence_tilt(evidence: list[Evidence], cfg: Config) -> float:
     try:
         from app.forecast.tilt import evidence_tilt as et
+
         t = float(et(evidence, cfg))
     except Exception:
         t = _fallback_tilt(evidence, cfg)
@@ -106,15 +110,23 @@ def _union_citations(claims: list[Claim]) -> list[Citation]:
 
 def _q(t: str, n: int = 160) -> str:
     t = t.strip()
-    return "\"" + (t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…") + "\""
+    return '"' + (t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…") + '"'
 
 
 LEAN = {"outperform": "lean: mild positive", "underperform": "lean: mild negative", "neutral": "lean: neutral"}
 
 
-def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicReport], evidence: list[Evidence],
-                 debate: Optional[DebateResult], corpus, cfg: Config, llm=None,
-                 excluded: Optional[list[str]] = None) -> ForecastRecord:
+def build_record(
+    company: str,
+    base: BaseForecast,
+    forensic: Optional[ForensicReport],
+    evidence: list[Evidence],
+    debate: Optional[DebateResult],
+    corpus,
+    cfg: Config,
+    llm=None,
+    excluded: Optional[list[str]] = None,
+) -> ForecastRecord:
     ev = [e for e in evidence if e.company == company]
     debate = debate or DebateResult(company=company)
     supported = [c for c in debate.bull + debate.bear + debate.risk if c.status == "supported"]
@@ -129,12 +141,16 @@ def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicRe
     weeks = max(1, round(cfg.forecast.horizon_days / 5))
     p100 = round(p * 100)
     if insufficient:
-        thesis = (f"Not enough verified evidence to form a view on {company}. The numeric model alone puts the chance "
-                  f"that it beats the index over the next {weeks} weeks at about {p100} in 100. Treat this as close to "
-                  f"unknown.")
+        thesis = (
+            f"Not enough verified evidence to form a view on {company}. The numeric model alone puts the chance "
+            f"that it beats the index over the next {weeks} weeks at about {p100} in 100. Treat this as close to "
+            f"unknown."
+        )
     else:
-        parts = [f"Over the next {weeks} weeks, the desk puts the chance that {company} beats the index at about "
-                 f"{p100} in 100 ({LEAN[direction]})."]
+        parts = [
+            f"Over the next {weeks} weeks, the desk puts the chance that {company} beats the index at about "
+            f"{p100} in 100 ({LEAN[direction]})."
+        ]
         used: set[str] = set()
 
         def readable(c: Claim) -> bool:
@@ -148,6 +164,7 @@ def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicRe
                     used.add(c.text)
                     out.append(_q(c.text))
             return out
+
         pro, con = pick(debate.bull), pick(debate.bear)
         if pro:
             parts.append("Verified points for: " + "; ".join(pro) + ".")
@@ -160,11 +177,27 @@ def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicRe
     if insufficient:
         notes = "Abstain: fewer than 2 verified facts back any view. " + notes
     return ForecastRecord(
-        company=company, horizon_days=cfg.forecast.horizon_days, direction=direction, probability=round(p, 4),
-        confidence_label=conf, thesis=thesis, bull_case=debate.bull, bear_case=debate.bear, risk_notes=debate.risk,
+        company=company,
+        horizon_days=cfg.forecast.horizon_days,
+        direction=direction,
+        probability=round(p, 4),
+        confidence_label=conf,
+        thesis=thesis,
+        bull_case=debate.bull,
+        bear_case=debate.bear,
+        risk_notes=debate.risk,
         citations=_union_citations(debate.bull + debate.bear + debate.risk),
-        excluded_evidence=list(excluded or []), what_would_change_my_mind=debate.what_would_change_my_mind,
-        confidence_notes=notes, quality_score=forensic.quality_score if forensic else None,
-        components={"base_rate": base.base_logit, "signal": base.signal, "text_tilt": round(tilt, 4),
-                    "evidence_tilt": round(et, 4), "judge_tilt": round(jt, 4), "p_model": round(p_model, 4)},
-        insufficient_evidence=insufficient)
+        excluded_evidence=list(excluded or []),
+        what_would_change_my_mind=debate.what_would_change_my_mind,
+        confidence_notes=notes,
+        quality_score=forensic.quality_score if forensic else None,
+        components={
+            "base_rate": base.base_logit,
+            "signal": base.signal,
+            "text_tilt": round(tilt, 4),
+            "evidence_tilt": round(et, 4),
+            "judge_tilt": round(jt, 4),
+            "p_model": round(p_model, 4),
+        },
+        insufficient_evidence=insufficient,
+    )

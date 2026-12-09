@@ -6,6 +6,7 @@ field means changing it for everyone, so keep edits additive.
 Company IDs are anonymised dataset codes such as "Company A17". Nothing in this
 codebase tries to map them to real companies or dates.
 """
+
 from __future__ import annotations
 
 from typing import Literal, Optional
@@ -86,9 +87,7 @@ class LLMAnswer(BaseModel):
 
 
 # ───────────────────────────── feed & manipulation ─────────────────────────────
-SourceType = Literal[
-    "exchange_filing", "regulator", "company_transcript", "newswire", "aggregator", "social", "unknown"
-]
+SourceType = Literal["exchange_filing", "regulator", "company_transcript", "newswire", "aggregator", "social", "unknown"]
 
 
 class FeedItem(BaseModel):
@@ -214,16 +213,20 @@ class ShockEvent(BaseModel):
 
 class BaseForecast(BaseModel):
     """Numeric-model output for one company BEFORE any text tilt."""
+
     company: str
     base_logit: float  # logit of shrunk base rate b
     signal: float  # composite z-score S (prior-signed features)
     signal_confidence: float = Field(ge=0.0, le=1.0, default=0.5)  # c
     features: dict[str, float] = Field(default_factory=dict)
-    feature_notes: list[str] = Field(default_factory=list)  # plain-language drivers (derived, uncited numbers live in derived passages)
+    feature_notes: list[str] = Field(
+        default_factory=list
+    )  # plain-language drivers (derived, uncited numbers live in derived passages)
 
 
 class Finding(BaseModel):
     """A CA/forensic-lens finding. Every number in `text` must appear in the cited passages."""
+
     item_id: str  # checklist id e.g. "CFO_PAT"
     company: str
     metric: str
@@ -249,6 +252,7 @@ Stance = Literal["lean_outperform", "neutral", "lean_underperform", "abstain"]
 
 class SabhaMember(BaseModel):
     """An AI persona modelled on a real investment-committee position. Personas are fictional."""
+
     member_id: str
     title: str  # real-life position, e.g. "Chief Risk Officer"
     persona: str  # fictional display name

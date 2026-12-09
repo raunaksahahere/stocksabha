@@ -1,4 +1,5 @@
 """Portfolio track: limit table, breaker, no-lookahead, metrics, shocks, stress, walk-forward."""
+
 from __future__ import annotations
 
 import dataclasses
@@ -103,15 +104,24 @@ def test_sector_cap_binds_and_residual_is_redistributed():
     assert ss["Big"] <= cfg.portfolio.max_sector + TOL
     assert all(v <= cfg.portfolio.max_sector + TOL for v in ss.values())
     assert p.limit_checks["sector"] and p.limit_checks["single_name"]
-    assert p.cash_weight <= max(cfg.portfolio.cash_max, p.constraints.get("stress_cash", 0.0)) + TOL  # residual went to other sectors, not all to cash
+    assert (
+        p.cash_weight <= max(cfg.portfolio.cash_max, p.constraints.get("stress_cash", 0.0)) + TOL
+    )  # residual went to other sectors, not all to cash
 
 
 def test_limit_checker_flags_each_breach(cfg):
     def port(ws, cash, sectors=None):
         sectors = sectors or [f"S{i}" for i in range(len(ws))]
-        return Portfolio(as_of="2025-01-01", cash_weight=cash, constraints={},
-                         positions=[PortfolioPosition(company=f"C{i}", weight=w, benchmark_weight=0.1, sector=s)
-                                    for i, (w, s) in enumerate(zip(ws, sectors))])
+        return Portfolio(
+            as_of="2025-01-01",
+            cash_weight=cash,
+            constraints={},
+            positions=[
+                PortfolioPosition(company=f"C{i}", weight=w, benchmark_weight=0.1, sector=s)
+                for i, (w, s) in enumerate(zip(ws, sectors))
+            ],
+        )
+
     ok = port([0.09] * 10, 0.10)
     assert all(check_limits(ok, cfg).values())
     assert not check_limits(port([0.12] + [0.0875] * 8, 0.18), cfg)["single_name"]
@@ -269,8 +279,14 @@ def test_diff_sorted_and_explained(corpus, cfg):
 def test_stress_table_finite(corpus, cfg):
     p = build_portfolio(_probs(corpus.companies()), corpus, cfg)
     s = run_stress(p, corpus, cfg)
-    for k in ("worst_4w_replay", "market_-10pct", "market_-20pct", "sector_-15pct_largest", "rate_hike_proxy",
-              "liquidity_max_days_to_exit"):
+    for k in (
+        "worst_4w_replay",
+        "market_-10pct",
+        "market_-20pct",
+        "sector_-15pct_largest",
+        "rate_hike_proxy",
+        "liquidity_max_days_to_exit",
+    ):
         assert math.isfinite(s[k]), k
     assert s["market_-20pct"] < s["market_-10pct"] < 0
     assert s["rate_hike_proxy"] < 0 and s["worst_4w_replay"] <= s["p5_4w_replay"]
@@ -289,8 +305,12 @@ def test_walk_forward(corpus, cfg):
 def test_stress_budget_scales_book_into_cash(corpus, cfg):
     tight = _with_pc(cfg, stress_budget=-0.05)
     p = build_portfolio(_probs(corpus.companies()), corpus, tight)
-    worst = min(v for k, v in p.stress.items() if k in ("worst_4w_replay", "market_-10pct", "market_-20pct",
-                                                        "sector_-15pct_largest", "rate_hike_proxy", "gap_top3_5sigma"))
+    worst = min(
+        v
+        for k, v in p.stress.items()
+        if k
+        in ("worst_4w_replay", "market_-10pct", "market_-20pct", "sector_-15pct_largest", "rate_hike_proxy", "gap_top3_5sigma")
+    )
     assert worst >= -0.05 - 1e-9
     assert p.constraints["stress_scaled_by"] < 1.0 and p.limit_checks["stress_budget"] and p.limit_checks["cash_band"]
     assert abs(sum(x.weight for x in p.positions) + p.cash_weight - 1) < 1e-9

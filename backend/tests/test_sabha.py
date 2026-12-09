@@ -1,4 +1,5 @@
 """The StockSabha council: roster, rules of evidence, compliance gate, votes, API stream."""
+
 from __future__ import annotations
 
 import json
@@ -29,7 +30,11 @@ def client(desk):
 
 
 def _claim(cid, text="Revenue rose 10%.", status="supported"):
-    cit = [Citation(doc_id="D-x", passage_id="D-x#p-0000", quote=text, char_start=0, char_end=len(text))] if status == "supported" else []
+    cit = (
+        [Citation(doc_id="D-x", passage_id="D-x#p-0000", quote=text, char_start=0, char_end=len(text))]
+        if status == "supported"
+        else []
+    )
     return Claim(claim_id=cid, text=text, kind="inference", status=status, citations=cit)
 
 
@@ -88,6 +93,7 @@ def test_resolution_drives_judge_tilt_but_probability_stays_banded(desk):
 
 def test_tally_rules():
     from app.core.schemas import Vote
+
     mk = lambda st, w=1.0, cv="low": Vote(member_id="x", stance=st, weight=w, conviction=cv)  # noqa: E731
     _, st, mag, _ = Sabha.tally([mk("lean_outperform")] * 4 + [mk("neutral")])
     assert st == "lean_outperform" and mag == "medium"
@@ -99,8 +105,11 @@ def test_tally_rules():
 
 def test_compliance_redacts_advice_language():
     sab = Sabha("X", "2025-01-01", [_claim("fund:pos:GROWTH")], None, 0.5)
-    sp, notes = sab._comply(Speech(member_id="analyst", stage="statement", text="Strong quarter, buy before results. Target price soon.",
-                                   citations=[]))
+    sp, notes = sab._comply(
+        Speech(
+            member_id="analyst", stage="statement", text="Strong quarter, buy before results. Target price soon.", citations=[]
+        )
+    )
     assert "[redacted]" in sp.text and not ADVICE.search(sp.text.replace("[redacted]", ""))
     assert notes
 

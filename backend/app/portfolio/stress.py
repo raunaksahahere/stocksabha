@@ -2,6 +2,7 @@
 
 Every value is a portfolio return (negative = loss) except the liquidity/beta entries.
 """
+
 from __future__ import annotations
 
 import numpy as np

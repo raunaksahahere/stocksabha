@@ -6,6 +6,7 @@ with as_of = t), builds the portfolio with the same construction code used live,
 
 Honest caveats are returned with the numbers: in-sample window, few 4-week periods, wide error bars.
 """
+
 from __future__ import annotations
 
 import copy
@@ -46,8 +47,9 @@ def _stats(r: np.ndarray, rf: float) -> dict[str, float]:
     }
 
 
-def walk_forward(corpus, cfg, prob_fn=None, rf: float | None = None, step: int = STEP,
-                 cost_bps: float = COST_BPS, t0: int | None = None) -> dict:
+def walk_forward(
+    corpus, cfg, prob_fn=None, rf: float | None = None, step: int = STEP, cost_bps: float = COST_BPS, t0: int | None = None
+) -> dict:
     rf = cfg.portfolio.risk_free if rf is None else rf
     source = "custom" if prob_fn is not None else "momentum proxy"
     prob_fn = prob_fn or (lambda view: momentum_probs(view, cfg))
@@ -124,8 +126,13 @@ def walk_forward(corpus, cfg, prob_fn=None, rf: float | None = None, step: int =
     act = sr - br
     te = float(act.std(ddof=1) * np.sqrt(M.TD)) if act.size > 1 else 0.0
     return {
-        "start": dates[t0], "end": dates[-1], "n_days": int(sr.size), "n_rebalances": n_reb, "rebalance_every_days": step,
-        "rf": rf, "cost_bps": cost_bps,
+        "start": dates[t0],
+        "end": dates[-1],
+        "n_days": int(sr.size),
+        "n_rebalances": n_reb,
+        "rebalance_every_days": step,
+        "rf": rf,
+        "cost_bps": cost_bps,
         "strategy": _stats(sr, rf) | {"avg_turnover": float(np.mean(turnovers)) if turnovers else 0.0},
         "benchmark_equal_weight": _stats(br, rf),
         "benchmark_ew_10pct_cash": _stats(bc, rf),

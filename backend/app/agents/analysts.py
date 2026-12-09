@@ -6,6 +6,7 @@ citation gates) or a verbatim sentence fragment of a cited passage. No LLM neede
 Claim-id convention (read by debate.py): "<agent>:<pol>:<suffix>" where pol is
 pos | neg | neu | risk.
 """
+
 from __future__ import annotations
 
 import re
@@ -49,8 +50,7 @@ def fundamentals(company: str, forensic: ForensicReport, corpus, as_of: Optional
         if f.severity >= 4 and pol == "neu":
             pol = "risk"
         cid = f"fund:{pol}:{f.item_id}"
-        c = verify_claim(f.text, f.passage_ids, corpus, _as_of(corpus, as_of), company, claim_id=cid,
-                         kind="inference")
+        c = verify_claim(f.text, f.passage_ids, corpus, _as_of(corpus, as_of), company, claim_id=cid, kind="inference")
         if c.status != "supported":
             # fall back to verbatim facts from the cited passages (table cells or a sentence)
             for pid in f.passage_ids:
@@ -86,8 +86,11 @@ def _clause_pol(clause: str) -> Optional[str]:
 
 def technical(company: str, base: BaseForecast, corpus, as_of: Optional[str] = None) -> list[Claim]:
     """Claims templated from the derived price_summary passage: '<company> <verbatim clause>'."""
-    ps = [p for p in corpus.passages.values()
-          if p.company == company and p.doc_type == "price_summary" and p.date <= _as_of(corpus, as_of)]
+    ps = [
+        p
+        for p in corpus.passages.values()
+        if p.company == company and p.doc_type == "price_summary" and p.date <= _as_of(corpus, as_of)
+    ]
     ps.sort(key=lambda p: (p.date, p.passage_id), reverse=True)
     out: list[Claim] = []
     for p in ps[:1]:
@@ -97,8 +100,14 @@ def technical(company: str, base: BaseForecast, corpus, as_of: Optional[str] = N
                 pol = _clause_pol(clause)
                 if pol is None or len(clause) < 8:
                     continue
-                c = verify_claim(f"{company} {clause}", [p.passage_id], corpus, _as_of(corpus, as_of), company,
-                                 claim_id=f"tech:{pol}:{p.passage_id.split('#')[-1]}-{k}-{j}")
+                c = verify_claim(
+                    f"{company} {clause}",
+                    [p.passage_id],
+                    corpus,
+                    _as_of(corpus, as_of),
+                    company,
+                    claim_id=f"tech:{pol}:{p.passage_id.split('#')[-1]}-{k}-{j}",
+                )
                 if c.status == "supported":
                     out.append(c)
     return out[:4]
@@ -126,13 +135,21 @@ def macro(company: str, sector: str, corpus, as_of: Optional[str] = None, k: int
 
     t = _as_of(corpus, as_of)
     q = f"RBI repo rate policy inflation market {sector}"
-    ps = [p for p in corpus.retrieve(q, company, k=20, doc_types=["macro", "news"], include_macro=True)
-          if p.company is None]
+    ps = [p for p in corpus.retrieve(q, company, k=20, doc_types=["macro", "news"], include_macro=True) if p.company is None]
+
     def _trust(p) -> int:
         d = corpus.docs.get(p.doc_id)
         src = ((d.source if d else "") or "").lower()
-        return 2 if p.doc_type == "macro" or "reserve bank" in src else 1 if any(
-            k in src for k in ("times", "mint", "standard", "reuters", "bloomberg", "hindu", "express", "ndtv", "cnbc", "dd news")) else 0
+        return (
+            2
+            if p.doc_type == "macro" or "reserve bank" in src
+            else 1
+            if any(
+                k in src
+                for k in ("times", "mint", "standard", "reuters", "bloomberg", "hindu", "express", "ndtv", "cnbc", "dd news")
+            )
+            else 0
+        )
 
     ps.sort(key=lambda p: (bool(_RATE.search(p.text)), _trust(p), p.date), reverse=True)
     out: list[Claim] = []
@@ -147,7 +164,9 @@ def macro(company: str, sector: str, corpus, as_of: Optional[str] = None, k: int
                 pol = "neg" if sens else ("neu" if is_defensive(sector) else "risk")
             elif _CUT.search(frag):
                 pol = "pos" if sens else "neu"
-        c = verify_claim(frag, [p.passage_id], corpus, t, company, claim_id=f"macro:{pol}:{p.passage_id.split('#')[-1]}-{len(out)}")
+        c = verify_claim(
+            frag, [p.passage_id], corpus, t, company, claim_id=f"macro:{pol}:{p.passage_id.split('#')[-1]}-{len(out)}"
+        )
         if c.status == "supported" and all(c.text != o.text for o in out):
             out.append(c)
         if len(out) >= k:
@@ -165,8 +184,13 @@ def events(company: str, corpus, as_of: Optional[str] = None, horizon_days: int 
 
     t = _as_of(corpus, as_of)
     out: list[Claim] = []
-    docs = [d for d in corpus.docs.values() if d.company == company and d.date <= t and
-            d.title.endswith((": results calendar", ": dividends", ": analyst ratings summary"))]
+    docs = [
+        d
+        for d in corpus.docs.values()
+        if d.company == company
+        and d.date <= t
+        and d.title.endswith((": results calendar", ": dividends", ": analyst ratings summary"))
+    ]
     for d in docs:
         ps = [p for p in corpus.passages.values() if p.doc_id == d.doc_id]
         if not ps:

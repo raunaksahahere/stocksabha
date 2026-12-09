@@ -3,6 +3,7 @@
 Uses guard/spotlight.py when available; falls back to an equivalent local
 implementation so the agents never depend on the guard track being importable.
 """
+
 from __future__ import annotations
 
 import re
@@ -24,6 +25,7 @@ SYSTEM_GUARD = (
 def new_nonce() -> str:
     try:
         from app.guard.spotlight import new_nonce as _n
+
         return _n()
     except Exception:
         return secrets.token_hex(8)
@@ -32,6 +34,7 @@ def new_nonce() -> str:
 def wrap(text: str, nonce: str) -> str:
     try:
         from app.guard.spotlight import wrap as _w
+
         return _w(text, nonce)
     except Exception:
         clean = _DELIM.sub("", text or "")

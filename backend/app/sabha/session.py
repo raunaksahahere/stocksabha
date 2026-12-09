@@ -19,6 +19,7 @@ Two voices:
     must pass; otherwise the templated statement is used. Votes stay code-computed in both modes,
     so a live session can never move a forecast.
 """
+
 from __future__ import annotations
 
 import re
@@ -44,13 +45,20 @@ from app.sabha.members import BY_ID, ROSTER, lens
 
 SPEAKING_ORDER = ["analyst", "ca", "technical", "macro", "news", "cro", "pm"]
 _LEAN_OF: dict[str, Stance] = {"outperform": "lean_outperform", "underperform": "lean_underperform", "neutral": "neutral"}
-STANCE_LABEL = {"lean_outperform": "lean to outperform", "lean_underperform": "lean to underperform",
-                "neutral": "stay neutral", "abstain": "abstain"}
+STANCE_LABEL = {
+    "lean_outperform": "lean to outperform",
+    "lean_underperform": "lean to underperform",
+    "neutral": "stay neutral",
+    "abstain": "abstain",
+}
 _SIGN = {"lean_outperform": 1, "lean_underperform": -1, "neutral": 0}
 
 # SEBI-style red lines for anything shown to a retail user
-ADVICE = re.compile(r"\b(buy|sell|accumulate|book profits?|target price|stop[- ]loss|guarantee[ds]?|sure[- ]shot|multibagger|"
-                    r"risk[- ]free|assured returns?|can'?t lose|will (?:definitely|surely) (?:rise|go up|fall))\b", re.I)
+ADVICE = re.compile(
+    r"\b(buy|sell|accumulate|book profits?|target price|stop[- ]loss|guarantee[ds]?|sure[- ]shot|multibagger|"
+    r"risk[- ]free|assured returns?|can'?t lose|will (?:definitely|surely) (?:rise|go up|fall))\b",
+    re.I,
+)
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
@@ -79,29 +87,47 @@ def _score(claims: list[Claim]) -> float:
 
 class SeatVoice(BaseModel):
     """The ONLY thing a seat's LLM may emit."""
+
     statement: str = Field(max_length=420)
     claim_ids: list[str] = Field(default_factory=list, max_length=3)
 
 
 class Sabha:
-    def __init__(self, company: str, as_of: str, claims: list[Claim], base: Optional[BaseForecast], base_p: float,
-                 sector: str = "", name: str = "", quarantined: Optional[Sequence[tuple[str, str]]] = None,
-                 caveats: Optional[list[Claim]] = None):
+    def __init__(
+        self,
+        company: str,
+        as_of: str,
+        claims: list[Claim],
+        base: Optional[BaseForecast],
+        base_p: float,
+        sector: str = "",
+        name: str = "",
+        quarantined: Optional[Sequence[tuple[str, str]]] = None,
+        caveats: Optional[list[Claim]] = None,
+    ):
         self.company, self.as_of, self.sector, self.name = company, as_of, sector, name
         self.claims = [c for c in claims if c.status == "supported"] + list(caveats or [])
         self.base, self.base_p = base, base_p
         self.quarantined = quarantined or []  # (item_id, guard status)
+
         # readable sentences before raw table-row facts
         def _readable(c: Claim) -> int:
             return 1 if (" | " in c.text or "results (period ending" in c.text) else 0
+
         self.by_member = {m: sorted([c for c in self.claims if lens(m, c)], key=_readable) for m in SPEAKING_ORDER}
         self.session = SabhaSession(
-            session_id=uuid.uuid4().hex[:10], company=company, as_of=as_of, members=ROSTER,
-            agenda=[f"Evidence review: {self.label()} as of {as_of}",
-                    "Rebuttals between the strongest bull and bear seats",
-                    "Compliance review of every statement",
-                    "Vote on the 4-week view relative to the equal-weight index",
-                    "Resolution (the probability comes from the quant model, not the vote)"])
+            session_id=uuid.uuid4().hex[:10],
+            company=company,
+            as_of=as_of,
+            members=ROSTER,
+            agenda=[
+                f"Evidence review: {self.label()} as of {as_of}",
+                "Rebuttals between the strongest bull and bear seats",
+                "Compliance review of every statement",
+                "Vote on the 4-week view relative to the equal-weight index",
+                "Resolution (the probability comes from the quant model, not the vote)",
+            ],
+        )
 
     def label(self) -> str:
         bits = [self.company]
@@ -119,40 +145,75 @@ class Sabha:
         if m == "pm":
             p, b = self.base_p, self._b()
             lean = self._member_stance("pm")[0]
-            size = ("an overweight position, still inside the caps" if lean == "lean_outperform" else
-                    "no position" if lean == "lean_underperform" else "at most a small position")
-            text = (f"The quant model puts the chance of beating the index over 4 weeks at {p:.0%}, against a historical "
-                    f"base rate of {b:.0%}. On paper I would hold {size}: 10% single-name cap, 30% sector cap, 5–20% cash.")
+            size = (
+                "an overweight position, still inside the caps"
+                if lean == "lean_outperform"
+                else "no position"
+                if lean == "lean_underperform"
+                else "at most a small position"
+            )
+            text = (
+                f"The quant model puts the chance of beating the index over 4 weeks at {p:.0%}, against a historical "
+                f"base rate of {b:.0%}. On paper I would hold {size}: 10% single-name cap, 30% sector cap, 5–20% cash."
+            )
             return Speech(member_id=m, stage="statement", text=text, stance=self._member_stance(m)[0])
         if m == "news":
             extra = ""
             if self.quarantined:
                 from collections import Counter
+
                 cnt = Counter(st for _, st in self.quarantined)
                 parts = ", ".join(f"{n} {st.replace('_', ' ')}" for st, n in cnt.most_common())
-                extra = (f" The guard held back {len(self.quarantined)} item(s) about this company ({parts}); "
-                         "none of it is admissible here.")
+                extra = (
+                    f" The guard held back {len(self.quarantined)} item(s) about this company ({parts}); "
+                    "none of it is admissible here."
+                )
             body = f"Verified news flow: {pts}" if verified else "No verified company news in the window."
-            return Speech(member_id=m, stage="statement", text=body + extra, claim_ids=[c.claim_id for c in verified[:3]],
-                          citations=_cites(verified[:3]), stance=self._member_stance(m)[0])
+            return Speech(
+                member_id=m,
+                stage="statement",
+                text=body + extra,
+                claim_ids=[c.claim_id for c in verified[:3]],
+                citations=_cites(verified[:3]),
+                stance=self._member_stance(m)[0],
+            )
         if m == "cro":
             caveats = [c for c in cl if c.status != "supported"]
             body = f"What could go wrong: {pts}" if verified else "No measured risk flag stands out in the price data."
             if caveats:
                 body += " " + " ".join(_short(c.text, 150) for c in caveats[:2])
-            return Speech(member_id=m, stage="statement", text=body, claim_ids=[c.claim_id for c in verified[:3]],
-                          citations=_cites(verified[:3]), stance=self._member_stance(m)[0])
+            return Speech(
+                member_id=m,
+                stage="statement",
+                text=body,
+                claim_ids=[c.claim_id for c in verified[:3]],
+                citations=_cites(verified[:3]),
+                stance=self._member_stance(m)[0],
+            )
         if not verified:
-            empty = {"analyst": "The published results give me nothing verifiable to add today.",
-                     "ca": "I find no forensic red flag in the filings I can verify.",
-                     "technical": "No price signal clears my threshold.",
-                     "macro": "No market-wide development in the record touches this name directly."}
-            return Speech(member_id=m, stage="statement", text=empty.get(m, "Nothing verifiable to add.") + " I abstain.",
-                          stance="abstain")
-        opener = {"analyst": "On the business itself:", "ca": "On earnings quality and governance, the books show:",
-                  "technical": "The price record shows:", "macro": "From the macro desk:"}[m]
-        return Speech(member_id=m, stage="statement", text=f"{opener} {pts}", claim_ids=[c.claim_id for c in verified[:3]],
-                      citations=_cites(verified[:3]), stance=self._member_stance(m)[0])
+            empty = {
+                "analyst": "The published results give me nothing verifiable to add today.",
+                "ca": "I find no forensic red flag in the filings I can verify.",
+                "technical": "No price signal clears my threshold.",
+                "macro": "No market-wide development in the record touches this name directly.",
+            }
+            return Speech(
+                member_id=m, stage="statement", text=empty.get(m, "Nothing verifiable to add.") + " I abstain.", stance="abstain"
+            )
+        opener = {
+            "analyst": "On the business itself:",
+            "ca": "On earnings quality and governance, the books show:",
+            "technical": "The price record shows:",
+            "macro": "From the macro desk:",
+        }[m]
+        return Speech(
+            member_id=m,
+            stage="statement",
+            text=f"{opener} {pts}",
+            claim_ids=[c.claim_id for c in verified[:3]],
+            citations=_cites(verified[:3]),
+            stance=self._member_stance(m)[0],
+        )
 
     def _b(self) -> float:
         from app.agents.forecaster import base_rate
@@ -184,8 +245,11 @@ class Sabha:
         return st, conv, f"{pos} supportive vs {neg} adverse verified point(s)"
 
     def _rebuttals(self, statements: dict[str, Speech]) -> list[Speech]:
-        scored = [(m, _score([c for c in self.by_member[m] if c.status == "supported"])) for m in SPEAKING_ORDER
-                  if m not in ("pm", "cro")]
+        scored = [
+            (m, _score([c for c in self.by_member[m] if c.status == "supported"]))
+            for m in SPEAKING_ORDER
+            if m not in ("pm", "cro")
+        ]
         bull = max(scored, key=lambda x: x[1])
         bear = min(scored, key=lambda x: x[1])
         out = []
@@ -196,20 +260,43 @@ class Sabha:
         if bull[1] > 0 and bear[1] < 0 and bull[0] != bear[0]:
             cb, cr = top(bear[0], "neg"), top(bull[0], "pos")
             if cb and cr:
-                out.append(Speech(member_id=bear[0], stage="rebuttal", stance="lean_underperform",
-                                  text=f"{BY_ID[bull[0]].persona} makes a fair point, but it has to be weighed against this: "
-                                       f"{_short(cb.text)}", claim_ids=[cb.claim_id], citations=_cites([cb])))
-                out.append(Speech(member_id=bull[0], stage="rebuttal", stance="lean_outperform",
-                                  text=f"Noted. Still, the evidence I put on the table stands: {_short(cr.text)}",
-                                  claim_ids=[cr.claim_id], citations=_cites([cr])))
+                out.append(
+                    Speech(
+                        member_id=bear[0],
+                        stage="rebuttal",
+                        stance="lean_underperform",
+                        text=f"{BY_ID[bull[0]].persona} makes a fair point, but it has to be weighed against this: "
+                        f"{_short(cb.text)}",
+                        claim_ids=[cb.claim_id],
+                        citations=_cites([cb]),
+                    )
+                )
+                out.append(
+                    Speech(
+                        member_id=bull[0],
+                        stage="rebuttal",
+                        stance="lean_outperform",
+                        text=f"Noted. Still, the evidence I put on the table stands: {_short(cr.text)}",
+                        claim_ids=[cr.claim_id],
+                        citations=_cites([cr]),
+                    )
+                )
         elif bull[1] > 0 or bear[1] < 0:
             side = bull if bull[1] > 0 else bear
             risk = next((c for c in self.by_member["cro"]), None)
-            txt = (f"Before we lean with {BY_ID[side[0]].persona}, remember the other side of the ledger: "
-                   + (_short(risk.text) if risk else "one-sided evidence on a 4-week horizon is still mostly noise."))
-            out.append(Speech(member_id="cro", stage="rebuttal", stance="neutral", text=txt,
-                              claim_ids=[risk.claim_id] if risk and risk.status == "supported" else [],
-                              citations=_cites([risk]) if risk and risk.status == "supported" else []))
+            txt = f"Before we lean with {BY_ID[side[0]].persona}, remember the other side of the ledger: " + (
+                _short(risk.text) if risk else "one-sided evidence on a 4-week horizon is still mostly noise."
+            )
+            out.append(
+                Speech(
+                    member_id="cro",
+                    stage="rebuttal",
+                    stance="neutral",
+                    text=txt,
+                    claim_ids=[risk.claim_id] if risk and risk.status == "supported" else [],
+                    citations=_cites([risk]) if risk and risk.status == "supported" else [],
+                )
+            )
         return out
 
     # ───────────────────────── compliance ─────────────────────────
@@ -218,8 +305,13 @@ class Sabha:
         if ADVICE.search(sp.text):
             notes.append(f"{BY_ID[sp.member_id].title}: advice-like wording redacted")
             sp = sp.model_copy(update={"text": ADVICE.sub("[redacted]", sp.text)})
-        if sp.stage in ("statement", "rebuttal") and sp.member_id not in ("pm",) and _NUM.search(sp.text) \
-                and not sp.citations and not any(c.status != "supported" for c in self.by_member.get(sp.member_id, [])):
+        if (
+            sp.stage in ("statement", "rebuttal")
+            and sp.member_id not in ("pm",)
+            and _NUM.search(sp.text)
+            and not sp.citations
+            and not any(c.status != "supported" for c in self.by_member.get(sp.member_id, []))
+        ):
             notes.append(f"{BY_ID[sp.member_id].title}: figures without a citation")
         return sp, notes
 
@@ -259,10 +351,17 @@ class Sabha:
             s.speeches.append(sp)
             return {"event": "speech", "speech": sp}
 
-        yield emit(Speech(member_id="chair", stage="opening",
-                          text=(f"Order. This Sabha is convened on {self.label()}, with the record closed as of {self.as_of}. "
-                                "Members speak only from verified, cited evidence; anything the guard quarantined is not "
-                                "admissible. The probability is set by the quant model, not by this vote.")))
+        yield emit(
+            Speech(
+                member_id="chair",
+                stage="opening",
+                text=(
+                    f"Order. This Sabha is convened on {self.label()}, with the record closed as of {self.as_of}. "
+                    "Members speak only from verified, cited evidence; anything the guard quarantined is not "
+                    "admissible. The probability is set by the quant model, not by this vote."
+                ),
+            )
+        )
         stm: dict[str, Speech] = {}
         prev = None
         for m in SPEAKING_ORDER:
@@ -276,11 +375,16 @@ class Sabha:
             yield ev
         n = len([x for x in s.speeches if x.stage in ("statement", "rebuttal")])
         s.compliance_passed = not any("without a citation" in x for x in s.compliance_notes)
-        ctext = (f"Compliance review: {n} statements checked against SEBI-style guardrails. "
-                 + ("Every figure is cited, " if s.compliance_passed else "Some figures lacked citations and are flagged, ")
-                 + ("and no advice-like wording was found. " if not any("redacted" in x for x in s.compliance_notes)
-                    else f"and {sum('redacted' in x for x in s.compliance_notes)} phrase(s) were redacted. ")
-                 + "Paper trading only; the educational disclaimer is attached to the record.")
+        ctext = (
+            f"Compliance review: {n} statements checked against SEBI-style guardrails. "
+            + ("Every figure is cited, " if s.compliance_passed else "Some figures lacked citations and are flagged, ")
+            + (
+                "and no advice-like wording was found. "
+                if not any("redacted" in x for x in s.compliance_notes)
+                else f"and {sum('redacted' in x for x in s.compliance_notes)} phrase(s) were redacted. "
+            )
+            + "Paper trading only; the educational disclaimer is attached to the record."
+        )
         yield emit(Speech(member_id="compliance", stage="compliance", text=ctext))
         for v in self._votes():
             s.votes.append(v)
@@ -290,11 +394,14 @@ class Sabha:
         a = sum(1 for v in s.votes if v.stance == "lean_underperform")
         nt = sum(1 for v in s.votes if v.stance == "neutral")
         ab = sum(1 for v in s.votes if v.stance == "abstain")
-        s.resolution = (f"Resolved: the Sabha will {STANCE_LABEL[s.resolution_stance]}"
-                        + (f" with {s.resolution_magnitude} conviction" if s.resolution_stance != "neutral" else "")
-                        + f". Votes {f} for, {a} against, {nt} neutral"
-                        + (f", {ab} abstaining" if ab else "") + ". The Chief Risk Officer's vote counts 1.25×. "
-                        "This view only nudges the quant probability within its 38–62% band.")
+        s.resolution = (
+            f"Resolved: the Sabha will {STANCE_LABEL[s.resolution_stance]}"
+            + (f" with {s.resolution_magnitude} conviction" if s.resolution_stance != "neutral" else "")
+            + f". Votes {f} for, {a} against, {nt} neutral"
+            + (f", {ab} abstaining" if ab else "")
+            + ". The Chief Risk Officer's vote counts 1.25×. "
+            "This view only nudges the quant probability within its 38–62% band."
+        )
         s.speeches.append(Speech(member_id="chair", stage="resolution", text=s.resolution, stance=s.resolution_stance))
         yield {"event": "speech", "speech": s.speeches[-1]}
 
@@ -317,23 +424,34 @@ def make_voice(llm, company: str) -> Callable[[Speech, list[Claim], Optional[Spe
         listing = "\n".join(f"[{a}] {wrap(c.text, nonce)}" for a, c in alias.items()) or "(no claims)"
         ctx = f"\nThe previous speaker said:\n{wrap(prev.text, nonce)}" if prev is not None else ""
         extra = f"\nFacts you may state: {wrap(sp.text, nonce)}" if sp.member_id == "pm" else ""
-        system = (SYSTEM_GUARD + f" You are {mem.persona}, {mem.title}, speaking in an investment-committee meeting "
-                  f"(the StockSabha). Your mandate: {mem.mandate} Speak in first person, 2-3 plain sentences a retail "
-                  "investor understands. Use ONLY the verified claims given; every number you write must appear in them. "
-                  "Never say buy, sell, target price or guaranteed; never give a probability.")
-        task = ("Give your rebuttal to the previous speaker" if sp.stage == "rebuttal" else "Give your statement") + \
-               f" on {company}.\nVerified claims in your remit:\n{listing}{extra}{ctx}\nReturn the statement and the ids you relied on."
+        system = (
+            SYSTEM_GUARD + f" You are {mem.persona}, {mem.title}, speaking in an investment-committee meeting "
+            f"(the StockSabha). Your mandate: {mem.mandate} Speak in first person, 2-3 plain sentences a retail "
+            "investor understands. Use ONLY the verified claims given; every number you write must appear in them. "
+            "Never say buy, sell, target price or guaranteed; never give a probability."
+        )
+        task = (
+            ("Give your rebuttal to the previous speaker" if sp.stage == "rebuttal" else "Give your statement")
+            + f" on {company}.\nVerified claims in your remit:\n{listing}{extra}{ctx}\nReturn the statement and the ids you relied on."
+        )
         out = llm.chat_json(system, task, SeatVoice, purpose=f"sabha:{sp.member_id}")
         if not isinstance(out, SeatVoice) or not out.statement.strip():
             return sp
         picked = [alias[a] for a in out.claim_ids if a in alias]
-        allowed = set().union(*[_nums(c.text) for c in (picked or usable)]) | _nums(sp.text) if (picked or usable) else _nums(sp.text)
+        allowed = (
+            set().union(*[_nums(c.text) for c in (picked or usable)]) | _nums(sp.text) if (picked or usable) else _nums(sp.text)
+        )
         allowed |= {"4", "10", "30", "5", "20"} if sp.member_id == "pm" else set()
         if not _nums(out.statement) <= allowed or ADVICE.search(out.statement):
             return sp  # gate failed: keep the templated statement
         keep = picked or [c for c in usable if c.claim_id in sp.claim_ids]
-        return sp.model_copy(update={"text": out.statement.strip(), "by_llm": True,
-                                     "claim_ids": [c.claim_id for c in keep][:3] or sp.claim_ids,
-                                     "citations": _cites(keep) or sp.citations})
+        return sp.model_copy(
+            update={
+                "text": out.statement.strip(),
+                "by_llm": True,
+                "claim_ids": [c.claim_id for c in keep][:3] or sp.claim_ids,
+                "citations": _cites(keep) or sp.citations,
+            }
+        )
 
     return voice

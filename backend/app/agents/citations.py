@@ -14,6 +14,7 @@ document text) and runs gates:
 
 Any failure => status "insufficient_evidence" and NO citations are attached.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -36,12 +37,165 @@ _WORD = re.compile(r"[a-z][a-z0-9]*|\d+[a-z]+[a-z0-9]*")
 _SENT = re.compile(r"(?<=[.!?])\s+")
 _SUBSPLIT = re.compile(r"\s\|\s|;\s")
 
-STOP = {"a", "an", "the", "and", "or", "but", "if", "of", "to", "in", "on", "at", "by", "for", "with", "from", "as", "is", "are", "was", "were", "be", "been", "being", "this", "that", "these", "those", "it", "its", "it's", "their", "there", "here", "we", "our", "you", "your", "they", "them", "he", "she", "his", "her", "which", "who", "whom", "whose", "what", "when", "where", "why", "how", "than", "then", "so", "such", "not", "no", "nor", "only", "own", "same", "too", "very", "can", "could", "should", "would", "may", "might", "must", "shall", "will", "just", "also", "about", "into", "over", "under", "again", "further", "once", "per", "vs", "via", "rs", "cr", "crore", "lakh", "company", "quarter", "latest", "q1", "q2", "q3", "q4", "fy", "has", "have", "had", "do", "does", "did", "said", "says", "say", "mr", "ms"}
+STOP = {
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "but",
+    "if",
+    "of",
+    "to",
+    "in",
+    "on",
+    "at",
+    "by",
+    "for",
+    "with",
+    "from",
+    "as",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "being",
+    "this",
+    "that",
+    "these",
+    "those",
+    "it",
+    "its",
+    "it's",
+    "their",
+    "there",
+    "here",
+    "we",
+    "our",
+    "you",
+    "your",
+    "they",
+    "them",
+    "he",
+    "she",
+    "his",
+    "her",
+    "which",
+    "who",
+    "whom",
+    "whose",
+    "what",
+    "when",
+    "where",
+    "why",
+    "how",
+    "than",
+    "then",
+    "so",
+    "such",
+    "not",
+    "no",
+    "nor",
+    "only",
+    "own",
+    "same",
+    "too",
+    "very",
+    "can",
+    "could",
+    "should",
+    "would",
+    "may",
+    "might",
+    "must",
+    "shall",
+    "will",
+    "just",
+    "also",
+    "about",
+    "into",
+    "over",
+    "under",
+    "again",
+    "further",
+    "once",
+    "per",
+    "vs",
+    "via",
+    "rs",
+    "cr",
+    "crore",
+    "lakh",
+    "company",
+    "quarter",
+    "latest",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "fy",
+    "has",
+    "have",
+    "had",
+    "do",
+    "does",
+    "did",
+    "said",
+    "says",
+    "say",
+    "mr",
+    "ms",
+}
 
-UP = {"rose", "rise", "rising", "increase", "increased", "increasing", "grew", "grow", "growth", "up", "higher",
-      "beat", "gain", "gained", "improved", "improve", "expand", "expanded", "surge", "surged", "jump", "jumped"}
-DOWN = {"fell", "fall", "falling", "decline", "declined", "declining", "decrease", "decreased", "down", "lower",
-        "miss", "missed", "loss", "drop", "dropped", "contracted", "contraction", "weak", "weaker", "slump", "plunge"}
+UP = {
+    "rose",
+    "rise",
+    "rising",
+    "increase",
+    "increased",
+    "increasing",
+    "grew",
+    "grow",
+    "growth",
+    "up",
+    "higher",
+    "beat",
+    "gain",
+    "gained",
+    "improved",
+    "improve",
+    "expand",
+    "expanded",
+    "surge",
+    "surged",
+    "jump",
+    "jumped",
+}
+DOWN = {
+    "fell",
+    "fall",
+    "falling",
+    "decline",
+    "declined",
+    "declining",
+    "decrease",
+    "decreased",
+    "down",
+    "lower",
+    "miss",
+    "missed",
+    "loss",
+    "drop",
+    "dropped",
+    "contracted",
+    "contraction",
+    "weak",
+    "weaker",
+    "slump",
+    "plunge",
+}
 
 
 # ───────────────────────────── text utilities ─────────────────────────────
@@ -146,7 +300,7 @@ def _sentence_spans(text: str) -> list[tuple[int, int]]:
             cut = text.rfind(" ", s, s + QUOTE_MAX)
             cut = cut if cut > s else s + QUOTE_MAX
             fixed.append((s, cut))
-            s = cut + 1 if text[cut:cut + 1] == " " else cut
+            s = cut + 1 if text[cut : cut + 1] == " " else cut
         if e > s:
             fixed.append((s, e))
     return fixed
@@ -204,8 +358,13 @@ def fragment(passage: Passage, focus: str = "") -> str:
 
 def make_citation(passage: Passage, claim_text: str) -> Citation:
     s, e = best_span(passage.text, claim_text)
-    return Citation(doc_id=passage.doc_id, passage_id=passage.passage_id, quote=passage.text[s:e],
-                    char_start=passage.char_start + s, char_end=passage.char_start + e)
+    return Citation(
+        doc_id=passage.doc_id,
+        passage_id=passage.passage_id,
+        quote=passage.text[s:e],
+        char_start=passage.char_start + s,
+        char_end=passage.char_start + e,
+    )
 
 
 # ───────────────────────────── gates ─────────────────────────────
@@ -224,8 +383,7 @@ def check_claim(claim: Claim, corpus, as_of: str, company: Optional[str] = None)
         if c.doc_id != p.doc_id or doc is None:
             reasons.append("dead_link")
             continue
-        exact = (doc.text[c.char_start:c.char_end] == c.quote
-                 and p.char_start <= c.char_start and c.char_end <= p.char_end)
+        exact = doc.text[c.char_start : c.char_end] == c.quote and p.char_start <= c.char_start and c.char_end <= p.char_end
         if not exact:
             reasons.append("quote_not_exact")
         ln = len(c.quote)
@@ -274,9 +432,16 @@ def _claim_id(text: str, pids: list[str]) -> str:
     return "C-" + hashlib.sha1((text + "|" + "|".join(pids)).encode(), usedforsecurity=False).hexdigest()[:10]
 
 
-def verify_claim_detailed(text: str, passage_ids: list[str], corpus, as_of: str, company: Optional[str] = None,
-                          claim_id: Optional[str] = None, kind: Optional[ClaimKind] = None) -> tuple[Claim, list[str]]:
-    text = (text or "").strip()[:QUOTE_MAX * 2]
+def verify_claim_detailed(
+    text: str,
+    passage_ids: list[str],
+    corpus,
+    as_of: str,
+    company: Optional[str] = None,
+    claim_id: Optional[str] = None,
+    kind: Optional[ClaimKind] = None,
+) -> tuple[Claim, list[str]]:
+    text = (text or "").strip()[: QUOTE_MAX * 2]
     pids = list(dict.fromkeys(passage_ids or []))[:3]
     kind = kind or ("numeric" if extract_numbers(text) else "fact")
     cid = claim_id or _claim_id(text, pids)
@@ -298,8 +463,15 @@ def verify_claim_detailed(text: str, passage_ids: list[str], corpus, as_of: str,
     return claim.model_copy(update={"status": "supported"}), []
 
 
-def verify_claim(text: str, passage_ids: list[str], corpus, as_of: str, company: Optional[str] = None,
-                 claim_id: Optional[str] = None, kind: Optional[ClaimKind] = None) -> Claim:
+def verify_claim(
+    text: str,
+    passage_ids: list[str],
+    corpus,
+    as_of: str,
+    company: Optional[str] = None,
+    claim_id: Optional[str] = None,
+    kind: Optional[ClaimKind] = None,
+) -> Claim:
     return verify_claim_detailed(text, passage_ids, corpus, as_of, company, claim_id, kind)[0]
 
 
@@ -307,8 +479,9 @@ def render_insufficient(topic: str) -> str:
     return f"Insufficient evidence in the dataset to state: {topic}"
 
 
-def map_llm_answer(answer, alias_map: dict[str, str], corpus, as_of: str, company: Optional[str],
-                   prefix: str = "llm") -> list[Claim]:
+def map_llm_answer(
+    answer, alias_map: dict[str, str], corpus, as_of: str, company: Optional[str], prefix: str = "llm"
+) -> list[Claim]:
     """LLMAnswer (aliases P1..P8) -> verified Claims. Unknown aliases are dropped (never trusted)."""
     out: list[Claim] = []
     if answer is None or getattr(answer, "insufficient_evidence", False):
@@ -343,7 +516,7 @@ def audit(claims: list[Claim], corpus, as_of: str, company_of: Optional[dict[str
             if p is None or d is None:
                 dead += 1
                 continue
-            if d.text[cit.char_start:cit.char_end] == cit.quote and norm(cit.quote) in norm(p.text):
+            if d.text[cit.char_start : cit.char_end] == cit.quote and norm(cit.quote) in norm(p.text):
                 exact += 1
             if p.date > as_of:
                 look += 1

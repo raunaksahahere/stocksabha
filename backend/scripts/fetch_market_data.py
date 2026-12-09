@@ -8,6 +8,7 @@ The organisers confirmed that live/public market data is allowed. The anonymised
 dataset is never matched against this data: no de-anonymisation is attempted anywhere.
 Downloaded data is NOT committed (see .gitignore); this script reproduces it.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,8 +32,26 @@ UNIVERSE = {
 
 # wider universe for training (Nifty 100 + liquid midcaps); used with --wide
 EXTRA = {
-    "Financials": ["BANKBARODA", "PNB", "CANBK", "IDFCFIRSTB", "FEDERALBNK", "AUBANK", "CHOLAFIN", "SHRIRAMFIN", "MUTHOOTFIN",
-                   "HDFCLIFE", "SBILIFE", "ICICIPRULI", "ICICIGI", "LICHSGFIN", "PFC", "RECLTD", "M&MFIN", "BANDHANBNK"],
+    "Financials": [
+        "BANKBARODA",
+        "PNB",
+        "CANBK",
+        "IDFCFIRSTB",
+        "FEDERALBNK",
+        "AUBANK",
+        "CHOLAFIN",
+        "SHRIRAMFIN",
+        "MUTHOOTFIN",
+        "HDFCLIFE",
+        "SBILIFE",
+        "ICICIPRULI",
+        "ICICIGI",
+        "LICHSGFIN",
+        "PFC",
+        "RECLTD",
+        "M&MFIN",
+        "BANDHANBNK",
+    ],
     "IT": ["LTIM", "MPHASIS", "PERSISTENT", "COFORGE", "OFSS", "TATAELXSI"],
     "FMCG": ["GODREJCP", "COLPAL", "VBL", "UBL", "EMAMILTD", "JUBLFOOD", "TRENT", "DMART", "PAGEIND"],
     "Pharma": ["TORNTPHARM", "ZYDUSLIFE", "AUROPHARMA", "ALKEM", "BIOCON", "GLENMARK", "APOLLOHOSP", "IPCALAB"],
@@ -40,9 +59,31 @@ EXTRA = {
     "Energy": ["TATAPOWER", "ADANIGREEN", "ADANIENSOL", "PETRONET", "IGL", "HINDPETRO", "TORNTPOWER", "NHPC", "OIL"],
     "Realty": ["PRESTIGE", "PHOENIXLTD", "BRIGADE", "SOBHA"],
     "Metals": ["SAIL", "JINDALSTEL", "HINDZINC", "NATIONALUM", "APLAPOLLO"],
-    "Industrials": ["SIEMENS", "ABB", "HAVELLS", "PIDILITIND", "BERGEPAINT", "SHREECEM", "AMBUJACEM", "ACC", "BEL", "HAL",
-                    "BHEL", "CUMMINSIND", "POLYCAB", "VOLTAS", "INDIGO", "CONCOR", "DIXON", "ADANIENT", "SRF", "UPL", "PIIND",
-                    "IDEA", "INDUSTOWER"],
+    "Industrials": [
+        "SIEMENS",
+        "ABB",
+        "HAVELLS",
+        "PIDILITIND",
+        "BERGEPAINT",
+        "SHREECEM",
+        "AMBUJACEM",
+        "ACC",
+        "BEL",
+        "HAL",
+        "BHEL",
+        "CUMMINSIND",
+        "POLYCAB",
+        "VOLTAS",
+        "INDIGO",
+        "CONCOR",
+        "DIXON",
+        "ADANIENT",
+        "SRF",
+        "UPL",
+        "PIIND",
+        "IDEA",
+        "INDUSTOWER",
+    ],
 }
 
 
@@ -77,8 +118,18 @@ def main() -> None:
     pd.DataFrame(columns=["company", "quarter", "period_end", "revenue", "pat", "cfo"]).to_csv(out / "results.csv", index=False)
     (out / "documents.jsonl").write_text("")
     (out / "feed.jsonl").write_text("")
-    (out / "SOURCE.json").write_text(json.dumps({"source": "Yahoo Finance via yfinance (public daily prices)", "start": a.start,
-                                                 "end": a.end, "n_companies": len(cos), "n_rows": len(prices)}, indent=2))
+    (out / "SOURCE.json").write_text(
+        json.dumps(
+            {
+                "source": "Yahoo Finance via yfinance (public daily prices)",
+                "start": a.start,
+                "end": a.end,
+                "n_companies": len(cos),
+                "n_rows": len(prices),
+            },
+            indent=2,
+        )
+    )
     print(f"wrote {len(prices)} rows for {len(cos)} companies to {out}")
 
 

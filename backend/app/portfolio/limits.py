@@ -1,4 +1,5 @@
 """Hard limit checks on a Portfolio. Pure; returns name -> passed."""
+
 from __future__ import annotations
 
 from app.core.schemas import Portfolio
@@ -16,8 +17,14 @@ def turnover(p: Portfolio, prev: Portfolio | None) -> float:
     return 0.5 * sum(abs(a.get(c, 0.0) - b.get(c, 0.0)) for c in set(a) | set(b))
 
 
-STRESS_LINEAR = ("worst_4w_replay", "market_-10pct", "market_-20pct", "sector_-15pct_largest", "rate_hike_proxy",
-                 "gap_top3_5sigma")
+STRESS_LINEAR = (
+    "worst_4w_replay",
+    "market_-10pct",
+    "market_-20pct",
+    "sector_-15pct_largest",
+    "rate_hike_proxy",
+    "gap_top3_5sigma",
+)
 
 
 def check_limits(p: Portfolio, cfg, prev: Portfolio | None = None) -> dict[str, bool]:

@@ -8,6 +8,7 @@
    learned-weight composite with the research-prior (+1/-1) composite and constant base rate.
 3. Refit on the full history and save the priors used at run time.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -59,6 +60,7 @@ def main() -> None:
     for name, w in (("research_signs", None), ("learned_weights", pri_train["weights"])):
         rep, _ = backtest_window(full, cfg, a.train_end, w)
         import pandas as pd
+
         P = features.get_panels(full, cfg)
         rows = []
         for t0s in rep.origins:
@@ -72,10 +74,15 @@ def main() -> None:
                 te = te.assign(**{f"p{lam}": bt_mod._predict(te["S"], b, c, lam, cfg)})
             rows.append(te.assign(b=b))
         R = pd.concat(rows)
-        res[name] = {"n": len(R), "origins": int(R["i"].nunique()),
-                     "brier_lam0.5": bt_mod.brier(R["p0.5"], R["y"]), "brier_lam0.3": bt_mod.brier(R["p0.3"], R["y"]),
-                     "brier_constant": bt_mod.brier(R["b"], R["y"]), "brier_coin": 0.25,
-                     "ic_mean": float(R.groupby("i").apply(lambda g: g["S"].rank().corr(g["fwd"].rank())).mean())}
+        res[name] = {
+            "n": len(R),
+            "origins": int(R["i"].nunique()),
+            "brier_lam0.5": bt_mod.brier(R["p0.5"], R["y"]),
+            "brier_lam0.3": bt_mod.brier(R["p0.3"], R["y"]),
+            "brier_constant": bt_mod.brier(R["b"], R["y"]),
+            "brier_coin": 0.25,
+            "ic_mean": float(R.groupby("i").apply(lambda g: g["S"].rank().corr(g["fwd"].rank())).mean()),
+        }
     oos = res["learned_weights"]
     edge = oos["brier_constant"] - oos["brier_lam0.5"]
     lam_prior = 0.5 if edge > 0.0005 else (0.3 if oos["brier_constant"] - oos["brier_lam0.3"] > 0 else 0.0)
@@ -85,9 +92,14 @@ def main() -> None:
     features._CACHE.clear()
     P_full = features.build_panels(full, cfg)
     pri = priors.learn(P_full)
-    pri.update(lam_prior=lam_prior, train_end=a.train_end, data_source=json.loads((data / "SOURCE.json").read_text()),
-               out_of_sample=res, train_window_weights=pri_train["weights"],
-               note="Coefficients only. Learned from public NSE daily prices; used as priors for generic price features.")
+    pri.update(
+        lam_prior=lam_prior,
+        train_end=a.train_end,
+        data_source=json.loads((data / "SOURCE.json").read_text()),
+        out_of_sample=res,
+        train_window_weights=pri_train["weights"],
+        note="Coefficients only. Learned from public NSE daily prices; used as priors for generic price features.",
+    )
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(pri, indent=2))

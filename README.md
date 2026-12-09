@@ -6,7 +6,7 @@
   <a href="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml"><img src="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/tests-150%20passing-3ddc97" alt="150 tests passing">
+  <img src="https://img.shields.io/badge/tests-151%20passing-3ddc97" alt="151 tests passing">
   <img src="https://img.shields.io/badge/coverage-91%25-3ddc97" alt="91% backend test coverage">
   <img src="https://img.shields.io/badge/lint-ruff%20%C2%B7%20mypy%20%C2%B7%20eslint%20clean-3ddc97" alt="ruff, mypy and eslint clean">
   <img src="https://img.shields.io/badge/a11y-axe%20%C2%B7%20WCAG%20AA-3ddc97" alt="axe-core, WCAG AA">
@@ -225,6 +225,8 @@ Stress tests (portfolio return): worst_4w_replay: -8.8%, p5_4w_replay: -4.4%, be
 **Signal research at scale** (`backend/scripts/train_signals.py`, report in `outputs/signal_research.md`): 127 NSE stocks, 2012–2026, ten features (12-1 and 3-month momentum, 1-week reversal, volatility, distance from the 52-week high, beta, volume surprise, sector-relative strength, and NSE **delivery %** from 909 days of bhavcopy files), logistic and gradient-boosted models, purged walk-forward. Out of sample (85 monthly origins since 2020) Brier was 0.2489 for the constant base rate, 0.2504 logistic and 0.2502 boosted; no feature reached |t| ≥ 2. The desk therefore gives price signals zero weight, and tells the user so.
 
 ## Engineering quality
+
+Measured results for every check below are in [TEST_REPORT.md](TEST_REPORT.md).
 
 | Area | What is in place |
 |---|---|

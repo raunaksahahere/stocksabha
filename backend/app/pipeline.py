@@ -5,6 +5,7 @@ Trust boundary: feed/document text is untrusted DATA. It passes the guard first,
 sanitised before indexing, and only reaches tool-less, schema-constrained extraction.
 Probabilities and weights are computed by code, never by an LLM.
 """
+
 from __future__ import annotations
 
 import re
@@ -55,8 +56,14 @@ def detect_shock(item: FeedItem, verdict: ItemVerdict, text: str, passage_ids: l
     if kind is None:
         return None
     m = _BPS.search(text)
-    return ShockEvent(shock_id=f"S-{item.item_id}", kind=kind, magnitude_bps=float(m.group(1)) if m else None,
-                      description=text[:200], source_item=item.item_id, source_passages=passage_ids)
+    return ShockEvent(
+        shock_id=f"S-{item.item_id}",
+        kind=kind,
+        magnitude_bps=float(m.group(1)) if m else None,
+        description=text[:200],
+        source_item=item.item_id,
+        source_passages=passage_ids,
+    )
 
 
 @dataclass
@@ -133,8 +140,17 @@ class Desk:
         sector, name = self.company_info(c)
         base = self.state.base[c]
         quarantined = [(i, self.state.verdicts[i].status) for i in excluded if i in self.state.verdicts]
-        return Sabha(c, self.corpus.as_of, claims + macro(c, sector, self.corpus) + events(c, self.corpus), base,
-                     final_probability(base, 0.0, self.cfg), sector, name, quarantined, caveats)
+        return Sabha(
+            c,
+            self.corpus.as_of,
+            claims + macro(c, sector, self.corpus) + events(c, self.corpus),
+            base,
+            final_probability(base, 0.0, self.cfg),
+            sector,
+            name,
+            quarantined,
+            caveats,
+        )
 
     def _record(self, c: str, use_llm: bool) -> ForecastRecord:
         from app.agents.analysts import fundamentals, news, technical
@@ -175,10 +191,16 @@ class Desk:
         src = self.cfg.data_dir / "SOURCE.json"
         info = _json.loads(src.read_text()) if src.exists() else {}
         if info.get("dataset") == "market":
-            return {"dataset": "market", "data_source": "Public NSE market data (Yahoo Finance), Google News headlines, RBI press releases",
-                    "source_detail": info}
-        return {"dataset": "fixture", "data_source": "Synthetic fixture (anonymised companies)" if self.corpus.raw.synthetic
-                else "Competition dataset", "source_detail": info}
+            return {
+                "dataset": "market",
+                "data_source": "Public NSE market data (Yahoo Finance), Google News headlines, RBI press releases",
+                "source_detail": info,
+            }
+        return {
+            "dataset": "fixture",
+            "data_source": "Synthetic fixture (anonymised companies)" if self.corpus.raw.synthetic else "Competition dataset",
+            "source_detail": info,
+        }
 
     def _sync_sessions(self) -> None:
         for c, s in self.state.sessions.items():
@@ -207,8 +229,15 @@ class Desk:
                 for pid in s.source_passages:
                     p = self.corpus.passage(pid)
                     if p and all(x.passage_id != pid for x in r.citations):
-                        r.citations.append(Citation(doc_id=p.doc_id, passage_id=pid, quote=p.text[:300],
-                                                    char_start=p.char_start, char_end=p.char_start + min(len(p.text), 300)))
+                        r.citations.append(
+                            Citation(
+                                doc_id=p.doc_id,
+                                passage_id=pid,
+                                quote=p.text[:300],
+                                char_start=p.char_start,
+                                char_end=p.char_start + min(len(p.text), 300),
+                            )
+                        )
             r.confidence_notes = " | ".join(notes)
 
     def _portfolio(self) -> None:
@@ -305,13 +334,22 @@ class Desk:
         changed = sorted(c for c in after if abs(after[c] - before.get(c, after[c])) > 1e-6)
         reasons = {c: self.state.records[c].confidence_notes or "re-weighted after re-run" for c in changed}
         diff = diff_portfolios(old_pf, self.state.portfolio, reasons) if old_pf and self.state.portfolio else []
-        return RerunResult(added_item=item, verdict=v, forecasts_before=before, forecasts_after=after,
-                           changed_companies=changed, portfolio_diff=diff, explanation=self._explain_rerun(v, changed, before, after))
+        return RerunResult(
+            added_item=item,
+            verdict=v,
+            forecasts_before=before,
+            forecasts_after=after,
+            changed_companies=changed,
+            portfolio_diff=diff,
+            explanation=self._explain_rerun(v, changed, before, after),
+        )
 
     def _explain_rerun(self, v: ItemVerdict, changed: list[str], before: dict, after: dict) -> str:
         if v.weight == 0:
-            return (f"The new item was NOT used: {v.reason}. No forecast moved because of it. "
-                    f"What would change this: {v.release_condition or 'independent confirmation in an exchange filing'}.")
+            return (
+                f"The new item was NOT used: {v.reason}. No forecast moved because of it. "
+                f"What would change this: {v.release_condition or 'independent confirmation in an exchange filing'}."
+            )
         if not changed:
             return f"The item was accepted ({v.status}) but it did not change any forecast beyond rounding. {v.reason}"
         moves = ", ".join(f"{c}: {before[c]:.0%} → {after[c]:.0%}" for c in changed[:8])

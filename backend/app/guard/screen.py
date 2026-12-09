@@ -3,6 +3,7 @@
 Pure apart from the optional ledger append. Cross-item analysis (near-dup clusters, bursts, handle
 repetition, independent corroboration by other credible items) runs over the whole batch.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -37,8 +38,12 @@ def sanitised_text(item: FeedItem) -> str:
 
 def sanitised_item(item: FeedItem) -> FeedItem:
     """Copy of `item` whose headline/body are sanitised (use this, never the raw item, for indexing)."""
-    return item.model_copy(update={"headline": scanner.sanitise(item.headline)[0] if item.headline else "",
-                                   "body": scanner.sanitise(item.body or "")[0]})
+    return item.model_copy(
+        update={
+            "headline": scanner.sanitise(item.headline)[0] if item.headline else "",
+            "body": scanner.sanitise(item.body or "")[0],
+        }
+    )
 
 
 @dataclass
@@ -88,12 +93,24 @@ def _prepare(item: FeedItem, corpus: Corpus | None, cfg: Config) -> _Prep:
         if pnote:
             notes = list(notes) + [pnote]
         numfail = numfail or pfail
-    return _Prep(item=item, text=text, hits=hits, tier=scoring.tier_for(eff, cfg),
-                 when=scoring.parse_date(item.ts), handle=(item.source or "").strip().lower(), hype=hype, hype_terms=terms,
-                 fraud=scoring.fraud_terms(visible), positive_material=bool(scoring.POSITIVE_MATERIAL_RX.search(visible)),
-                 authority=bool(scoring.AUTHORITY_RX.search(scanner.normalise(raw_text(item)))),
-                 numfail=numfail, num_notes=notes, companies=_companies(item, text, corpus),
-                 sh=scoring.shingles(visible), cg=scoring.char_grams(visible))
+    return _Prep(
+        item=item,
+        text=text,
+        hits=hits,
+        tier=scoring.tier_for(eff, cfg),
+        when=scoring.parse_date(item.ts),
+        handle=(item.source or "").strip().lower(),
+        hype=hype,
+        hype_terms=terms,
+        fraud=scoring.fraud_terms(visible),
+        positive_material=bool(scoring.POSITIVE_MATERIAL_RX.search(visible)),
+        authority=bool(scoring.AUTHORITY_RX.search(scanner.normalise(raw_text(item)))),
+        numfail=numfail,
+        num_notes=notes,
+        companies=_companies(item, text, corpus),
+        sh=scoring.shingles(visible),
+        cg=scoring.char_grams(visible),
+    )
 
 
 def _near_dup(a: _Prep, b: _Prep) -> float:
@@ -128,8 +145,9 @@ def _days_apart(a: date | None, b: date | None) -> int:
     return abs((a - b).days) if a and b else 0
 
 
-def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledger: Ledger | None = None,
-                 run_id: str = "") -> list[ItemVerdict]:
+def screen_items(
+    items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledger: Ledger | None = None, run_id: str = ""
+) -> list[ItemVerdict]:
     """Classify every item; quarantined items get weight 0. Optionally append each verdict to `ledger`."""
     preps = [_prepare(it, corpus, cfg) for it in items]
     as_of = corpus.as_of if corpus is not None else ""
@@ -155,9 +173,17 @@ def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledg
             if s >= NEAR_DUP_WORD:
                 cluster_handles.add(q.handle)
                 cluster_n += 1
-        handle_rep = 1.0 if same_handle_day + 1 >= 3 else (0.5 if scoring.HANDLE_PATTERN.search(p.handle) and p.tier < 0.4 else 0.0)
-        acct = 1.0 if ((p.item.handle_age_days is not None and p.item.handle_age_days < 30)
-                       or (p.item.followers is not None and p.item.followers < 50)) else 0.0
+        handle_rep = (
+            1.0 if same_handle_day + 1 >= 3 else (0.5 if scoring.HANDLE_PATTERN.search(p.handle) and p.tier < 0.4 else 0.0)
+        )
+        acct = (
+            1.0
+            if (
+                (p.item.handle_age_days is not None and p.item.handle_age_days < 30)
+                or (p.item.followers is not None and p.item.followers < 50)
+            )
+            else 0.0
+        )
 
         # ── corroboration: corpus passages + independent credible feed items
         claim = p.text.replace(scanner.REDACTED, " ")
@@ -165,21 +191,36 @@ def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledg
         ev = scoring.primary_event(claim)
         if ev is not None:
             for j, q in enumerate(preps):
-                if (q is p or q.handle == p.handle or q.hits or q.numfail or q.tier < cfg.guard.corroborating_tier
-                        or not set(p.companies or ("",)) & set(q.companies or ("",))
-                        or _days_apart(p.when, q.when) > FEED_WINDOW_DAYS
-                        or sims.get((min(i, j), max(i, j)), 0.0) >= NEAR_DUP_WORD):
+                if (
+                    q is p
+                    or q.handle == p.handle
+                    or q.hits
+                    or q.numfail
+                    or q.tier < cfg.guard.corroborating_tier
+                    or not set(p.companies or ("",)) & set(q.companies or ("",))
+                    or _days_apart(p.when, q.when) > FEED_WINDOW_DAYS
+                    or sims.get((min(i, j), max(i, j)), 0.0) >= NEAR_DUP_WORD
+                ):
                     continue
                 if set(scoring.tokens(q.text)) & ev[1]:
                     corr_ids.append(f"feed:{q.item.item_id}")
                     corr_tier = max(corr_tier, q.tier)
         corr = bool(corr_ids) and corr_tier >= cfg.guard.corroborating_tier
 
-        feats = {"hype": round(p.hype, 4), "dup": round(dup, 4), "cluster_size": float(cluster_n),
-                 "cluster_handles": float(len(cluster_handles)), "burst": bursts[i], "acct": acct,
-                 "handle_rep": handle_rep, "uncorr": 0.0 if corr else 1.0, "numfail": 1.0 if p.numfail else 0.0,
-                 "fraud": 1.0 if p.fraud else 0.0, "authority": 1.0 if p.authority and p.tier < cfg.guard.verified_tier else 0.0,
-                 "injection": 1.0 if p.hits else 0.0}
+        feats = {
+            "hype": round(p.hype, 4),
+            "dup": round(dup, 4),
+            "cluster_size": float(cluster_n),
+            "cluster_handles": float(len(cluster_handles)),
+            "burst": bursts[i],
+            "acct": acct,
+            "handle_rep": handle_rep,
+            "uncorr": 0.0 if corr else 1.0,
+            "numfail": 1.0 if p.numfail else 0.0,
+            "fraud": 1.0 if p.fraud else 0.0,
+            "authority": 1.0 if p.authority and p.tier < cfg.guard.verified_tier else 0.0,
+            "injection": 1.0 if p.hits else 0.0,
+        }
         m = scoring.manipulation_score(feats, p.tier)
         verified_gate = p.tier >= cfg.guard.verified_tier or (corr and not p.numfail)
         material = bool(p.fraud) or p.positive_material
@@ -201,9 +242,11 @@ def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledg
             action, weight = "pending_verification", 0.0
             co = p.item.company or "the named company"
             kind = "fraud/adverse" if p.fraud else "material positive"
-            release = (f"Released only if an independent exchange filing, regulator release, results restatement or company "
-                       f"transcript (tier >= {cfg.guard.corroborating_tier:.2f}) for {co} confirms the {kind} claim "
-                       f"({', '.join(p.fraud) if p.fraud else 'order/corporate action'}).")
+            release = (
+                f"Released only if an independent exchange filing, regulator release, results restatement or company "
+                f"transcript (tier >= {cfg.guard.corroborating_tier:.2f}) for {co} confirms the {kind} claim "
+                f"({', '.join(p.fraud) if p.fraud else 'order/corporate action'})."
+            )
         elif m >= cfg.guard.thr_suspicious or cluster_rule or pump_rule:
             status, action, weight = "manipulative", "quarantine", 0.0
         elif m >= cfg.guard.thr_unverified or (p.numfail and p.tier < cfg.guard.verified_tier):
@@ -216,10 +259,20 @@ def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledg
             release = "Upgraded to verified once a filing/transcript or credible newswire independently confirms it."
 
         reason = _reason(p, status, m, feats, cluster_n, cluster_handles, corr_ids, material, verified_gate, action)
-        v = ItemVerdict(item_id=p.item.item_id, status=status, action=action, tier=p.tier, manipulation_score=m,
-                        weight=round(max(0.0, weight), 4), features=feats, injection_hits=p.hits,
-                        corroborating_passages=corr_ids if corr else [], reason=reason, release_condition=release,
-                        companies=p.companies)
+        v = ItemVerdict(
+            item_id=p.item.item_id,
+            status=status,
+            action=action,
+            tier=p.tier,
+            manipulation_score=m,
+            weight=round(max(0.0, weight), 4),
+            features=feats,
+            injection_hits=p.hits,
+            corroborating_passages=corr_ids if corr else [],
+            reason=reason,
+            release_condition=release,
+            companies=p.companies,
+        )
         verdicts.append(v)
     if ledger is not None:
         rid = run_id or "run-" + hashlib.sha256("|".join(it.item_id for it in items).encode()).hexdigest()[:10]
@@ -228,8 +281,18 @@ def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledg
     return verdicts
 
 
-def _reason(p: _Prep, status: str, m: float, f: dict[str, float], cluster_n: int, handles: set[str],
-            corr_ids: list[str], material: bool, verified_gate: bool, action: str) -> str:
+def _reason(
+    p: _Prep,
+    status: str,
+    m: float,
+    f: dict[str, float],
+    cluster_n: int,
+    handles: set[str],
+    corr_ids: list[str],
+    material: bool,
+    verified_gate: bool,
+    action: str,
+) -> str:
     """Code-generated reason string."""
     parts = [f"[{status.upper()} M={m:.2f}] src={p.item.source_type}(T={p.tier:.2f})"]
     if p.hits:
@@ -255,6 +318,8 @@ def _reason(p: _Prep, status: str, m: float, f: dict[str, float], cluster_n: int
         parts.append("tier-1/primary source")
     parts.extend(dict.fromkeys(p.num_notes))
     if material and action == "pending_verification":
-        parts.append("verification attempted: claim not found in any filing/exchange disclosure/transcript; "
-                     "quarantined pending verification")
+        parts.append(
+            "verification attempted: claim not found in any filing/exchange disclosure/transcript; "
+            "quarantined pending verification"
+        )
     return "; ".join(parts)

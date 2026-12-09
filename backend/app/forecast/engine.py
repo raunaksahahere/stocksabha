@@ -10,6 +10,7 @@
 - lam: chosen by the walk-forward backtest (0.5; 0.3 if IC t < 1; 0 if model Brier >= constant base
      rate Brier) and stored in BaseForecast.features["lam"] so final_probability is self-contained.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -50,10 +51,15 @@ def _notes(f: dict[str, float]) -> list[str]:
         elif k == "rev1w":
             txt = f"5-day return was {fmt_pct(-v)}; short-term reversal {lean}."
         elif k == "vol60":
-            txt = f"60-day volatility of {fmt_pct(v)} annualised is {'low' if contrib > 0 else 'high'} versus peers, which {lean}."
+            txt = (
+                f"60-day volatility of {fmt_pct(v)} annualised is {'low' if contrib > 0 else 'high'} versus peers, which {lean}."
+            )
         elif k == "d52":
-            txt = (f"The stock is {fmt_pct(-v)} below its 52-week high, which {lean}." if v < 0
-                   else f"The stock is at its 52-week high, which {lean}.")
+            txt = (
+                f"The stock is {fmt_pct(-v)} below its 52-week high, which {lean}."
+                if v < 0
+                else f"The stock is at its 52-week high, which {lean}."
+            )
         elif k == "eg":
             txt = f"Latest published PAT growth versus a year earlier is {'strong' if contrib > 0 else 'weak'} relative to peers, which {lean}."
         else:
@@ -87,19 +93,23 @@ def compute_base(corpus, cfg: Config) -> dict[str, BaseForecast]:
     for co in corpus.companies():
         f = dict(feats.get(co, {"S": 0.0}))
         S = float(f.get("S", 0.0))
-        f.update(base_rate=b, base_rate_hat=b_hat, platt_c=c, lam=lam, n_train=float(n_train),
-                 signal_logit=lam * c * S)
+        f.update(base_rate=b, base_rate_hat=b_hat, platt_c=c, lam=lam, n_train=float(n_train), signal_logit=lam * c * S)
         if bt.ic_t is not None:
             f["backtest_ic_t"] = bt.ic_t
         notes = _notes(f) if co in feats else ["No price history available at the as-of date; base rate only."]
         if lam == 0:
             if pri is not None and pri.get("lam_prior", 0) == 0:
-                notes.append("On held-out recent years of real NSE price history, these price signals did not beat a constant base rate "
-                             "out-of-sample, so they get zero weight; the forecast stays near the base rate.")
+                notes.append(
+                    "On held-out recent years of real NSE price history, these price signals did not beat a constant base rate "
+                    "out-of-sample, so they get zero weight; the forecast stays near the base rate."
+                )
             else:
-                notes.append("The walk-forward backtest did not beat a constant base rate, so the price/results signal gets zero weight.")
-        out[co] = BaseForecast(company=co, base_logit=logit(b), signal=S, signal_confidence=float(np.clip(c, 0, 1)),
-                               features=f, feature_notes=notes)
+                notes.append(
+                    "The walk-forward backtest did not beat a constant base rate, so the price/results signal gets zero weight."
+                )
+        out[co] = BaseForecast(
+            company=co, base_logit=logit(b), signal=S, signal_confidence=float(np.clip(c, 0, 1)), features=f, feature_notes=notes
+        )
     return out
 
 
@@ -117,6 +127,8 @@ def components(base: BaseForecast, tilt_logit: float, cfg: Config) -> dict[str, 
     """Logit decomposition for ForecastRecord.components."""
     lam = float(base.features.get("lam", cfg.forecast.lam))
     cap = cfg.forecast.text_tilt_cap_logit
-    return {"base_rate": base.base_logit, "signal": lam * base.signal_confidence * base.signal,
-            "text_tilt": float(np.clip(tilt_logit if np.isfinite(tilt_logit) else 0.0, -cap, cap))}
-
+    return {
+        "base_rate": base.base_logit,
+        "signal": lam * base.signal_confidence * base.signal,
+        "text_tilt": float(np.clip(tilt_logit if np.isfinite(tilt_logit) else 0.0, -cap, cap)),
+    }

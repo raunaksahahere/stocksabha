@@ -281,7 +281,7 @@ export default function Judge() {
               </label>
             </div>
           )}
-          <p className="small muted">Source credibility is looked up from the source type only, never from what the text claims about itself.</p>
+          <p className="small muted">Credibility comes from the source type and, for official sources, a matching official link, never from what the text claims about itself.</p>
           <button type="submit" className="btn btn-primary btn-lg" disabled={running}>
             {running ? "Desk is working…" : "Add to feed & re-run analysis"}
           </button>

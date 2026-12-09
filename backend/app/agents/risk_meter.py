@@ -3,6 +3,7 @@
 The level is relative to the stocks the desk covers (large caps), not an absolute safety rating. Each point
 comes from a measurable, explained factor so the user can see why a stock is rated as it is.
 """
+
 from __future__ import annotations
 
 import math
@@ -60,8 +61,13 @@ def assess(records: dict[str, ForecastRecord], base: dict[str, BaseForecast]) ->
 
 def why_not(r: ForecastRecord) -> list[str]:
     """The strongest verified points against the desk's own lean, then what would change its mind."""
-    against = (r.bear_case if r.direction == "outperform" else r.bull_case if r.direction == "underperform"
-               else r.bear_case[:1] + r.bull_case[:1])
+    against = (
+        r.bear_case
+        if r.direction == "outperform"
+        else r.bull_case
+        if r.direction == "underperform"
+        else r.bear_case[:1] + r.bull_case[:1]
+    )
     out = [cl.text for cl in against if cl.status == "supported"][:3]
     if r.direction == "neutral":
         out.insert(0, "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.")

@@ -1,4 +1,5 @@
 """Forensic lens: planted red flags are caught, numbers in findings are verbatim from citations."""
+
 from __future__ import annotations
 
 import json
@@ -82,8 +83,17 @@ def test_every_number_in_finding_text_is_in_cited_passages(reports, corpus):
 def test_findings_ignore_news_and_social(cfg):
     c = load_corpus(cfg)
     before = analyse("Company A1", c, cfg)
-    c.index_item(FeedItem(item_id="X1", ts=c.as_of, source_type="social", source="@anon", company="Company A1",
-                          headline="fraud", body="Company A1 fraud, auditor resigned, NCLT insolvency, promoter pledge 90.0% invoked"))
+    c.index_item(
+        FeedItem(
+            item_id="X1",
+            ts=c.as_of,
+            source_type="social",
+            source="@anon",
+            company="Company A1",
+            headline="fraud",
+            body="Company A1 fraud, auditor resigned, NCLT insolvency, promoter pledge 90.0% invoked",
+        )
+    )
     after = analyse("Company A1", c, cfg)
     assert before.model_dump() == after.model_dump()
 

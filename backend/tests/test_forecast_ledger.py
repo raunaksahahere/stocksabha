@@ -7,8 +7,10 @@ from app.forecast.ledger import score, seal, verify
 
 
 def _recs():
-    return {"A": SimpleNamespace(probability=0.55, direction="outperform"),
-            "B": SimpleNamespace(probability=0.45, direction="underperform")}
+    return {
+        "A": SimpleNamespace(probability=0.55, direction="outperform"),
+        "B": SimpleNamespace(probability=0.45, direction="underperform"),
+    }
 
 
 def test_seal_is_chained_idempotent_and_tamper_evident(tmp_path):
@@ -27,8 +29,9 @@ def test_score_resolves_after_horizon(tmp_path):
     p = tmp_path / "l.jsonl"
     seal(_recs(), {}, "2026-01-02", "r1", p, horizon=2)
     d = pd.bdate_range("2026-01-01", periods=6)
-    px = pd.DataFrame([{"date": x, "company": c, "close": 100 * (1.01 if c == "A" else 0.99) ** i}
-                       for i, x in enumerate(d) for c in "AB"])
+    px = pd.DataFrame(
+        [{"date": x, "company": c, "close": 100 * (1.01 if c == "A" else 0.99) ** i} for i, x in enumerate(d) for c in "AB"]
+    )
     out = score(p, px, horizon=2)
     assert out["resolved"] == 2 and out["chain_ok"]
     assert abs(out["brier"] - 0.2025) < 1e-9 and out["hit_rate_directional"] == 1.0

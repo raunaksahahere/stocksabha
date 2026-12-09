@@ -2263,3 +2263,19 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
 .convene-bar .field { flex: 1 1 240px; min-width: 0; margin-bottom: 0; }
 .convene-bar .field select { width: 100%; min-width: 0; text-overflow: ellipsis; }
 .convene-bar .field:has(.chips) { flex: 0 0 auto; }
+
+/* ───────── touch targets ─────────
+   Primary controls are at least 44x44 px (WCAG 2.5.5); inline citation chips and glossary terms that sit inside
+   running text are at least 24 px (WCAG 2.5.8) so they stay readable in a sentence. */
+.btn, .btn-sm, .icon-btn, .chip-btn, .seg button, .nav a, .tabs button, .modal-actions .btn,
+.field select, .field input, .search input, .toolbar select, textarea {
+  min-height: 44px;
+}
+.icon-btn, .seg button { min-width: 44px; }
+.btn, .btn-sm, .chip-btn, .nav a, .seg button { display: inline-flex; align-items: center; justify-content: center; }
+.cite-chip { min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; justify-content: center; }
+.term { min-height: 24px; }
+@media (max-width: 480px) {
+  .main { overflow-wrap: anywhere; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+}

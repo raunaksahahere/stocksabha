@@ -8,6 +8,7 @@ Contract used by every other module:
     corpus.index_item(feed_item)      -> (Document, [Passage])  # only for items the guard accepted
     corpus.feed                       -> list[FeedItem]  (raw, UNTRUSTED, NOT indexed)
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -59,8 +60,17 @@ def chunk(doc: Document) -> list[Passage]:
     if cur_s is not None:
         windows.append((cur_s, cur_e))  # last window
     return [
-        Passage(passage_id=f"{doc.doc_id}#p-{i:04d}", doc_id=doc.doc_id, company=doc.company, doc_type=doc.doc_type,
-                date=doc.date, title=doc.title, char_start=s, char_end=e, text=text[s:e])
+        Passage(
+            passage_id=f"{doc.doc_id}#p-{i:04d}",
+            doc_id=doc.doc_id,
+            company=doc.company,
+            doc_type=doc.doc_type,
+            date=doc.date,
+            title=doc.title,
+            char_start=s,
+            char_end=e,
+            text=text[s:e],
+        )
         for i, (s, e) in enumerate(windows)
     ]
 
@@ -68,11 +78,21 @@ def chunk(doc: Document) -> list[Passage]:
 def _render_result(r: pd.Series) -> str:
     def f(k, label):
         return f"{label}: Rs {r[k]:,.1f} Cr" if k in r and pd.notna(r[k]) else ""
-    parts = [f("revenue", "Revenue"), f("ebitda", "EBITDA"), f("pat", "PAT"), f("cfo", "Cash flow from operations"),
-             f("receivables", "Receivables"), f("total_debt", "Total debt"), f("other_income", "Other income")]
+
+    parts = [
+        f("revenue", "Revenue"),
+        f("ebitda", "EBITDA"),
+        f("pat", "PAT"),
+        f("cfo", "Cash flow from operations"),
+        f("receivables", "Receivables"),
+        f("total_debt", "Total debt"),
+        f("other_income", "Other income"),
+    ]
     if "promoter_pledge_pct" in r and pd.notna(r["promoter_pledge_pct"]):
         parts.append(f"Promoter pledge: {r['promoter_pledge_pct']:.1f}%")
-    return f"{r['company']} | {r['quarter']} results (period ending {r['period_end']}) | " + " | ".join(p for p in parts if p) + "."
+    return (
+        f"{r['company']} | {r['quarter']} results (period ending {r['period_end']}) | " + " | ".join(p for p in parts if p) + "."
+    )
 
 
 @dataclass
@@ -104,9 +124,16 @@ class Corpus:
 
     def index_item(self, item: FeedItem) -> tuple[Document, list[Passage]]:
         text = (item.headline + ". " if item.headline else "") + item.body
-        doc = Document(doc_id=doc_id_for(text, item.company, item.ts[:10], "news"),
-                       doc_type="news" if item.source_type != "social" else "social", company=item.company,
-                       date=item.ts[:10], title=item.headline, source=item.source, source_path=f"feed/{item.item_id}", text=text)
+        doc = Document(
+            doc_id=doc_id_for(text, item.company, item.ts[:10], "news"),
+            doc_type="news" if item.source_type != "social" else "social",
+            company=item.company,
+            date=item.ts[:10],
+            title=item.headline,
+            source=item.source,
+            source_path=f"feed/{item.item_id}",
+            text=text,
+        )
         return doc, self._add_doc(doc)
 
     def _build(self) -> None:
@@ -123,8 +150,9 @@ class Corpus:
     def companies(self) -> list[str]:
         return list(self.raw.companies["company"])
 
-    def retrieve(self, query: str, company: str | None, k: int = 8, doc_types: list[str] | None = None,
-                 include_macro: bool = True) -> list[Passage]:
+    def retrieve(
+        self, query: str, company: str | None, k: int = 8, doc_types: list[str] | None = None, include_macro: bool = True
+    ) -> list[Passage]:
         """BM25 with hard filters applied BEFORE scoring: company (+macro) and date <= as_of."""
         if self._bm25 is None:
             self._build()
@@ -151,13 +179,31 @@ def load_corpus(cfg: Config, adapter=None, data_dir: Path | None = None) -> Corp
     as_of = cfg.as_of or str(raw.prices["date"].max())
     c = Corpus(as_of=as_of, raw=raw, feed=list(raw.feed))
     for d in raw.documents:
-        c._add_doc(Document(doc_id=doc_id_for(d["text"], d.get("company"), d["date"], d["doc_type"]), doc_type=d["doc_type"],
-                            company=d.get("company"), date=d["date"], title=d.get("title", ""), source=d.get("source", ""),
-                            source_path=f"documents/{d['doc_type']}", text=d["text"]))
+        c._add_doc(
+            Document(
+                doc_id=doc_id_for(d["text"], d.get("company"), d["date"], d["doc_type"]),
+                doc_type=d["doc_type"],
+                company=d.get("company"),
+                date=d["date"],
+                title=d.get("title", ""),
+                source=d.get("source", ""),
+                source_path=f"documents/{d['doc_type']}",
+                text=d["text"],
+            )
+        )
     for _, r in raw.results.iterrows():
         text = _render_result(r)
         pub = str((pd.Timestamp(r["period_end"]) + pd.Timedelta(days=20)).date())
-        c._add_doc(Document(doc_id=doc_id_for(text, r["company"], pub, "result"), doc_type="result", company=r["company"],
-                            date=pub, title=f"{r['company']} {r['quarter']} results", source="exchange_filing",
-                            source_path="results.csv", text=text))
+        c._add_doc(
+            Document(
+                doc_id=doc_id_for(text, r["company"], pub, "result"),
+                doc_type="result",
+                company=r["company"],
+                date=pub,
+                title=f"{r['company']} {r['quarter']} results",
+                source="exchange_filing",
+                source_path="results.csv",
+                text=text,
+            )
+        )
     return c

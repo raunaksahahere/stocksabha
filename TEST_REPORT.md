@@ -1,0 +1,59 @@
+# StockSabha verification report
+
+Measured on 9 December 2026 against the real NSE snapshot (`backend/data/real`, 53 companies) in rule-based mode
+(no LLM server), so every number below can be reproduced with `make test` and `make desk`.
+
+## Code checks
+
+| Check | Command | Observed outcome |
+|---|---|---|
+| Backend tests | `pytest -q --cov=app` | **134 passed**, 91% line coverage (CI fails below 85%) |
+| Frontend unit and accessibility tests | `npm test` | **17 passed** (4 files) |
+| Python lint (incl. bandit security rules) | `ruff check app scripts tests` | 0 findings |
+| Python formatting | `ruff format --check app scripts tests` | 75 files formatted |
+| Static types | `mypy` | 0 errors in 52 source files |
+| TypeScript and React lint (incl. jsx-a11y strict) | `npx eslint . --max-warnings 0` / `tsc -b` | 0 findings, 0 type errors |
+| Python dependency audit | `pip-audit -r requirements.txt` | 0 known vulnerabilities (CI) |
+| npm dependency audit | `npm audit` | 0 vulnerabilities |
+| Production build | `npm run build` | passes; pages other than the desk are lazy-loaded |
+| Refactor safety | forecasts before vs after the lint, typing and formatting passes | identical probability, direction, risk level and thesis for all 53 companies |
+
+All of the above run in GitHub Actions on every push (`.github/workflows/ci.yml`).
+
+## Research quality (`outputs/`)
+
+| Check | Observed outcome |
+|---|---|
+| Citation audit (`citations_audit.json`) | 440 claims, 383 citations; precision 1.0, support 1.0, coverage 1.0; 0 look-ahead, 0 cross-company, 0 dead links |
+| Calibration backtest (`calibration_backtest.md`) | model Brier 0.2491 = constant base rate 0.2491 < always-50% 0.2500. The 90% bootstrap interval includes zero, so **no edge is claimed** and the signal weight is set to 0 by rule |
+| Sealed forecast ledger (`forecast_ledger.jsonl`) | hash chain verifies; each forecast carries its resolution date before the outcome exists |
+| Feed screening (`manipulation_report.json`) | 549 items: 137 accepted, 363 down-weighted, 35 quarantined, 12 pending verification, 2 dropped |
+
+## Market-shock scenarios (`outputs/shock_demo.json`)
+
+| Scenario | Guard decision | Forecasts changed |
+|---|---|---|
+| RBI repo-rate hike with an rbi.org.in link | accepted (official, corroborated by 29 sources) | 53 of 53, by rate sensitivity |
+| Fake fraud rumour from a new low-follower account | pending verification | 0 |
+| Poisoned "exchange filing" with prompt-injection text | dropped (manipulative) | 0 |
+
+## Security behaviour (`backend/tests/test_security.py`, 13 tests)
+
+- Security headers on every response, including errors: CSP, `X-Frame-Options: DENY`, `nosniff`, `no-referrer`, `Cache-Control: no-store`.
+- POST bodies over 64 KB return 413; non-JSON POST bodies return 415; unknown fields and out-of-range values return 422.
+- Per-client sliding-window rate limits (429 with `Retry-After`) on the routes that do expensive work.
+- Admin key compared in constant time; CORS limited to listed origins and GET/POST.
+
+## Accessibility
+
+- axe-core (WCAG 2 A/AA) reports no violations on the desk, company, Sabha, judge and portfolio views, the
+  disclaimer dialog and the risk meter (`src/__tests__/a11y.test.tsx`).
+- Every colour token pair meets WCAG AA contrast in light and dark themes.
+- Skip link, focus-trapped dialogs, keyboard-operable glossary terms, a screen-reader-friendly typewriter and
+  `prefers-reduced-motion` support. Primary controls are at least 44 px; inline citation chips at least 24 px.
+
+## Limits of this report
+
+Automated checks are not a WCAG certification, a penetration test or proof of forecasting skill. The backtest
+shows no demonstrated edge over the base rate, and the desk says so in its own output. Paper trading only; not
+investment advice.

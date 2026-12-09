@@ -7,6 +7,7 @@ or reordering any earlier line breaks the chain. Committing the ledger to git ad
 `score()` resolves every forecast whose resolves_on date is covered by a price file and reports Brier
 against the constant base rate and a coin flip.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -62,10 +63,19 @@ def seal(records: dict, base: dict, as_of: str, run_id: str, path: Path, horizon
             if (c, as_of) in have:
                 continue
             r = records[c]
-            row = {"seq": len(rows) + added, "run_id": run_id, "sealed_at": now, "as_of": as_of, "resolves_on": resolves,
-                   "company": c, "probability": round(float(r.probability), 4),
-                   "base_rate": round(float(base_rate(base.get(c))), 4), "direction": r.direction, "event": EVENT,
-                   "prev_hash": prev}
+            row = {
+                "seq": len(rows) + added,
+                "run_id": run_id,
+                "sealed_at": now,
+                "as_of": as_of,
+                "resolves_on": resolves,
+                "company": c,
+                "probability": round(float(r.probability), 4),
+                "base_rate": round(float(base_rate(base.get(c))), 4),
+                "direction": r.direction,
+                "event": EVENT,
+                "prev_hash": prev,
+            }
             row["hash"] = _h(row)
             prev = row["hash"]
             f.write(json.dumps(row, sort_keys=True) + "\n")
@@ -97,7 +107,17 @@ def score(path: Path, prices: pd.DataFrame, horizon: int = 20) -> dict:
     probs = np.array([x["probability"] for x in res])
     bases = np.array([x["base_rate"] for x in res])
     outcomes = np.array([x["outcome"] for x in res])
-    return {"chain_ok": ok, "rows": n, "resolved": len(res), "pending": n - len(res),
-            "brier": float(np.mean((probs - outcomes) ** 2)), "brier_base_rate": float(np.mean((bases - outcomes) ** 2)), "brier_coin": 0.25,
-            "hit_rate_directional": float(np.mean([(x["direction"] == "outperform") == bool(x["outcome"])
-                                                   for x in res if x["direction"] != "neutral"] or [np.nan]))}
+    return {
+        "chain_ok": ok,
+        "rows": n,
+        "resolved": len(res),
+        "pending": n - len(res),
+        "brier": float(np.mean((probs - outcomes) ** 2)),
+        "brier_base_rate": float(np.mean((bases - outcomes) ** 2)),
+        "brier_coin": 0.25,
+        "hit_rate_directional": float(
+            np.mean(
+                [(x["direction"] == "outperform") == bool(x["outcome"]) for x in res if x["direction"] != "neutral"] or [np.nan]
+            )
+        ),
+    }

@@ -1,4 +1,5 @@
 """Citation self-test harness. Runs on the synthetic fixture, no LLM."""
+
 from __future__ import annotations
 
 import re
@@ -50,7 +51,7 @@ def test_quote_exactness_is_100_percent(corpus):
     for c in claims:
         for cit in c.citations:
             doc = corpus.doc(cit.doc_id)
-            assert doc.text[cit.char_start:cit.char_end] == cit.quote
+            assert doc.text[cit.char_start : cit.char_end] == cit.quote
             assert 20 <= len(cit.quote) <= 300 or cit.quote == corpus.passage(cit.passage_id).text.strip()
 
 
@@ -66,18 +67,19 @@ def test_paraphrase_with_rounding_supported(corpus):
 
 def test_number_mutation_detected(corpus):
     p = _a1(corpus)
-    c, reasons = verify_claim_detailed("Company A1 reported revenue of Rs 2,823.9 Cr", [p.passage_id], corpus,
-                                       corpus.as_of, "Company A1")
+    c, reasons = verify_claim_detailed(
+        "Company A1 reported revenue of Rs 2,823.9 Cr", [p.passage_id], corpus, corpus.as_of, "Company A1"
+    )
     assert c.status == "insufficient_evidence" and "number_not_in_quote" in reasons and not c.citations
 
 
 def test_cross_company_detected(corpus):
     p = _a1(corpus)
-    c, reasons = verify_claim_detailed("Company A1 reported revenue of Rs 2,723.9 Cr", [p.passage_id], corpus,
-                                       corpus.as_of, "Company A2")
+    c, reasons = verify_claim_detailed(
+        "Company A1 reported revenue of Rs 2,723.9 Cr", [p.passage_id], corpus, corpus.as_of, "Company A2"
+    )
     assert c.status == "insufficient_evidence" and "cross_company" in reasons
-    _c2, r2 = verify_claim_detailed("Company A2 reported revenue of Rs 2,723.9 Cr", [p.passage_id], corpus,
-                                   corpus.as_of, None)
+    _c2, r2 = verify_claim_detailed("Company A2 reported revenue of Rs 2,723.9 Cr", [p.passage_id], corpus, corpus.as_of, None)
     assert "entity_mismatch" in r2
 
 
@@ -89,8 +91,12 @@ def test_lookahead_detected(corpus):
 
 def test_dead_link_and_alias_mapping(corpus):
     p = _a1(corpus)
-    ans = LLMAnswer(claims=[LLMClaim(claim="Company A1 reported revenue of Rs 2,723.9 Cr", passage_ids=["P1"]),
-                            LLMClaim(claim="Company A1 reported revenue of Rs 2,723.9 Cr", passage_ids=["P7"])])
+    ans = LLMAnswer(
+        claims=[
+            LLMClaim(claim="Company A1 reported revenue of Rs 2,723.9 Cr", passage_ids=["P1"]),
+            LLMClaim(claim="Company A1 reported revenue of Rs 2,723.9 Cr", passage_ids=["P7"]),
+        ]
+    )
     claims = map_llm_answer(ans, {"P1": p.passage_id}, corpus, corpus.as_of, "Company A1")
     assert len(claims) == 1 and claims[0].status == "supported"  # unknown alias P7 dropped
     _c, reasons = verify_claim_detailed("anything at all here", ["D-nope#p-0001"], corpus, corpus.as_of)
@@ -121,8 +127,11 @@ def test_refusal_returns_insufficient_evidence(corpus):
 
 
 def test_mutation_harness_detects_95_percent(corpus):
-    base = [(p, c) for p, c in _templated(corpus, doc_types=["result", "filing"]) if c.status == "supported"
-            and extract_numbers(c.text)]
+    base = [
+        (p, c)
+        for p, c in _templated(corpus, doc_types=["result", "filing"])
+        if c.status == "supported" and extract_numbers(c.text)
+    ]
     assert len(base) >= 40
     pool = list(corpus.passages.values())
     detected, total = 0, 0
@@ -133,7 +142,7 @@ def test_mutation_harness_detects_95_percent(corpus):
             other = pool[(i * 7 + 3) % len(pool)]
             if other.passage_id == p.passage_id:
                 other = pool[(i * 7 + 4) % len(pool)]
-            bad = c.model_copy(update={"citations": [cit.model_copy(update={"quote": other.text[:len(cit.quote)]})]})
+            bad = c.model_copy(update={"citations": [cit.model_copy(update={"quote": other.text[: len(cit.quote)]})]})
         elif kind == 1:  # flip a number in the claim
             v = re.findall(r"\d[\d,]*\.\d", c.text) or re.findall(r"\d+", c.text)
             tgt = v[0]
@@ -143,8 +152,9 @@ def test_mutation_harness_detects_95_percent(corpus):
             other = next(q for q in pool[i:] + pool if q.company and q.company != p.company)
             bad = c.model_copy(update={"citations": [make_citation(other, c.text)]})
         elif kind == 3:  # offsets shifted
-            bad = c.model_copy(update={"citations": [cit.model_copy(update={"char_start": cit.char_start + 2,
-                                                                            "char_end": cit.char_end + 2})]})
+            bad = c.model_copy(
+                update={"citations": [cit.model_copy(update={"char_start": cit.char_start + 2, "char_end": cit.char_end + 2})]}
+            )
         else:  # dead link
             bad = c.model_copy(update={"citations": [cit.model_copy(update={"passage_id": cit.doc_id + "#p-9999"})]})
         total += 1

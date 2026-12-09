@@ -19,3 +19,5 @@ backend/data/market_wide/
 llm_server/finetune/out/
 .coverage
 htmlcov/
+test-results/
+playwright-report/

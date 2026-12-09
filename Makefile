@@ -14,7 +14,7 @@ demo:             ## regenerate every file in outputs/ (deterministic, no LLM ne
 	cd backend && DATA_DIR=$(DATA) $(PY) scripts/run_desk.py && $(PY) scripts/update_readme.py
 
 test:             ## run every check: backend lint + tests, frontend lint + tests
-	cd backend && $(PY) -m ruff check app scripts tests && $(PY) -m mypy && $(PY) -m pytest -q
+	cd backend && $(PY) -m ruff check app scripts tests && $(PY) -m ruff format --check app scripts tests && $(PY) -m mypy && $(PY) -m pytest -q
 	cd frontend && npm run lint && npm test
 
 api:              ## run the backend locally on :8000

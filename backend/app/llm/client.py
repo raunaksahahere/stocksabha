@@ -11,6 +11,7 @@ Safety properties:
   * circuit breaker: 2 consecutive failures => 60 s of rule-based mode
   * per-run call cap (cfg.max_calls_per_run); reset with .new_run()
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -41,12 +42,17 @@ def _strip_json(text: str) -> str:
     if text.startswith("```"):
         text = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", text).strip()
     i, j = text.find("{"), text.rfind("}")
-    return text[i:j + 1] if i >= 0 and j > i else text
+    return text[i : j + 1] if i >= 0 and j > i else text
 
 
 class LLMClient:
-    def __init__(self, cfg: Config | LLMCfg | None = None, cache_dir: Path | None = None,
-                 transport: httpx.BaseTransport | None = None, now=time.monotonic):
+    def __init__(
+        self,
+        cfg: Config | LLMCfg | None = None,
+        cache_dir: Path | None = None,
+        transport: httpx.BaseTransport | None = None,
+        now=time.monotonic,
+    ):
         if isinstance(cfg, Config):
             self.cfg: LLMCfg = cfg.llm
             cache_dir = cache_dir or cfg.cache_dir
@@ -116,8 +122,7 @@ class LLMClient:
             "temperature": 0,
             "max_tokens": self.cfg.max_tokens,
             "stream": False,
-            "response_format": {"type": "json_schema",
-                                "json_schema": {"name": name, "schema": schema, "strict": True}},
+            "response_format": {"type": "json_schema", "json_schema": {"name": name, "schema": schema, "strict": True}},
         }
         if "qwen3" in model.lower():
             body["think"] = False  # native Ollama flag
@@ -137,8 +142,9 @@ class LLMClient:
             self._fail(f"{type(e).__name__}: {e}")
             return None
 
-    def chat_json(self, system: str, user: str, schema: type[BaseModel], purpose: str,
-                  model: str | None = None) -> Optional[BaseModel]:
+    def chat_json(
+        self, system: str, user: str, schema: type[BaseModel], purpose: str, model: str | None = None
+    ) -> Optional[BaseModel]:
         try:
             return self._chat_json(system, user, schema, purpose, model)
         except Exception as e:  # never raise
@@ -177,8 +183,13 @@ class LLMClient:
                 if attempt == 0:
                     messages = messages + [
                         {"role": "assistant", "content": raw[:1500]},
-                        {"role": "user", "content": "Your JSON did not validate: " + str(e)[:600]
-                         + "\nReturn ONLY corrected JSON matching the schema."}]
+                        {
+                            "role": "user",
+                            "content": "Your JSON did not validate: "
+                            + str(e)[:600]
+                            + "\nReturn ONLY corrected JSON matching the schema.",
+                        },
+                    ]
                     continue
                 self._fail("schema validation failed twice")
                 return None

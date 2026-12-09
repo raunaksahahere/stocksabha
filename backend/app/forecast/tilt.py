@@ -1,13 +1,14 @@
 """Bounded log-odds tilt from extracted evidence.
 
-    delta_k = 0.04 * sign * magnitude_mult * credibility
-        sign: positive +1, negative -1, neutral 0
-        magnitude_mult: low 0.5, medium 1.0, high 1.5
-        credibility in [0, 1] (0 => no effect; quarantined/fake items arrive with 0)
-    per item |delta_k| <= cfg.forecast.per_item_tilt_cap_logit
-    evidence sharing a source_item counts once (largest |delta| kept)
-    tilt = clip(sum_k delta_k, +/- cfg.forecast.text_tilt_cap_logit)
+delta_k = 0.04 * sign * magnitude_mult * credibility
+    sign: positive +1, negative -1, neutral 0
+    magnitude_mult: low 0.5, medium 1.0, high 1.5
+    credibility in [0, 1] (0 => no effect; quarantined/fake items arrive with 0)
+per item |delta_k| <= cfg.forecast.per_item_tilt_cap_logit
+evidence sharing a source_item counts once (largest |delta| kept)
+tilt = clip(sum_k delta_k, +/- cfg.forecast.text_tilt_cap_logit)
 """
+
 from __future__ import annotations
 
 import math

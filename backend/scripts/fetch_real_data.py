@@ -14,6 +14,7 @@ The organisers confirmed that public market data is allowed; only improper acces
 company information is forbidden. The output is a small, dated snapshot (see SOURCE.json); re-run
 this script to refresh it. Outlet → source tier mapping lives in OUTLET_TIERS below.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -42,28 +43,102 @@ MACRO_TICKERS = {"^NSEI": "Nifty 50", "^INDIAVIX": "India VIX", "USDINR=X": "USD
 OUTLET_TIERS = {
     "exchange_filing": ["bseindia", "nseindia", "bse ", "nse "],
     "regulator": ["reserve bank of india", "rbi.org", "sebi.gov", "pib", "press information bureau"],
-    "newswire": ["economic times", "economictimes", "livemint", "mint", "business standard", "moneycontrol", "reuters",
-                 "bloomberg", "the hindu", "businessline", "financial express", "ndtv", "cnbc", "pti", "press trust",
-                 "times of india", "hindustan times", "indian express", "business today", "zee business", "fortune india",
-                 "outlook", "dd news", "et now", "the print", "theprint", "deccan herald", "news18", "forbes india",
-                 "india today", "firstpost", "scroll", "the wire", "financial times", "wall street journal", "nikkei"],
+    "newswire": [
+        "economic times",
+        "economictimes",
+        "livemint",
+        "mint",
+        "business standard",
+        "moneycontrol",
+        "reuters",
+        "bloomberg",
+        "the hindu",
+        "businessline",
+        "financial express",
+        "ndtv",
+        "cnbc",
+        "pti",
+        "press trust",
+        "times of india",
+        "hindustan times",
+        "indian express",
+        "business today",
+        "zee business",
+        "fortune india",
+        "outlook",
+        "dd news",
+        "et now",
+        "the print",
+        "theprint",
+        "deccan herald",
+        "news18",
+        "forbes india",
+        "india today",
+        "firstpost",
+        "scroll",
+        "the wire",
+        "financial times",
+        "wall street journal",
+        "nikkei",
+    ],
     "social": ["linkedin", "twitter", "x.com", "reddit", "youtube", "facebook", "instagram", "telegram", "quora", "medium"],
 }
 
 # short search names; the longName from Yahoo is too formal for headline search
 SEARCH_NAME = {
-    "HDFCBANK": "HDFC Bank", "ICICIBANK": "ICICI Bank", "KOTAKBANK": "Kotak Mahindra Bank", "AXISBANK": "Axis Bank",
-    "SBIN": "State Bank of India", "BAJFINANCE": "Bajaj Finance", "INDUSINDBK": "IndusInd Bank", "BAJAJFINSV": "Bajaj Finserv",
-    "TCS": "TCS", "INFY": "Infosys", "WIPRO": "Wipro", "HCLTECH": "HCLTech", "TECHM": "Tech Mahindra",
-    "HINDUNILVR": "Hindustan Unilever", "ITC": "ITC", "NESTLEIND": "Nestle India", "BRITANNIA": "Britannia",
-    "DABUR": "Dabur", "MARICO": "Marico", "TATACONSUM": "Tata Consumer", "SUNPHARMA": "Sun Pharma",
-    "DRREDDY": "Dr Reddy's", "CIPLA": "Cipla", "LUPIN": "Lupin", "DIVISLAB": "Divi's Laboratories", "MARUTI": "Maruti Suzuki",
-    "M&M": "Mahindra & Mahindra", "TATAMOTORS": "Tata Motors", "BAJAJ-AUTO": "Bajaj Auto", "HEROMOTOCO": "Hero MotoCorp",
-    "EICHERMOT": "Eicher Motors", "RELIANCE": "Reliance Industries", "ONGC": "ONGC", "BPCL": "BPCL", "IOC": "Indian Oil",
-    "NTPC": "NTPC", "POWERGRID": "Power Grid", "GAIL": "GAIL", "DLF": "DLF", "GODREJPROP": "Godrej Properties",
-    "OBEROIRLTY": "Oberoi Realty", "TATASTEEL": "Tata Steel", "HINDALCO": "Hindalco", "JSWSTEEL": "JSW Steel",
-    "VEDL": "Vedanta", "COALINDIA": "Coal India", "NMDC": "NMDC", "LT": "Larsen & Toubro", "ULTRACEMCO": "UltraTech Cement",
-    "ASIANPAINT": "Asian Paints", "TITAN": "Titan", "BHARTIARTL": "Bharti Airtel", "ADANIPORTS": "Adani Ports",
+    "HDFCBANK": "HDFC Bank",
+    "ICICIBANK": "ICICI Bank",
+    "KOTAKBANK": "Kotak Mahindra Bank",
+    "AXISBANK": "Axis Bank",
+    "SBIN": "State Bank of India",
+    "BAJFINANCE": "Bajaj Finance",
+    "INDUSINDBK": "IndusInd Bank",
+    "BAJAJFINSV": "Bajaj Finserv",
+    "TCS": "TCS",
+    "INFY": "Infosys",
+    "WIPRO": "Wipro",
+    "HCLTECH": "HCLTech",
+    "TECHM": "Tech Mahindra",
+    "HINDUNILVR": "Hindustan Unilever",
+    "ITC": "ITC",
+    "NESTLEIND": "Nestle India",
+    "BRITANNIA": "Britannia",
+    "DABUR": "Dabur",
+    "MARICO": "Marico",
+    "TATACONSUM": "Tata Consumer",
+    "SUNPHARMA": "Sun Pharma",
+    "DRREDDY": "Dr Reddy's",
+    "CIPLA": "Cipla",
+    "LUPIN": "Lupin",
+    "DIVISLAB": "Divi's Laboratories",
+    "MARUTI": "Maruti Suzuki",
+    "M&M": "Mahindra & Mahindra",
+    "TATAMOTORS": "Tata Motors",
+    "BAJAJ-AUTO": "Bajaj Auto",
+    "HEROMOTOCO": "Hero MotoCorp",
+    "EICHERMOT": "Eicher Motors",
+    "RELIANCE": "Reliance Industries",
+    "ONGC": "ONGC",
+    "BPCL": "BPCL",
+    "IOC": "Indian Oil",
+    "NTPC": "NTPC",
+    "POWERGRID": "Power Grid",
+    "GAIL": "GAIL",
+    "DLF": "DLF",
+    "GODREJPROP": "Godrej Properties",
+    "OBEROIRLTY": "Oberoi Realty",
+    "TATASTEEL": "Tata Steel",
+    "HINDALCO": "Hindalco",
+    "JSWSTEEL": "JSW Steel",
+    "VEDL": "Vedanta",
+    "COALINDIA": "Coal India",
+    "NMDC": "NMDC",
+    "LT": "Larsen & Toubro",
+    "ULTRACEMCO": "UltraTech Cement",
+    "ASIANPAINT": "Asian Paints",
+    "TITAN": "Titan",
+    "BHARTIARTL": "Bharti Airtel",
+    "ADANIPORTS": "Adani Ports",
     "GRASIM": "Grasim",
 }
 
@@ -143,19 +218,31 @@ def fundamentals(tk, ticker: str) -> list[dict]:
         pat = _row(inc, ["Net Income", "Net Income Common Stockholders"], col)
         if rev is None or pat is None:
             continue
-        rows.append(dict(
-            company=ticker, quarter=_fy_quarter(pd.Timestamp(col)), period_end=pd.Timestamp(col).date().isoformat(),
-            revenue=rev, ebitda=_row(inc, ["EBITDA", "Normalized EBITDA"], col), pat=pat,
-            cfo=_row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], col),
-            receivables=_row(bs, ["Accounts Receivable", "Receivables"], col), inventory=_row(bs, ["Inventory"], col),
-            total_debt=_row(bs, ["Total Debt"], col), net_worth=_row(bs, ["Stockholders Equity", "Common Stock Equity"], col),
-            other_income=_row(inc, ["Other Non Operating Income Expenses", "Other Income Expense"], col),
-            promoter_pledge_pct=None))
+        rows.append(
+            dict(
+                company=ticker,
+                quarter=_fy_quarter(pd.Timestamp(col)),
+                period_end=pd.Timestamp(col).date().isoformat(),
+                revenue=rev,
+                ebitda=_row(inc, ["EBITDA", "Normalized EBITDA"], col),
+                pat=pat,
+                cfo=_row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], col),
+                receivables=_row(bs, ["Accounts Receivable", "Receivables"], col),
+                inventory=_row(bs, ["Inventory"], col),
+                total_debt=_row(bs, ["Total Debt"], col),
+                net_worth=_row(bs, ["Stockholders Equity", "Common Stock Equity"], col),
+                other_income=_row(inc, ["Other Non Operating Income Expenses", "Other Income Expense"], col),
+                promoter_pledge_pct=None,
+            )
+        )
     return rows
 
 
-WB_SERIES = {"FP.CPI.TOTL.ZG": "CPI inflation (annual %)", "NY.GDP.MKTP.KD.ZG": "real GDP growth (annual %)",
-             "FR.INR.LEND": "bank lending rate (%)"}
+WB_SERIES = {
+    "FP.CPI.TOTL.ZG": "CPI inflation (annual %)",
+    "NY.GDP.MKTP.KD.ZG": "real GDP growth (annual %)",
+    "FR.INR.LEND": "bank lending rate (%)",
+}
 
 
 def official_docs(as_of: str, names: dict[str, str]) -> list[dict]:
@@ -174,9 +261,16 @@ def official_docs(as_of: str, names: dict[str, str]) -> list[dict]:
                 continue
             low = title.lower()
             co = next((t for t, n in names.items() if len(n) > 4 and n.split(" Limited")[0].lower() in low), None)
-            docs.append(dict(doc_type="filing" if co else "macro", company=co, date=d, title=f"SEBI: {title[:120]}",
-                             source="Securities and Exchange Board of India (official RSS)",
-                             text=f"SEBI published on {d}: {title}. Link: {it.findtext('link') or ''}"))
+            docs.append(
+                dict(
+                    doc_type="filing" if co else "macro",
+                    company=co,
+                    date=d,
+                    title=f"SEBI: {title[:120]}",
+                    source="Securities and Exchange Board of India (official RSS)",
+                    text=f"SEBI published on {d}: {title}. Link: {it.findtext('link') or ''}",
+                )
+            )
     except Exception as e:
         print(f"  ! SEBI feed failed: {e}")
     bits = []
@@ -189,8 +283,16 @@ def official_docs(as_of: str, names: dict[str, str]) -> list[dict]:
         except Exception as e:
             print(f"  ! World Bank {code} failed: {e}")
     if bits:
-        docs.append(dict(doc_type="macro", company=None, date=as_of, title="India macro indicators (World Bank)",
-                         source="World Bank Open Data API", text="; ".join(bits) + "."))
+        docs.append(
+            dict(
+                doc_type="macro",
+                company=None,
+                date=as_of,
+                title="India macro indicators (World Bank)",
+                source="World Bank Open Data API",
+                text="; ".join(bits) + ".",
+            )
+        )
     return docs
 
 
@@ -206,8 +308,16 @@ def company_events(tk, t: str, name: str, as_of: str) -> list[dict]:
             bits = [f"{name} is next scheduled to report results on {ed}"]
             if cal.get("Revenue Average"):
                 bits.append(f"the analyst consensus for quarterly revenue is Rs {cal['Revenue Average'] / 1e7:,.0f} Cr")
-            docs.append(dict(doc_type="filing", company=t, date=as_of, title=f"{t}: results calendar",
-                             source="Yahoo Finance earnings calendar", text="; ".join(bits) + "."))
+            docs.append(
+                dict(
+                    doc_type="filing",
+                    company=t,
+                    date=as_of,
+                    title=f"{t}: results calendar",
+                    source="Yahoo Finance earnings calendar",
+                    text="; ".join(bits) + ".",
+                )
+            )
     except Exception as e:  # yfinance calendar is best-effort
         log(f"  {t}: no results calendar ({type(e).__name__})")
     try:
@@ -216,22 +326,40 @@ def company_events(tk, t: str, name: str, as_of: str) -> list[dict]:
             dv.index = dv.index.tz_localize(None)
             last = dv[dv.index > pd.Timestamp(as_of) - pd.Timedelta(days=365)]
             if len(last):
-                docs.append(dict(doc_type="filing", company=t, date=as_of, title=f"{t}: dividends",
-                                 source="Yahoo Finance corporate actions",
-                                 text=f"{name} paid dividends totalling Rs {last.sum():,.2f} per share over the last 12 months "
-                                      f"({len(last)} payment(s), latest on {last.index.max().date()})."))
+                docs.append(
+                    dict(
+                        doc_type="filing",
+                        company=t,
+                        date=as_of,
+                        title=f"{t}: dividends",
+                        source="Yahoo Finance corporate actions",
+                        text=f"{name} paid dividends totalling Rs {last.sum():,.2f} per share over the last 12 months "
+                        f"({len(last)} payment(s), latest on {last.index.max().date()}).",
+                    )
+                )
     except Exception as e:
         log(f"  {t}: no dividend history ({type(e).__name__})")
     try:
         rec = tk.recommendations
         if rec is not None and len(rec):
             r = rec.iloc[0]
-            pos, neu, neg = int(r.get("strongBuy", 0) + r.get("buy", 0)), int(r.get("hold", 0)), int(r.get("sell", 0) + r.get("strongSell", 0))
+            pos, neu, neg = (
+                int(r.get("strongBuy", 0) + r.get("buy", 0)),
+                int(r.get("hold", 0)),
+                int(r.get("sell", 0) + r.get("strongSell", 0)),
+            )
             if pos + neu + neg:
-                docs.append(dict(doc_type="news", company=t, date=as_of, title=f"{t}: analyst ratings summary",
-                                 source="Yahoo Finance analyst ratings (aggregated)",
-                                 text=f"Of {pos + neu + neg} sell-side analysts covering {name}, {pos} have positive ratings, "
-                                      f"{neu} neutral and {neg} negative (current month)."))
+                docs.append(
+                    dict(
+                        doc_type="news",
+                        company=t,
+                        date=as_of,
+                        title=f"{t}: analyst ratings summary",
+                        source="Yahoo Finance analyst ratings (aggregated)",
+                        text=f"Of {pos + neu + neg} sell-side analysts covering {name}, {pos} have positive ratings, "
+                        f"{neu} neutral and {neg} negative (current month).",
+                    )
+                )
     except Exception as e:
         log(f"  {t}: no analyst ratings ({type(e).__name__})")
     return docs
@@ -257,8 +385,15 @@ def main() -> None:
 
     # 1. prices --------------------------------------------------------------------------------
     print("prices …")
-    raw = yf.download([t + ".NS" for t in sector] + list(MACRO_TICKERS), start=a.start, end=end, progress=False,
-                      auto_adjust=True, group_by="column", threads=True)
+    raw = yf.download(
+        [t + ".NS" for t in sector] + list(MACRO_TICKERS),
+        start=a.start,
+        end=end,
+        progress=False,
+        auto_adjust=True,
+        group_by="column",
+        threads=True,
+    )
     close, vol = raw["Close"], raw["Volume"]
     rows = []
     for sym in close.columns:
@@ -269,7 +404,10 @@ def main() -> None:
             print(f"  ! dropping {sym}: too few prices")
             continue
         v = vol[sym].reindex(s.index).fillna(0)
-        rows += [(d.date().isoformat(), sym.replace(".NS", ""), round(float(p), 2), int(x)) for d, p, x in zip(s.index, s.values, v.values)]
+        rows += [
+            (d.date().isoformat(), sym.replace(".NS", ""), round(float(p), 2), int(x))
+            for d, p, x in zip(s.index, s.values, v.values)
+        ]
     prices = pd.DataFrame(rows, columns=["date", "company", "close", "volume"])
     as_of = prices["date"].max()
     # keep only dates where most names traded (drops a partial last bar)
@@ -295,13 +433,22 @@ def main() -> None:
         names[t] = info.get("longName") or SEARCH_NAME.get(t, t)
         summ = (info.get("longBusinessSummary") or "").strip()
         if summ:
-            docs.append(dict(doc_type="profile", company=t, date=str(as_of), title=f"{names[t]}: business profile",
-                             source="Yahoo Finance company profile", text=summ[:1500]))
+            docs.append(
+                dict(
+                    doc_type="profile",
+                    company=t,
+                    date=str(as_of),
+                    title=f"{names[t]}: business profile",
+                    source="Yahoo Finance company profile",
+                    text=summ[:1500],
+                )
+            )
         results += fundamentals(tk, t)
         docs += company_events(tk, t, names[t], str(as_of))
         time.sleep(0.3)
     pd.DataFrame({"company": cos, "sector": [sector[c] for c in cos], "name": [names[c] for c in cos]}).to_csv(
-        out / "companies.csv", index=False)
+        out / "companies.csv", index=False
+    )
     res = pd.DataFrame(results)
     res.to_csv(out / "results.csv", index=False)
 
@@ -315,8 +462,16 @@ def main() -> None:
         for col in m.columns:
             if pd.notna(last[col]) and pd.notna(prev[col]) and prev[col]:
                 bits.append(f"{col} at {last[col]:,.2f} ({(last[col] / prev[col] - 1) * 100:+.1f}% over 20 trading days)")
-        docs.append(dict(doc_type="macro", company=None, date=str(as_of), title="Market snapshot",
-                         source="Yahoo Finance market data", text=f"Market snapshot as of {as_of}: " + "; ".join(bits) + "."))
+        docs.append(
+            dict(
+                doc_type="macro",
+                company=None,
+                date=str(as_of),
+                title="Market snapshot",
+                source="Yahoo Finance market data",
+                text=f"Market snapshot as of {as_of}: " + "; ".join(bits) + ".",
+            )
+        )
     try:
         root = ET.fromstring(_get("https://www.rbi.org.in/pressreleases_rss.xml"))
         for it in list(root.iter("item"))[:40]:
@@ -329,8 +484,16 @@ def main() -> None:
                 continue
             if d > str(as_of):
                 continue
-            docs.append(dict(doc_type="macro", company=None, date=d, title=f"RBI: {title}", source="Reserve Bank of India press release",
-                             text=f"{title}. {desc[:900]}"))
+            docs.append(
+                dict(
+                    doc_type="macro",
+                    company=None,
+                    date=d,
+                    title=f"RBI: {title}",
+                    source="Reserve Bank of India press release",
+                    text=f"{title}. {desc[:900]}",
+                )
+            )
     except Exception as e:
         print(f"  ! RBI feed failed: {e}")
 
@@ -348,12 +511,25 @@ def main() -> None:
                 if not n["headline"] or key in seen or n["ts"] > str(as_of):
                     continue
                 seen.add(key)
-                feed.append(dict(item_id=f"N{_did(n['headline'], n['source'])}", ts=n["ts"], source_type=tier_for(n["source"]),
-                                 source=n["source"] or "unknown outlet", company=company, headline=n["headline"],
-                                 body=f"{n['headline']} (reported by {n['source'] or 'unknown outlet'} on {n['ts']}).",
-                                 added_by="dataset"))
+                feed.append(
+                    dict(
+                        item_id=f"N{_did(n['headline'], n['source'])}",
+                        ts=n["ts"],
+                        source_type=tier_for(n["source"]),
+                        source=n["source"] or "unknown outlet",
+                        company=company,
+                        headline=n["headline"],
+                        body=f"{n['headline']} (reported by {n['source'] or 'unknown outlet'} on {n['ts']}).",
+                        added_by="dataset",
+                    )
+                )
 
-        for q in ["RBI repo rate monetary policy", "India CPI inflation", "Sensex Nifty market today", "FPI flows India equities"]:
+        for q in [
+            "RBI repo rate monetary policy",
+            "India CPI inflation",
+            "Sensex Nifty market today",
+            "FPI flows India equities",
+        ]:
             add(gnews(q, a.news_days)[:12], None)
             time.sleep(1.0)
         for t in cos:
@@ -371,9 +547,15 @@ def main() -> None:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
     src = {
-        "dataset": "market", "generated_at": datetime.now(UTC).isoformat(timespec="seconds"), "as_of": str(as_of),
-        "price_start": a.start, "n_companies": len(cos), "n_price_rows": len(prices), "n_result_rows": len(res),
-        "n_documents": len(docs), "n_feed_items": len(feed),
+        "dataset": "market",
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "as_of": str(as_of),
+        "price_start": a.start,
+        "n_companies": len(cos),
+        "n_price_rows": len(prices),
+        "n_result_rows": len(res),
+        "n_documents": len(docs),
+        "n_feed_items": len(feed),
         "sources": {
             "prices, fundamentals, profiles, macro series": "Yahoo Finance via yfinance (public)",
             "headlines": "Google News RSS search (headline, outlet and date only)",

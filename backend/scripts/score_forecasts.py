@@ -1,7 +1,8 @@
 """Verify the sealed forecast ledger and score every forecast whose 20-day horizon has passed.
 
-    python scripts/score_forecasts.py [--ledger ../outputs/forecast_ledger.jsonl] [--prices data/real/prices.csv]
+python scripts/score_forecasts.py [--ledger ../outputs/forecast_ledger.jsonl] [--prices data/real/prices.csv]
 """
+
 from __future__ import annotations
 
 import argparse
