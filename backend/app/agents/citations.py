@@ -23,7 +23,7 @@ import unicodedata
 from collections.abc import Iterable
 from typing import Optional
 
-from app.core.schemas import Citation, Claim, Passage
+from app.core.schemas import Citation, Claim, ClaimKind, Passage
 
 QUOTE_MIN, QUOTE_MAX = 20, 300
 SUPPORT_MIN = 0.5
@@ -275,7 +275,7 @@ def _claim_id(text: str, pids: list[str]) -> str:
 
 
 def verify_claim_detailed(text: str, passage_ids: list[str], corpus, as_of: str, company: Optional[str] = None,
-                          claim_id: Optional[str] = None, kind: Optional[str] = None) -> tuple[Claim, list[str]]:
+                          claim_id: Optional[str] = None, kind: Optional[ClaimKind] = None) -> tuple[Claim, list[str]]:
     text = (text or "").strip()[:QUOTE_MAX * 2]
     pids = list(dict.fromkeys(passage_ids or []))[:3]
     kind = kind or ("numeric" if extract_numbers(text) else "fact")
@@ -299,7 +299,7 @@ def verify_claim_detailed(text: str, passage_ids: list[str], corpus, as_of: str,
 
 
 def verify_claim(text: str, passage_ids: list[str], corpus, as_of: str, company: Optional[str] = None,
-                 claim_id: Optional[str] = None, kind: Optional[str] = None) -> Claim:
+                 claim_id: Optional[str] = None, kind: Optional[ClaimKind] = None) -> Claim:
     return verify_claim_detailed(text, passage_ids, corpus, as_of, company, claim_id, kind)[0]
 
 
@@ -310,7 +310,7 @@ def render_insufficient(topic: str) -> str:
 def map_llm_answer(answer, alias_map: dict[str, str], corpus, as_of: str, company: Optional[str],
                    prefix: str = "llm") -> list[Claim]:
     """LLMAnswer (aliases P1..P8) -> verified Claims. Unknown aliases are dropped (never trusted)."""
-    out = []
+    out: list[Claim] = []
     if answer is None or getattr(answer, "insufficient_evidence", False):
         return out
     for i, lc in enumerate(answer.claims):

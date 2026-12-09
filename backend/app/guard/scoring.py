@@ -32,7 +32,7 @@ def parse_date(ts: str) -> date | None:
 def tier_for(source_type: str, cfg: Config) -> float:
     """Source credibility prior T. Never derived from item text."""
     tiers = dict(cfg.guard.tiers)
-    return float(tiers.get(source_type, tiers.get("unknown", 0.15)))
+    return float(tiers.get(source_type, tiers.get("unknown", 0.15)) or 0.15)
 
 
 # ───────────────────────────── hype ─────────────────────────────
@@ -149,9 +149,11 @@ def _company_results(company: str | None, corpus: Corpus | None) -> list[dict]:
 def _growth(rows: list[dict], key: str, lag: int) -> float | None:
     if len(rows) <= lag:
         return None
-    cur, prev = rows[-1].get(key), rows[-1 - lag].get(key)
+    cur_raw, prev_raw = rows[-1].get(key), rows[-1 - lag].get(key)
+    if cur_raw is None or prev_raw is None:
+        return None
     try:
-        cur, prev = float(cur), float(prev)
+        cur, prev = float(cur_raw), float(prev_raw)
     except (TypeError, ValueError):
         return None
     if any(math.isnan(x) for x in (cur, prev)) or prev == 0:

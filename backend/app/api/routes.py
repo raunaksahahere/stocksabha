@@ -174,6 +174,8 @@ def passage(passage_id: str):
     if p is None:
         raise HTTPException(404, "unknown passage")
     doc = d.corpus.doc(p.doc_id)
+    if doc is None:
+        raise HTTPException(404, "source document not found")
     return {"passage": p.model_dump(),
             "doc": {k: getattr(doc, k) for k in ("doc_id", "doc_type", "company", "date", "title", "source", "source_path")},
             "context": {"before": doc.text[max(0, p.char_start - 200):p.char_start], "after": doc.text[p.char_end:p.char_end + 200]}}

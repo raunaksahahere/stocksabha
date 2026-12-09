@@ -43,6 +43,8 @@ def _notes(f: dict[str, float]) -> list[str]:
             continue
         lean = "supports outperformance" if contrib > 0 else "weighs against outperformance"
         v = f.get(k)
+        if v is None:
+            continue
         if k == "mom3":
             txt = f"3-month return excluding the last week was {fmt_pct(v)}, which {lean} (momentum)."
         elif k == "rev1w":

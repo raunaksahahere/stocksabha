@@ -94,10 +94,10 @@ def score(path: Path, prices: pd.DataFrame, horizon: int = 20) -> dict:
         res.append({**r, "outcome": y})
     if not res:
         return {"chain_ok": ok, "rows": n, "resolved": 0, "pending": n}
-    p = np.array([x["probability"] for x in res])
-    b = np.array([x["base_rate"] for x in res])
-    y = np.array([x["outcome"] for x in res])
+    probs = np.array([x["probability"] for x in res])
+    bases = np.array([x["base_rate"] for x in res])
+    outcomes = np.array([x["outcome"] for x in res])
     return {"chain_ok": ok, "rows": n, "resolved": len(res), "pending": n - len(res),
-            "brier": float(np.mean((p - y) ** 2)), "brier_base_rate": float(np.mean((b - y) ** 2)), "brier_coin": 0.25,
+            "brier": float(np.mean((probs - outcomes) ** 2)), "brier_base_rate": float(np.mean((bases - outcomes) ** 2)), "brier_coin": 0.25,
             "hit_rate_directional": float(np.mean([(x["direction"] == "outperform") == bool(x["outcome"])
                                                    for x in res if x["direction"] != "neutral"] or [np.nan]))}

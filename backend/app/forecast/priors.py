@@ -54,7 +54,10 @@ def learn(P, step: int = 5, min_hist: int = 260) -> dict:
 
     feats = [k for k in PRICE_FEATURES if k in P.z]
     idx = list(range(min_hist, len(P.px) - P.horizon, step))
-    X, Y, D = [], [], []
+    Xs: list[np.ndarray] = []
+    Ys: list[np.ndarray] = []
+    D: list[int] = []
+    assert P.Y is not None, "panels must carry labels"
     for i in idx:
         t = P.px.index[i]
         y = P.Y.loc[t]
@@ -62,10 +65,10 @@ def learn(P, step: int = 5, min_hist: int = 260) -> dict:
         df = pd.concat(cols + [y], axis=1, keys=feats + ["y"]).dropna()
         if len(df) < 10:
             continue
-        X.append(df[feats].values)
-        Y.append(df["y"].values)
+        Xs.append(df[feats].values)
+        Ys.append(df["y"].values)
         D += [i] * len(df)
-    X, Y = np.vstack(X), np.concatenate(Y)
+    X, Y = np.vstack(Xs), np.concatenate(Ys)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         m = LogisticRegression(C=0.1).fit(X, Y)
@@ -79,12 +82,12 @@ def learn(P, step: int = 5, min_hist: int = 260) -> dict:
         c = float(LogisticRegression(C=1.0).fit(S.reshape(-1, 1), Y).coef_[0, 0])
     ics = {}
     for j, k in enumerate(feats):
-        per = []
+        per_list: list[float] = []
         for i in sorted(set(D))[:: max(1, P.horizon // step)]:
             msk = np.array(D) == i
             if msk.sum() >= 10:
-                per.append(pd.Series(X[msk, j]).rank().corr(pd.Series(Y[msk])))
-        per = np.array([v for v in per if np.isfinite(v)])
+                per_list.append(pd.Series(X[msk, j]).rank().corr(pd.Series(Y[msk])))
+        per = np.array([v for v in per_list if np.isfinite(v)])
         ics[k] = {"ic_mean": float(per.mean()) if len(per) else 0.0,
                   "ic_t": float(per.mean() / (per.std(ddof=1) / np.sqrt(len(per)))) if len(per) > 2 and per.std() > 0 else 0.0}
     return {"weights": weights, "platt_c": max(0.0, c), "n_rows": len(Y), "base_rate": float(Y.mean()),

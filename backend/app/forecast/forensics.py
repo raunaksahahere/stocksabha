@@ -365,19 +365,21 @@ def _text_checks(company: str, corpus, done: dict[str, _Item]) -> list[_Item]:
         # 12. related parties, 13. contingent liabilities, 23. negative tone
         for item, rx, sev, label in (("RELATED_PARTY", RX_RPT, 3, "related-party dealings"),
                                      ("CONTINGENT", RX_CONTINGENT, 3, "contingent liabilities or disputed claims")):
-            hit = next((p for p in gov if rx.search(p.text)), None)
-            if hit:
+            gov_hit = next((p for p in gov if rx.search(p.text)), None)
+            if gov_hit:
                 items.append(_Item(item, SCORE_BEAR[sev], _f(item, company, item.lower(),
                                                              f"Company documents mention {label}, which deserve a closer read.",
-                                                             [hit.passage_id], sev, "bearish", None, 0.6)))
+                                                             [gov_hit.passage_id], sev, "bearish", None, 0.6)))
             elif filings:
                 items.append(_Item(item, SCORE_PASS))
         hit5 = next((p for p in gov if RX_NEG_SEV5.search(p.text)), None)
         hit3 = next((p for p in gov if RX_NEG.search(p.text)), None)
-        if hit5 or hit3:
-            p = hit5 or hit3
+        neg_hit = hit5 or hit3
+        word_m = (RX_NEG_SEV5 if hit5 else RX_NEG).search(neg_hit.text) if neg_hit else None
+        if neg_hit and word_m:
+            p = neg_hit
             sev = 5 if hit5 else 3
-            word = (RX_NEG_SEV5 if hit5 else RX_NEG).search(p.text).group(0)
+            word = word_m.group(0)
             items.append(_Item("NEG_TONE", SCORE_BEAR[sev], _f(
                 "NEG_TONE", company, "negative_keywords",
                 f"A company filing or call uses the term \"{word}\", a serious governance warning sign.", [p.passage_id], sev,
@@ -387,7 +389,8 @@ def _text_checks(company: str, corpus, done: dict[str, _Item]) -> list[_Item]:
 
     # 21. hedging language on the call
     if transcripts:
-        found, pids = [], []
+        found: list[str] = []
+        pids: list[str] = []
         for p in transcripts:
             for m in RX_HEDGE.finditer(p.text):
                 ph = m.group(0)
@@ -451,10 +454,10 @@ def analyse(company: str, corpus, cfg: Config | None = None) -> ForensicReport:
         if its:
             subs[g] = round(sum(it.score * w for it, w in its) / sum(w for _, w in its), 1)
     q = sum(GROUP_WEIGHTS[g] * s for g, s in subs.items()) / sum(GROUP_WEIGHTS[g] for g in subs)
-    bears = [it for it in merged.values() if it.finding is not None and it.finding.direction == "bearish"]
-    if any(it.finding.severity >= 5 for it in bears):
+    bears = [(it.item_id, it.finding) for it in merged.values() if it.finding is not None and it.finding.direction == "bearish"]
+    if any(f.severity >= 5 for _, f in bears):
         q = min(q, 40.0)
-    if sum(1 for it in bears if it.item_id in TIER1 and it.finding.severity >= 3) >= 2:
+    if sum(1 for iid, f in bears if iid in TIER1 and f.severity >= 3) >= 2:
         q = min(q, 55.0)
     if coverage < 0.5:
         q = 50 + coverage * (q - 50)

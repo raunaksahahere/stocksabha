@@ -26,3 +26,11 @@ ignore = [
 "tests/**" = ["S", "B011"]
 "scripts/**" = ["S603", "S607", "S310"]
 
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = false
+files = ["app"]

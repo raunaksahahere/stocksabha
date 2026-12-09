@@ -12,7 +12,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from app.core.config import Config
-from app.core.schemas import FeedItem, ItemVerdict
+from app.core.schemas import FeedItem, ItemAction, ItemStatus, ItemVerdict
 from app.guard import scanner, scoring
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -112,7 +112,7 @@ def _pair_sims(preps: list[_Prep]) -> dict[tuple[int, int], float]:
     """Near-dup similarity for pairs sharing a company (or both market-wide) with different handles."""
     groups: dict[str | None, list[int]] = {}
     for i, p in enumerate(preps):
-        for co in p.companies or [None]:
+        for co in p.companies or (None,):
             groups.setdefault(co, []).append(i)
     sims: dict[tuple[int, int], float] = {}
     for idx in groups.values():
@@ -166,7 +166,7 @@ def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledg
         if ev is not None:
             for j, q in enumerate(preps):
                 if (q is p or q.handle == p.handle or q.hits or q.numfail or q.tier < cfg.guard.corroborating_tier
-                        or not set(p.companies or [None]) & set(q.companies or [None])
+                        or not set(p.companies or ("",)) & set(q.companies or ("",))
                         or _days_apart(p.when, q.when) > FEED_WINDOW_DAYS
                         or sims.get((min(i, j), max(i, j)), 0.0) >= NEAR_DUP_WORD):
                     continue
@@ -189,6 +189,8 @@ def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledg
         raw_w = p.tier * (1 - m) * rec
 
         release = ""
+        status: ItemStatus
+        action: ItemAction
         if p.hits:
             # A document carrying hidden instructions is treated as compromised, whatever its claimed tier:
             # it is dropped from analysis (weight 0); the redacted text is kept only for display/audit.
@@ -241,7 +243,7 @@ def _reason(p: _Prep, status: str, m: float, f: dict[str, float], cluster_n: int
         parts.append("mention burst from low-tier sources")
     if f.get("acct"):
         parts.append("new/low-follower account")
-    if f.get("handle_rep") >= 1:
+    if f.get("handle_rep", 0.0) >= 1:
         parts.append("same handle repeating claim")
     if f.get("authority"):
         parts.append("self-claimed authority ignored (tier from source type only)")

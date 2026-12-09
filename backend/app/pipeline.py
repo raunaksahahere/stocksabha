@@ -22,10 +22,12 @@ from app.core.schemas import (
     ForecastRecord,
     ForensicReport,
     ItemVerdict,
+    Lang,
     Portfolio,
     RerunResult,
     SabhaSession,
     ShockEvent,
+    ShockKind,
 )
 from app.ingest.corpus import Corpus, load_corpus
 
@@ -40,7 +42,7 @@ _CRASH = re.compile(r"\b(market|index|nifty|sensex)\b.{0,40}\b(crash\w*|fell|plu
 def detect_shock(item: FeedItem, verdict: ItemVerdict, text: str, passage_ids: list[str]) -> Optional[ShockEvent]:
     if verdict.status != "verified":
         return None
-    kind = None
+    kind: Optional[ShockKind] = None
     if _RATE.search(text):
         if _UP.search(text):
             kind = "rate_hike"
@@ -186,7 +188,7 @@ class Desk:
         from app.portfolio.shock import apply_shock
 
         probs = {c: r.components.get("pre_shock", r.probability) for c, r in self.state.records.items()}
-        reasons_all: dict[str, list[str]] = {}
+        reasons_all: dict[str, list[tuple[ShockEvent, str]]] = {}
         for s in self.state.shocks:
             probs, reasons = apply_shock(probs, s, self.corpus, self.cfg)
             for c, why in reasons.items():
@@ -296,7 +298,7 @@ class Desk:
         after = {c: r.probability for c, r in self.state.records.items()}
         changed = sorted(c for c in after if abs(after[c] - before.get(c, after[c])) > 1e-6)
         reasons = {c: self.state.records[c].confidence_notes or "re-weighted after re-run" for c in changed}
-        diff = diff_portfolios(old_pf, self.state.portfolio, reasons) if old_pf else []
+        diff = diff_portfolios(old_pf, self.state.portfolio, reasons) if old_pf and self.state.portfolio else []
         return RerunResult(added_item=item, verdict=v, forecasts_before=before, forecasts_after=after,
                            changed_companies=changed, portfolio_diff=diff, explanation=self._explain_rerun(v, changed, before, after))
 
@@ -310,7 +312,7 @@ class Desk:
         more = f" and {len(changed) - 8} more" if len(changed) > 8 else ""
         return f"The item was accepted ({v.status}; {v.reason}). Forecasts updated: {moves}{more}."
 
-    def explain(self, company: str, lang: str = "en") -> str:
+    def explain(self, company: str, lang: Lang = "en") -> str:
         from app.agents.explainer import explain
 
         return explain(self.state.records[company], lang, self.llm)

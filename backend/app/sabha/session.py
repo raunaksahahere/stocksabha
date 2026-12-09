@@ -23,16 +23,27 @@ from __future__ import annotations
 
 import re
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from typing import Optional
 
 from pydantic import BaseModel, Field
 
 from app.agents.analysts import claim_polarity
-from app.core.schemas import BaseForecast, Citation, Claim, SabhaMember, SabhaSession, Speech, Vote
+from app.core.schemas import (
+    BaseForecast,
+    Citation,
+    Claim,
+    Conviction,
+    SabhaMember,
+    SabhaSession,
+    Speech,
+    Stance,
+    Vote,
+)
 from app.sabha.members import BY_ID, ROSTER, lens
 
 SPEAKING_ORDER = ["analyst", "ca", "technical", "macro", "news", "cro", "pm"]
+_LEAN_OF: dict[str, Stance] = {"outperform": "lean_outperform", "underperform": "lean_underperform", "neutral": "neutral"}
 STANCE_LABEL = {"lean_outperform": "lean to outperform", "lean_underperform": "lean to underperform",
                 "neutral": "stay neutral", "abstain": "abstain"}
 _SIGN = {"lean_outperform": 1, "lean_underperform": -1, "neutral": 0}
@@ -74,7 +85,7 @@ class SeatVoice(BaseModel):
 
 class Sabha:
     def __init__(self, company: str, as_of: str, claims: list[Claim], base: Optional[BaseForecast], base_p: float,
-                 sector: str = "", name: str = "", quarantined: Optional[list[tuple[str, str]]] = None,
+                 sector: str = "", name: str = "", quarantined: Optional[Sequence[tuple[str, str]]] = None,
                  caveats: Optional[list[Claim]] = None):
         self.company, self.as_of, self.sector, self.name = company, as_of, sector, name
         self.claims = [c for c in claims if c.status == "supported"] + list(caveats or [])
@@ -148,14 +159,14 @@ class Sabha:
 
         return base_rate(self.base)
 
-    def _member_stance(self, m: str) -> tuple[str, str, str]:
+    def _member_stance(self, m: str) -> tuple[Stance, Conviction, str]:
         """(stance, conviction, reason) from the seat's own evidence; deterministic."""
         if m == "pm":
             from app.agents.forecaster import direction_for
 
             p = self.base_p
-            st = {"outperform": "lean_outperform", "underperform": "lean_underperform"}.get(direction_for(p, self.base), "neutral")
-            return st, "low", f"quant model at {p:.0%} vs base rate {self._b():.0%}"
+            pm_st = _LEAN_OF[direction_for(p, self.base)]
+            return pm_st, "low", f"quant model at {p:.0%} vs base rate {self._b():.0%}"
         cl = [c for c in self.by_member.get(m, []) if c.status == "supported"]
         if m == "cro":
             risks = [c for c in cl if claim_polarity(c) in ("risk", "neg")]
@@ -168,8 +179,8 @@ class Sabha:
         s = _score(cl)
         pos = sum(1 for c in cl if claim_polarity(c) == "pos")
         neg = sum(1 for c in cl if claim_polarity(c) == "neg")
-        st = "lean_outperform" if s > 0.5 else "lean_underperform" if s < -0.5 else "neutral"
-        conv = "medium" if abs(s) >= 2 else "low"
+        st: Stance = "lean_outperform" if s > 0.5 else "lean_underperform" if s < -0.5 else "neutral"
+        conv: Conviction = "medium" if abs(s) >= 2 else "low"
         return st, conv, f"{pos} supportive vs {neg} adverse verified point(s)"
 
     def _rebuttals(self, statements: dict[str, Speech]) -> list[Speech]:
@@ -222,7 +233,7 @@ class Sabha:
         return out
 
     @staticmethod
-    def tally(votes: list[Vote]) -> tuple[dict[str, float], str, str, float]:
+    def tally(votes: list[Vote]) -> tuple[dict[str, float], Stance, Conviction, float]:
         t = {"lean_outperform": 0.0, "neutral": 0.0, "lean_underperform": 0.0, "abstain": 0.0}
         for v in votes:
             t[v.stance] += v.weight
@@ -230,9 +241,9 @@ class Sabha:
         tot = sum(v.weight for v in live)
         score = sum(_SIGN[v.stance] * v.weight * (1.5 if v.conviction == "medium" else 1.0) for v in live)
         rel = score / tot if tot else 0.0
-        stance = "lean_outperform" if rel > 0.25 else "lean_underperform" if rel < -0.25 else "neutral"
+        stance: Stance = "lean_outperform" if rel > 0.25 else "lean_underperform" if rel < -0.25 else "neutral"
         agree = sum(1 for v in live if v.stance == stance)
-        mag = "medium" if stance != "neutral" and abs(rel) >= 0.5 and agree >= 3 else "low"
+        mag: Conviction = "medium" if stance != "neutral" and abs(rel) >= 0.5 and agree >= 3 else "low"
         return {k: round(x, 2) for k, x in t.items()}, stance, mag, round(rel, 3)
 
     # ───────────────────────── the session ─────────────────────────

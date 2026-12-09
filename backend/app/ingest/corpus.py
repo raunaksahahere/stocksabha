@@ -43,7 +43,9 @@ def chunk(doc: Document) -> list[Passage]:
         spans.append((pos, m.start()))
         pos = m.end()
     spans.append((pos, len(text)))
-    windows, cur_s, cur_e = [], None, None
+    windows: list[tuple[int, int]] = []
+    cur_s: int | None = None
+    cur_e = 0
     for s, e in spans:
         if e <= s:
             continue
@@ -55,7 +57,7 @@ def chunk(doc: Document) -> list[Passage]:
             windows.append((cur_s, cur_e))
             cur_s, cur_e = s, e
     if cur_s is not None:
-        windows.append((cur_s, cur_e))
+        windows.append((cur_s, cur_e))  # last window
     return [
         Passage(passage_id=f"{doc.doc_id}#p-{i:04d}", doc_id=doc.doc_id, company=doc.company, doc_type=doc.doc_type,
                 date=doc.date, title=doc.title, char_start=s, char_end=e, text=text[s:e])
@@ -126,6 +128,7 @@ class Corpus:
         """BM25 with hard filters applied BEFORE scoring: company (+macro) and date <= as_of."""
         if self._bm25 is None:
             self._build()
+        assert self._bm25 is not None
         q = tokenize(query)
         scores = self._bm25.get_scores(q) if q else [0.0] * len(self._order)
         out = []

@@ -66,16 +66,16 @@ def _caveat(cid: str, text: str) -> Claim:
     return Claim(claim_id=f"risk:caveat:{cid}", text=text, kind="opinion", status="unverified")
 
 
-def _rule_judge(bull: list[Claim], bear: list[Claim]) -> tuple[str, str, float]:
+def _rule_judge(bull: list[Claim], bear: list[Claim]) -> tuple[Stance, Magnitude, float]:
     sb, sr = sum(_weight(c) for c in bull), sum(_weight(c) for c in bear)
     n = len(bull) + len(bear)
     score = sb - sr
     if n == 0:
         return "neutral", "low", 0.0
     rel = score / max(sb + sr, 1e-9)
-    stance = "lean_outperform" if rel > 0.2 and score >= 0.8 else "lean_underperform" if rel < -0.2 and score <= -0.8 \
+    stance: Stance = "lean_outperform" if rel > 0.2 and score >= 0.8 else "lean_underperform" if rel < -0.2 and score <= -0.8 \
         else "neutral"
-    mag = "medium" if stance != "neutral" and abs(score) >= 2.0 and abs(rel) >= 0.4 else "low"
+    mag: Magnitude = "medium" if stance != "neutral" and abs(score) >= 2.0 and abs(rel) >= 0.4 else "low"
     return stance, mag, round(score, 3)
 
 
@@ -116,7 +116,7 @@ def run_debate(company: str, claims: list[Claim], llm=None, quarantined: Optiona
         risk.append(_caveat("volatility", "Price swings can be large over 4 weeks; a small edge can still lose."))
 
     stance, mag, score = _rule_judge(bull, bear)
-    judged_by = "rule"
+    judged_by: Literal["rule", "llm"] = "rule"
     if llm is not None and (bull or bear):
         alias = {f"C{i}": c for i, c in enumerate((bull + bear)[:10], 1)}
         nonce = new_nonce()

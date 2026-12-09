@@ -13,7 +13,16 @@ from typing import Optional
 
 from app.agents.debate import DebateResult
 from app.core.config import Config
-from app.core.schemas import BaseForecast, Citation, Claim, Evidence, ForecastRecord, ForensicReport
+from app.core.schemas import (
+    BaseForecast,
+    Citation,
+    Claim,
+    Confidence,
+    Direction,
+    Evidence,
+    ForecastRecord,
+    ForensicReport,
+)
 
 MIN_SUPPORTED = 2
 JUDGE_TILT = {"medium": 0.05, "low": 0.03}
@@ -28,7 +37,7 @@ def base_rate(base: Optional[BaseForecast]) -> float:
     return 0.5 if base is None else _sigmoid(base.base_logit)
 
 
-def direction_for(p: float, base: Optional[BaseForecast]) -> str:
+def direction_for(p: float, base: Optional[BaseForecast]) -> Direction:
     """Lean relative to the base rate, not to 50%: index-relative outcomes are skewed, so p=0.47 can be
     exactly 'no information' when b=0.47."""
     b = base_rate(base)
@@ -133,7 +142,7 @@ def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicRe
             return " | " not in c.text and "period ending" not in c.text
 
         def pick(cs: list[Claim]) -> list[str]:
-            out = []
+            out: list[str] = []
             for c in sorted((c for c in cs if c.status == "supported"), key=lambda c: (not readable(c), len(c.text))):
                 if c.text not in used and len(out) < 2:
                     used.add(c.text)
@@ -146,7 +155,7 @@ def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicRe
             parts.append("Verified points against: " + "; ".join(con) + ".")
         thesis = " ".join(parts)
     edge = abs(p - 0.5)
-    conf = "low" if insufficient or edge < 0.04 or len(supported) < 4 else "medium"
+    conf: Confidence = "low" if insufficient or edge < 0.04 or len(supported) < 4 else "medium"
     notes = "This is only a small edge over a coin toss; you can lose even when the odds favour you."
     if insufficient:
         notes = "Abstain: fewer than 2 verified facts back any view. " + notes

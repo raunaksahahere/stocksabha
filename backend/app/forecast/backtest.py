@@ -101,6 +101,7 @@ def long_rows(P: Panels, idx_positions) -> pd.DataFrame:
     """(t index, company, S, y, fwd) rows for the given date positions; S NaN -> 0."""
     frames = []
     dates = P.px.index
+    assert P.Y is not None and P.S is not None and P.fwd is not None, "panels must be built with labels"
     for i in idx_positions:
         t = dates[i]
         y = P.Y.loc[t]
@@ -151,7 +152,7 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
         upto = t0 - H - PURGE_EXTRA
         if upto < MIN_HIST:
             continue
-        b_hat, b, c, ntr = fit_calibration(P, upto)
+        _b_hat, b, c, ntr = fit_calibration(P, upto)
         if ntr < MIN_TRAIN_ROWS:
             continue
         te = long_rows(P, [t0])
@@ -169,8 +170,7 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
     if not preds:
         rep.caveats = caveats + ["Not enough history for a walk-forward backtest; signal weight set to 0."]
         rep.lam_recommended = 0.0
-        b_hat, _, _, _ = fit_calibration(P, max(last_label, 0)) if last_label >= MIN_HIST else (None, 0, 0, 0)
-        rep.base_rate_hat = b_hat
+        rep.base_rate_hat = fit_calibration(P, max(last_label, 0))[0] if last_label >= MIN_HIST else None
         return rep
     R = pd.concat(preds, ignore_index=True)
     rep.origins = [str(o) for o in R["origin"].unique()]

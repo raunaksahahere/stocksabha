@@ -54,12 +54,21 @@ class Citation(BaseModel):
 
 
 ClaimStatus = Literal["supported", "insufficient_evidence", "unverified"]
+ClaimKind = Literal["fact", "numeric", "opinion", "inference"]
+Polarity = Literal["positive", "negative", "neutral"]
+Magnitude = Literal["low", "medium", "high"]
+Direction = Literal["outperform", "underperform", "neutral"]
+Confidence = Literal["low", "medium", "high"]
+Conviction = Literal["low", "medium"]  # judge magnitude, seat conviction, resolution magnitude
+JudgeStance = Literal["lean_outperform", "neutral", "lean_underperform"]
+ShockKind = Literal["rate_hike", "rate_cut", "market_crash", "sector_shock", "company_event"]
+Lang = Literal["en", "hi"]
 
 
 class Claim(BaseModel):
     claim_id: str
     text: str
-    kind: Literal["fact", "numeric", "opinion", "inference"] = "fact"
+    kind: ClaimKind = "fact"
     citations: list[Citation] = Field(default_factory=list)
     status: ClaimStatus = "unverified"
 
@@ -120,8 +129,8 @@ class Evidence(BaseModel):
     evidence_id: str
     company: str
     source_item: Optional[str] = None  # feed item id, if from the feed
-    polarity: Literal["positive", "negative", "neutral"]
-    magnitude: Literal["low", "medium", "high"]
+    polarity: Polarity
+    magnitude: Magnitude
     credibility: float = Field(ge=0.0, le=1.0)
     claim: Claim
 
@@ -130,9 +139,9 @@ class ForecastRecord(BaseModel):
     company: str
     horizon_days: int = 20  # ~4 weeks of trading days
     event: Literal["outperform_index"] = "outperform_index"
-    direction: Literal["outperform", "underperform", "neutral"]
+    direction: Direction
     probability: float = Field(ge=0.0, le=1.0)  # P(event)
-    confidence_label: Literal["low", "medium", "high"] = "low"
+    confidence_label: Confidence = "low"
     thesis: str  # plain language
     bull_case: list[Claim] = Field(default_factory=list)
     bear_case: list[Claim] = Field(default_factory=list)
@@ -190,7 +199,7 @@ class RerunResult(BaseModel):
 # ───────────────────────────── shocks, base forecasts, findings ─────────────────────────────
 class ShockEvent(BaseModel):
     shock_id: str
-    kind: Literal["rate_hike", "rate_cut", "market_crash", "sector_shock", "company_event"]
+    kind: ShockKind
     magnitude_bps: Optional[float] = None  # for rate moves
     sectors: list[str] = Field(default_factory=list)
     companies: list[str] = Field(default_factory=list)
@@ -259,7 +268,7 @@ class Speech(BaseModel):
 class Vote(BaseModel):
     member_id: str
     stance: Stance
-    conviction: Literal["low", "medium"] = "low"
+    conviction: Conviction = "low"
     weight: float = 1.0
     reason: str = ""
 
@@ -274,7 +283,7 @@ class SabhaSession(BaseModel):
     votes: list[Vote] = Field(default_factory=list)
     tally: dict[str, float] = Field(default_factory=dict)  # stance -> weighted votes
     resolution_stance: Stance = "neutral"
-    resolution_magnitude: Literal["low", "medium"] = "low"
+    resolution_magnitude: Conviction = "low"
     resolution: str = ""
     compliance_passed: bool = True
     compliance_notes: list[str] = Field(default_factory=list)

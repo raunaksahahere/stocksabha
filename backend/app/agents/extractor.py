@@ -17,7 +17,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel
 
 from app.agents.citations import _sentence_spans, verify_claim
-from app.core.schemas import Claim, Evidence, FeedItem, ItemVerdict, Passage
+from app.core.schemas import Claim, Evidence, FeedItem, ItemVerdict, Magnitude, Passage, Polarity
 from app.llm.prompts import SYSTEM_GUARD, new_nonce, wrap
 
 logger = logging.getLogger(__name__)
@@ -79,15 +79,16 @@ def _hits(text: str, lex: dict[str, int]) -> tuple[int, int]:
     return score, top
 
 
-def rule_polarity(text: str) -> tuple[str, str]:
+def rule_polarity(text: str) -> tuple[Polarity, Magnitude]:
     ps, ptop = _hits(text, POS)
     ns, ntop = _hits(text, NEG)
     if ps == ns:
         return "neutral", "low"
-    pol = "positive" if ps > ns else "negative"
+    pol: Polarity = "positive" if ps > ns else "negative"
     top = ptop if pol == "positive" else ntop
     pcts = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s?%", text or "")]
     big = max(pcts) if pcts else 0.0
+    mag: Magnitude
     if top >= SEVERE or big >= 20:
         mag = "high"
     elif abs(ps - ns) >= 2 or big >= 5:

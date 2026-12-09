@@ -207,7 +207,7 @@ def latest_features(corpus, cfg: Config) -> dict[str, dict[str, float]]:
             zv = P.z[k].at[t, c]
             if pd.notna(zv):
                 d["z_" + k] = float(zv)
-        s = P.S.at[t, c]
+        s = P.S.at[t, c] if P.S is not None else float("nan")
         d["S"] = float(s) if pd.notna(s) else 0.0
         out[c] = d
     return out
