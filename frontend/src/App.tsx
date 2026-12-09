@@ -1,16 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { API_BASE, USE_MOCK } from "./api";
 import { useApp } from "./context";
-import { MockBadge } from "./components/bits";
+import { Loading, MockBadge } from "./components/bits";
 import { CitationProvider } from "./components/Citations";
 import Desk from "./pages/Desk";
-import Company from "./pages/Company";
-import Flagged from "./pages/Flagged";
-import PortfolioPage from "./pages/Portfolio";
-import Judge from "./pages/Judge";
-import Method from "./pages/Method";
-import SabhaPage from "./pages/Sabha";
+
+// The landing page ships in the main bundle; every other page is fetched on first visit.
+const Company = lazy(() => import("./pages/Company"));
+const Flagged = lazy(() => import("./pages/Flagged"));
+const PortfolioPage = lazy(() => import("./pages/Portfolio"));
+const Judge = lazy(() => import("./pages/Judge"));
+const Method = lazy(() => import("./pages/Method"));
+const SabhaPage = lazy(() => import("./pages/Sabha"));
 
 const NAV = [
   { to: "/", label: "Desk", hi: "डेस्क", end: true },
@@ -186,6 +188,7 @@ export default function App() {
       <BackendBanner />
       <main id="main" className="main">
         <CitationProvider>
+          <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Desk />} />
             <Route path="/company/:id" element={<Company />} />
@@ -205,6 +208,7 @@ export default function App() {
               }
             />
           </Routes>
+          </Suspense>
         </CitationProvider>
       </main>
       <Footer />
