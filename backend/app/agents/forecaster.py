@@ -20,6 +20,21 @@ JUDGE_TILT = {"medium": 0.05, "low": 0.03}
 _MAGW = {"low": 1 / 3, "medium": 2 / 3, "high": 1.0}
 
 
+LEAN_BAND = 0.02  # a lean needs the probability this far from the base rate
+
+
+def base_rate(base: Optional[BaseForecast]) -> float:
+    """b: the historical share of stocks that beat the equal-weight index (usually a bit under 50%)."""
+    return 0.5 if base is None else _sigmoid(base.base_logit)
+
+
+def direction_for(p: float, base: Optional[BaseForecast]) -> str:
+    """Lean relative to the base rate, not to 50%: index-relative outcomes are skewed, so p=0.47 can be
+    exactly 'no information' when b=0.47."""
+    b = base_rate(base)
+    return "outperform" if p > b + LEAN_BAND else "underperform" if p < b - LEAN_BAND else "neutral"
+
+
 def _sigmoid(x: float) -> float:
     return 1.0 / (1.0 + math.exp(-x))
 
@@ -101,7 +116,7 @@ def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicRe
     tilt = max(-cap, min(cap, et + jt)) if not insufficient else 0.0
     p_model = final_probability(base, 0.0, cfg)
     p = p_model if insufficient else final_probability(base, tilt, cfg)
-    direction = "outperform" if p > 0.52 else "underperform" if p < 0.48 else "neutral"
+    direction = direction_for(p, base)
     weeks = max(1, round(cfg.forecast.horizon_days / 5))
     p100 = round(p * 100)
     if insufficient:

@@ -116,6 +116,12 @@ def apply_shock(probs: dict[str, float], shock: ShockEvent, corpus, cfg) -> tupl
     fc = cfg.forecast
     sev, sign = _severity(shock), _sign(shock)
     sens = sensitivities(shock, corpus, cfg)
+    if shock.kind in ("rate_hike", "rate_cut", "market_crash") and sens:
+        # forecasts are RELATIVE to an equal-weight index of these same stocks, so a market-wide shock
+        # cannot lower everyone: centre the sensitivities so the more exposed names move against the rest
+        mu = float(np.mean([v[0] for v in sens.values()]))
+        sens = {c: (v[0] - mu, v[1] if v[0] >= mu else v[1] + ", so it should hold up better than the average stock")
+                for c, v in sens.items()}
     new = dict(probs)
     reasons: dict[str, str] = {}
     cause = shock.description.strip() or shock.kind.replace("_", " ")

@@ -248,7 +248,8 @@ def test_rate_hike_hits_financials_more_than_it(corpus, cfg):
     sec = dict(zip(corpus.raw.companies["company"], corpus.raw.companies["sector"]))
     fin = np.mean([new[c] - 0.5 for c in probs if sec[c] == "Financials"])
     it = np.mean([new[c] - 0.5 for c in probs if sec[c] == "IT"])
-    assert fin < it <= 0
+    assert fin < 0 < it  # relative to an equal-weight index: exposed names fall, defensives hold up
+    assert abs(np.mean([new[c] - 0.5 for c in probs])) < 0.01  # a market-wide shock is roughly zero-sum
 
 
 def test_diff_sorted_and_explained(corpus, cfg):

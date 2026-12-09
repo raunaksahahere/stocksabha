@@ -105,11 +105,12 @@ class Sabha:
         verified = [c for c in cl if c.status == "supported"]
         pts = " ".join(f"{_short(c.text)}" + ("" if c.text.rstrip().endswith((".", "…")) else ".") for c in verified[:3])
         if m == "pm":
-            p = self.base_p
-            size = ("an overweight position, still inside the caps" if p >= 0.52 else
-                    "no position" if p <= 0.48 else "at most a small position")
-            text = (f"The quant model puts the chance of beating the index over 4 weeks at {p:.0%}, inside the 38–62% band "
-                    f"we allow. On paper I would hold {size}: 10% single-name cap, 30% sector cap, 5–20% cash.")
+            p, b = self.base_p, self._b()
+            lean = self._member_stance("pm")[0]
+            size = ("an overweight position, still inside the caps" if lean == "lean_outperform" else
+                    "no position" if lean == "lean_underperform" else "at most a small position")
+            text = (f"The quant model puts the chance of beating the index over 4 weeks at {p:.0%}, against a historical "
+                    f"base rate of {b:.0%}. On paper I would hold {size}: 10% single-name cap, 30% sector cap, 5–20% cash.")
             return Speech(member_id=m, stage="statement", text=text, stance=self._member_stance(m)[0])
         if m == "news":
             extra = ""
@@ -141,12 +142,19 @@ class Sabha:
         return Speech(member_id=m, stage="statement", text=f"{opener} {pts}", claim_ids=[c.claim_id for c in verified[:3]],
                       citations=_cites(verified[:3]), stance=self._member_stance(m)[0])
 
+    def _b(self) -> float:
+        from app.agents.forecaster import base_rate
+
+        return base_rate(self.base)
+
     def _member_stance(self, m: str) -> tuple[str, str, str]:
         """(stance, conviction, reason) from the seat's own evidence; deterministic."""
         if m == "pm":
+            from app.agents.forecaster import direction_for
+
             p = self.base_p
-            st = "lean_outperform" if p >= 0.52 else "lean_underperform" if p <= 0.48 else "neutral"
-            return st, "low", f"quant model at {p:.0%}"
+            st = {"outperform": "lean_outperform", "underperform": "lean_underperform"}.get(direction_for(p, self.base), "neutral")
+            return st, "low", f"quant model at {p:.0%} vs base rate {self._b():.0%}"
         cl = [c for c in self.by_member.get(m, []) if c.status == "supported"]
         if m == "cro":
             risks = [c for c in cl if claim_polarity(c) in ("risk", "neg")]
@@ -308,7 +316,7 @@ def make_voice(llm, company: str) -> Callable[[Speech, list[Claim], Optional[Spe
             return sp
         picked = [alias[a] for a in out.claim_ids if a in alias]
         allowed = set().union(*[_nums(c.text) for c in (picked or usable)]) | _nums(sp.text) if (picked or usable) else _nums(sp.text)
-        allowed |= {"4", "38", "62", "10", "30", "5", "20"} if sp.member_id == "pm" else set()
+        allowed |= {"4", "10", "30", "5", "20"} if sp.member_id == "pm" else set()
         if not _nums(out.statement) <= allowed or ADVICE.search(out.statement):
             return sp  # gate failed: keep the templated statement
         keep = picked or [c for c in usable if c.claim_id in sp.claim_ids]

@@ -128,11 +128,17 @@ def macro(company: str, sector: str, corpus, as_of: Optional[str] = None, k: int
     q = f"RBI repo rate policy inflation market {sector}"
     ps = [p for p in corpus.retrieve(q, company, k=20, doc_types=["macro", "news"], include_macro=True)
           if p.company is None]
-    ps.sort(key=lambda p: p.date, reverse=True)
+    def _trust(p) -> int:
+        d = corpus.docs.get(p.doc_id)
+        src = ((d.source if d else "") or "").lower()
+        return 2 if p.doc_type == "macro" or "reserve bank" in src else 1 if any(
+            k in src for k in ("times", "mint", "standard", "reuters", "bloomberg", "hindu", "express", "ndtv", "cnbc", "dd news")) else 0
+
+    ps.sort(key=lambda p: (bool(_RATE.search(p.text)), _trust(p), p.date), reverse=True)
     out: list[Claim] = []
     for p in ps:
         frag = fragment(p, q)
-        if len(frag) < 20:
+        if len(frag) < 40:
             continue
         pol = "neu"
         if _RATE.search(frag):

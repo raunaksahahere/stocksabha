@@ -181,6 +181,7 @@ class Desk:
                 s.probability = self.state.records[c].probability
 
     def _apply_shocks(self) -> None:
+        from app.agents.forecaster import direction_for
         from app.portfolio.shock import apply_shock
 
         probs = {c: r.components.get("pre_shock", r.probability) for c, r in self.state.records.items()}
@@ -192,7 +193,7 @@ class Desk:
         for c, r in self.state.records.items():
             r.components["pre_shock"] = r.components.get("pre_shock", r.probability)
             r.probability = round(probs[c], 4)
-            r.direction = "outperform" if r.probability > 0.52 else "underperform" if r.probability < 0.48 else "neutral"
+            r.direction = direction_for(r.probability, self.state.base.get(c))
             notes = [n for n in r.confidence_notes.split(" | ") if n and not n.startswith("Shock:")]
             for s, why in reasons_all.get(c, []):
                 notes.append(f"Shock: {why}")
