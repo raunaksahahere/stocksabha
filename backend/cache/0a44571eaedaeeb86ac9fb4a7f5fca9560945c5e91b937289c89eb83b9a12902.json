@@ -1,0 +1,1 @@
+{"purpose": "extract", "model": "qwen3:4b", "content": "{\n  \"polarity\": \"positive\",\n  \"magnitude\": \"high\",\n  \"event_type\": \"results\"\n}"}

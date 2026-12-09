@@ -29,7 +29,7 @@ from app.core.config import BACKEND_DIR, Config, LLMCfg
 
 log = logging.getLogger(__name__)
 
-_THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
+_THINK = re.compile(r"<think>.*?</think>|^.*?</think>", re.S | re.I)
 BREAKER_FAILS = 2
 BREAKER_SECONDS = 60.0
 
@@ -118,7 +118,8 @@ class LLMClient:
                                 "json_schema": {"name": name, "schema": schema, "strict": True}},
         }
         if "qwen3" in model.lower():
-            body["think"] = False
+            body["think"] = False  # native Ollama flag
+            body["reasoning_effort"] = "none"  # honoured by Ollama's OpenAI-compatible endpoint
         headers = {"Content-Type": "application/json"}
         if self.cfg.api_key:
             headers["Authorization"] = f"Bearer {self.cfg.api_key}"
