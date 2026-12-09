@@ -7,7 +7,7 @@ Measured on 9 December 2026 against the real NSE snapshot (`backend/data/real`, 
 
 | Check | Command | Observed outcome |
 |---|---|---|
-| Backend tests | `pytest -q --cov=app` | **143 passed**, 92% line coverage (CI fails below 85%) |
+| Backend tests | `pytest -q --cov=app` | **147 passed**, 92% line coverage (CI fails below 85%) |
 | Frontend unit and accessibility tests | `npm test` | **17 passed** (4 files) |
 | Browser end-to-end tests (Chromium, real backend) | `npm run e2e` | **10 passed**: first-visit dialog, keyboard skip link, company page with citation drawer and risk meter, full Sabha session, poisoned document and fake fraud rumour leave every forecast unchanged, no horizontal scroll at 320 px on 4 pages; axe WCAG 2.1 AA on each rendered page |
 | Python lint (incl. bandit security rules, McCabe complexity ≤ 10, function-size limits, docstrings on every public API) | `ruff check app scripts tests` | 0 findings |
@@ -60,3 +60,8 @@ All of the above run in GitHub Actions on every push (`.github/workflows/ci.yml`
 Automated checks are not a WCAG certification, a penetration test or proof of forecasting skill. The backtest
 shows no demonstrated edge over the base rate, and the desk says so in its own output. Paper trading only; not
 investment advice.
+
+## Added 10 Dec 2026
+
+- **Learned challenger backtest** (`app/forecast/challenger.py`): L2 logistic regression on all composite features, refitted per origin with the same purge, scored on the same 2,067 walk-forward forecasts. Brier 0.2491 vs 0.2491 for the constant base rate; 90% bootstrap CI of the difference [-0.0033, +0.0033]; direction accuracy 53.3%. No demonstrated edge, so it is reported and not used.
+- **Live LLM wording on the deployed API (Groq `qwen/qwen3.8-27b`, free tier)**, `GET /sabha/{company}/stream?live=true`: INFY 7 of 11 speeches in the model's words, HDFCBANK 6 of 12, RELIANCE 7 of 12 (before the gate fix: 1 of 11). The Chair's opening and resolution and the Compliance note are templated by design; the rest fall back to templates only when the model states a figure no verified source gave.

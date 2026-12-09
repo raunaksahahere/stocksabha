@@ -6,11 +6,17 @@
   <a href="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml"><img src="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/tests-170%20passing-3ddc97" alt="170 tests passing">
+  <img src="https://img.shields.io/badge/tests-174%20passing-3ddc97" alt="174 tests passing">
   <img src="https://img.shields.io/badge/coverage-92%25-3ddc97" alt="92% backend test coverage">
   <img src="https://img.shields.io/badge/lint-ruff%20%C2%B7%20mypy%20%C2%B7%20eslint%20clean-3ddc97" alt="ruff, mypy and eslint clean">
   <img src="https://img.shields.io/badge/a11y-axe%20%C2%B7%20WCAG%20AA-3ddc97" alt="axe-core, WCAG AA">
-  <img src="https://img.shields.io/badge/LLM-local%20qwen3%20%C2%B7%20%E2%82%B90-7c3aed" alt="Local qwen3 LLM, zero cost">
+  <img src="https://img.shields.io/badge/LLM-qwen3%20local%20%E2%86%92%20Groq%20%C2%B7%20%E2%82%B90-7c3aed" alt="Qwen3 LLM, local first then Groq, zero cost">
+</p>
+
+<p align="center">
+  <a href="https://stocksabha.vercel.app/"><b>▶ Live app: stocksabha.vercel.app</b></a> ·
+  <a href="https://stocksabha-api.onrender.com/docs">API docs</a>
+  <br><sub>The free-tier API sleeps when idle: the first request can take up to a minute.</sub>
 </p>
 
 <p align="center">
@@ -41,6 +47,23 @@ It runs on a **real public snapshot** of the Indian market: 53 NSE large caps (p
 7. explains the result in plain English or **Hindi**, with read-aloud.
 
 Judges can **add any item to the feed and re-run the analysis live** from the *Judge console*.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/desk.png" alt="The desk: 53 companies, feed items screened, items held out by the guard"><br><sub><b>Desk.</b> 53 NSE large caps; every feed item screened before any model sees it.</sub></td>
+    <td width="50%"><img src="docs/assets/sabha.png" alt="The Sabha in session on INFY: transcript, stages and the vote"><br><sub><b>The Sabha.</b> Nine seats speak from verified, cited evidence; the vote is computed in code.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/company.png" alt="Company page for INFY with a cited forecast, risk meter and the Why not? counter-case"><br><sub><b>Company page.</b> Probability as "52 in 100", a 1–5 risk meter, and the case against.</sub></td>
+    <td><img src="docs/assets/judge-poisoned.png" alt="Judge console: a poisoned document is dropped, no forecast moves and no trades are made"><br><sub><b>Judge console, poisoned document.</b> Injection caught and dropped; no forecast moves, no trades.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/judge-fake-fraud.png" alt="Judge console: a fake fraud rumour is held pending verification"><br><sub><b>Fake fraud rumour.</b> Held pending corroboration from a filing or official source.</sub></td>
+    <td><img src="docs/assets/judge-rate-hike.png" alt="Judge console: a real RBI rate hike is accepted and forecasts update with an explanation"><br><sub><b>Real RBI rate hike.</b> Accepted from an official domain; forecasts and the portfolio update, with reasons.</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots are regenerated against the real backend with <code>SCREENSHOTS=1 npx playwright test screenshots</code>; the portfolio and Flagged pages are in <code>docs/assets/</code>.</sub>
 
 ```mermaid
 flowchart LR
@@ -237,7 +260,7 @@ Measured results for every check below are in [TEST_REPORT.md](TEST_REPORT.md).
 
 | Area | What is in place |
 |---|---|
-| **Tests** | 92% backend line coverage (CI fails below 85%). 143 backend tests (guard, citations, forecast, portfolio, Sabha, risk meter, pipeline/API, security, ledger, LLM provider fallback) 17 frontend tests (formatters, NDJSON stream parser, axe accessibility audits) and 10 Playwright browser tests against the real backend (keyboard, axe on rendered pages, 320 px reflow, Sabha, Judge-console shocks). All run in CI on every push |
+| **Tests** | 92% backend line coverage (CI fails below 85%). 147 backend tests (guard, citations, forecast and learned-challenger backtest, portfolio, Sabha, risk meter, pipeline/API, security, ledger, LLM provider fallback) 17 frontend tests (formatters, NDJSON stream parser, axe accessibility audits) and 10 Playwright browser tests against the real backend (keyboard, axe on rendered pages, 320 px reflow, Sabha, Judge-console shocks). All run in CI on every push |
 | **Static checks** | `mypy` clean on all backend modules; `ruff` with pyflakes, bugbear, bandit (security), pyupgrade, simplify, McCabe complexity ≤ 10, function-size limits and docstrings on every public API: zero findings, and `ruff format` enforced. TypeScript `strict` with no unused locals, no `any` and no lint suppressions; ESLint with `typescript-eslint`, `react-hooks` and `jsx-a11y` strict: zero warnings |
 | **Code structure** | Each forensic, guard and portfolio rule is its own small, documented function (e.g. `forensics.STRUCTURED_CHECKS`, `screen._decide`), so a reviewer can read one rule at a time; styles are split by area under `frontend/src/styles/` |
 | **Dependencies** | `pip-audit` and `npm audit` clean, checked in CI |
