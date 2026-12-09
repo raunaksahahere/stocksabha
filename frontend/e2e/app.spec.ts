@@ -66,6 +66,9 @@ test("the Sabha convenes, every seat speaks, and a resolution is read", async ({
   const speeches = page.locator("main article");
   expect(await speeches.count()).toBeGreaterThanOrEqual(9);
   await expect(speeches.first()).toContainText(/Order\. This Sabha is convened on TCS/);
+  // audit the settled page: the agenda chips cross-fade for 0.3 s when the last stage lights up
+  await expect(page.locator(".agenda li.now")).toContainText(/resolution/i);
+  await page.waitForTimeout(400);
   await audit(page);
 });
 

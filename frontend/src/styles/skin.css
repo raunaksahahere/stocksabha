@@ -161,6 +161,7 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
 .agenda li.done { background: var(--ink); color: var(--bg); }
 .agenda li.now { background: var(--signal); color: #0a0e0c; }
 .agenda li .mono { opacity: 0.6; margin-right: 4px; }
+.agenda li.now .mono { opacity: 0.8; } /* 0.6 on the signal green was 4.4:1 */
 
 .sabha-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 26px; align-items: start; padding-bottom: 40px; }
 .rail { display: flex; flex-direction: column; gap: 12px; }
