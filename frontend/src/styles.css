@@ -2259,3 +2259,7 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
 .why-not { border-left: 3px solid var(--amber); }
 .conf-notes { margin: 8px 0 0; padding-left: 18px; }
 .conf-notes li { margin: 3px 0; }
+/* convene bar: the company select may shrink; the voice chips keep their natural width */
+.convene-bar .field { flex: 1 1 240px; min-width: 0; margin-bottom: 0; }
+.convene-bar .field select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.convene-bar .field:has(.chips) { flex: 0 0 auto; }
