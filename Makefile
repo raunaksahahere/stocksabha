@@ -10,7 +10,7 @@ fixture:          ## regenerate the SYNTHETIC development dataset
 	cd backend && $(PY) scripts/make_fixture.py
 
 demo:             ## regenerate every file in outputs/ (deterministic, no LLM needed)
-	cd backend && $(PY) scripts/run_desk.py
+	cd backend && $(PY) scripts/run_desk.py && $(PY) scripts/update_readme.py
 
 test:             ## run the full test suite
 	cd backend && $(PY) -m pytest -q

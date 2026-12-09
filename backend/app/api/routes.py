@@ -53,6 +53,16 @@ PRESETS: dict[str, dict] = {
 }
 
 
+def _bt(bt) -> dict:
+    if bt is None or not hasattr(bt, "model_dump"):
+        return {}
+    d = bt.model_dump()
+    d.update(brier=bt.brier_model, brier_constant=bt.brier_const, brier_baseline=bt.brier_coin,
+             reliability=[{"predicted": b.get("mean_p"), "observed": b.get("freq"), "n": b.get("n"), "lo": b.get("lo"), "hi": b.get("hi")}
+                          for b in d.get("reliability", [])])
+    return d
+
+
 @router.get("/health")
 def health():
     return {"ok": True, "desk_ready": _desk is not None}
@@ -71,7 +81,11 @@ def meta():
         "n_passages": len(d.corpus.passages),
         "n_feed_items": len(d.items),
         "config_hash": d.cfg.hash(),
-        "backtest": bt.model_dump() if hasattr(bt, "model_dump") else bt,
+        "backtest": _bt(bt),
+        "models": {"llm": d.cfg.llm.model if d.llm.status() != "rule-based" else "none (rule-based mode)",
+                   "numeric": "L2 logistic (Platt) on z-scored price/fundamental features, shrunk to 50%",
+                   "retrieval": "BM25 (rank-bm25)"},
+        "ledger_ok": d.ledger.verify_chain(),
         "simulation": d.state.simulation,
         "timings": d.state.timings,
         "disclaimer": DISCLAIMER,
@@ -94,13 +108,23 @@ def company(company: str):
     d = desk()
     if company not in d.state.records:
         raise HTTPException(404, "unknown company code")
+    items = {i.item_id: i for i in d.items}
     return {
         "forecast": d.state.records[company].model_dump(),
         "forensic": d.state.forensic[company].model_dump(),
         "base": d.state.base[company].model_dump(),
         "evidence": [e.model_dump() for e in d.state.evidence.get(company, [])],
         "flagged": [v.model_dump() for v in d.state.verdicts.values() if company in v.companies and v.weight == 0],
+        "excluded": [{"verdict": v.model_dump(), "item": items[v.item_id].model_dump()}
+                     for v in d.state.verdicts.values() if company in v.companies and v.weight == 0],
+        "sector": _sector(d, company),
     }
+
+
+def _sector(d: Desk, company: str) -> str:
+    df = d.corpus.raw.companies
+    row = df[df["company"] == company]
+    return str(row["sector"].iloc[0]) if "sector" in df and len(row) else ""
 
 
 @router.get("/passage/{passage_id:path}")
@@ -112,8 +136,7 @@ def passage(passage_id: str):
     doc = d.corpus.doc(p.doc_id)
     return {"passage": p.model_dump(),
             "doc": {k: getattr(doc, k) for k in ("doc_id", "doc_type", "company", "date", "title", "source", "source_path")},
-            "context_before": doc.text[max(0, p.char_start - 200):p.char_start],
-            "context_after": doc.text[p.char_end:p.char_end + 200]}
+            "context": {"before": doc.text[max(0, p.char_start - 200):p.char_start], "after": doc.text[p.char_end:p.char_end + 200]}}
 
 
 @router.get("/doc/{doc_id}")
@@ -129,7 +152,7 @@ def flagged():
     d = desk()
     items = {i.item_id: i for i in d.items}
     return {"verdicts": [{"item": items[v.item_id].model_dump(), "verdict": v.model_dump()} for v in d.state.verdicts.values()],
-            "ledger": d.ledger.rows(), "ledger_chain_ok": d.ledger.verify_chain()}
+            "ledger": d.ledger.rows()[-200:], "ledger_ok": d.ledger.verify_chain(), "total_items": len(d.items)}
 
 
 @router.get("/portfolio")
