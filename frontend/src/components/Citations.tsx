@@ -193,8 +193,9 @@ function CitationDrawer({
   };
 
   return (
-    <div className="drawer-layer" onClick={onClose}>
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label={`Source ${numberOf(c)}`} onClick={(e) => e.stopPropagation()}>
+    <div className="drawer-layer">
+      <button type="button" className="drawer-backdrop" tabIndex={-1} aria-label="Close source drawer" onClick={onClose} />
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label={`Source ${numberOf(c)}`}>
         <div className="drawer-head">
           <div>
             <div className="kicker">Source [{numberOf(c)}]</div>

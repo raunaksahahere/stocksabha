@@ -68,7 +68,6 @@ export function ExplainPanel({ company }: { company: string }) {
     return () => {
       cancel = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [company, lang]);
 
   useEffect(() => () => stop(), []);

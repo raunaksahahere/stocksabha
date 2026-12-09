@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { API_BASE, USE_MOCK } from "./api";
 import { useApp } from "./context";
@@ -110,6 +110,10 @@ function BackendBanner() {
 function FirstVisitModal() {
   const [open, setOpen] = useState(() => localStorage.getItem("stocksabha-first-visit") !== "1");
   const nav = useNavigate();
+  const primary = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (open) primary.current?.focus(); // move focus into the dialog without the autoFocus attribute
+  }, [open]);
   if (!open) return null;
   const accept = (learn: boolean) => {
     localStorage.setItem("stocksabha-first-visit", "1");
@@ -129,7 +133,7 @@ function FirstVisitModal() {
           <li>Don’t make real investment decisions from this.</li>
         </ul>
         <div className="modal-actions">
-          <button className="btn btn-primary" autoFocus onClick={() => accept(false)}>
+          <button ref={primary} className="btn btn-primary" onClick={() => accept(false)}>
             I understand
           </button>
           <button className="btn btn-ghost" onClick={() => accept(true)}>

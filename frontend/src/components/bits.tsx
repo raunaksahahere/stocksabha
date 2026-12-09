@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { useApp } from "../context";
 import type { ItemAction, ItemStatus } from "../types";
 import { ACTION_LABEL } from "../format";
@@ -103,13 +103,14 @@ export function PageHead({ kicker, title, children }: { kicker: ReactNode; title
 
 /** Dotted-underline glossary term with tap/hover tooltip. */
 export function Term({ children, tip }: { children: ReactNode; tip: string }) {
+  const id = useId();
   return (
-    <span className="term" tabIndex={0}>
+    <button type="button" className="term" aria-describedby={id}>
       {children}
-      <span className="term-tip" role="tooltip">
+      <span className="term-tip" role="tooltip" id={id}>
         {tip}
       </span>
-    </span>
+    </button>
   );
 }
 

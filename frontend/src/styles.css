@@ -32,13 +32,13 @@
   --cobalt-dark: #1546c2;
   --cobalt-light: #cfe0ff;
   --mint: #17d69e;
-  --mint-dark: #0a7c5c;
+  --mint-dark: #076449;
   --mint-light: #bdf4e2;
   --violet: #a45bff;
   --violet-dark: #6a22c9;
   --violet-light: #ead6ff;
   --amber: #ffc81f;
-  --amber-dark: #8f6200;
+  --amber-dark: #7a5300;
   --amber-light: #ffeaa6;
   --grey-1: #eff3f0;
   --grey-2: #e1e8e3;
@@ -690,7 +690,12 @@ textarea:focus {
 /* ───────── glossary term ───────── */
 .term {
   position: relative;
+  border: 0;
   border-bottom: 1.5px dotted var(--muted);
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
   cursor: help;
 }
 .term-tip {
@@ -1152,6 +1157,18 @@ th[aria-sort="descending"] .sort-ind {
 }
 
 /* ───────── drawer ───────── */
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+.drawer-layer > .drawer {
+  position: relative;
+  z-index: 1;
+}
 .drawer-layer {
   position: fixed;
   inset: 0;
@@ -2094,6 +2111,7 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
   font-family: var(--f-body); background: var(--surface); color: var(--ink); }
 .mood-strip { border-radius: var(--r); background: var(--ink); color: var(--bg); border: 0; }
 .mood-strip .mood-num { font-family: var(--f-mono); color: var(--signal); }
+[data-theme="dark"] .mood-strip .mood-num, [data-theme="dark"] .nav a.nav-judge .live { color: #3f5200; } /* lime fails AA on the light "ink" of dark mode */
 .mood-strip .mood-guard { color: var(--grey-4); }
 
 /* footer as a lime band */

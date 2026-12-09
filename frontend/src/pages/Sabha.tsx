@@ -26,7 +26,12 @@ const STAGE_TEXT: Record<Speech["stage"], string> = {
 
 type Phase = "idle" | "streaming" | "done" | "error";
 
-function Typewriter({ text, onDone, instant }: { text: string; onDone?: () => void; instant?: boolean }) {
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+/** Types the statement out visually. Assistive tech gets the whole sentence at once (no per-letter announcements),
+ * and users who ask for reduced motion see it instantly. */
+function Typewriter({ text, onDone, instant: instantProp }: { text: string; onDone?: () => void; instant?: boolean }) {
+  const instant = instantProp || reducedMotion();
   const [n, setN] = useState(instant ? text.length : 0);
   const done = useRef(false);
   useEffect(() => {
@@ -57,8 +62,11 @@ function Typewriter({ text, onDone, instant }: { text: string; onDone?: () => vo
   }, [text, instant]);
   return (
     <>
-      {text.slice(0, n)}
-      {n < text.length && <span className="caret" aria-hidden="true" />}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.slice(0, n)}
+        {n < text.length && <span className="caret" />}
+      </span>
     </>
   );
 }
