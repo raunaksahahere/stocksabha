@@ -2257,3 +2257,5 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
 .risk-factors { margin: 10px 0 6px; padding-left: 18px; }
 .risk-factors li { margin: 3px 0; }
 .why-not { border-left: 3px solid var(--amber); }
+.conf-notes { margin: 8px 0 0; padding-left: 18px; }
+.conf-notes li { margin: 3px 0; }

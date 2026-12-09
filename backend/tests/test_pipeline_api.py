@@ -130,3 +130,13 @@ def test_admin_llm_requires_key(client, monkeypatch):
     assert client.post("/admin/llm", json={"base_url": "http://x/v1"}).status_code == 401
     assert client.post("/admin/llm", json={"base_url": "http://x/v1"}, headers={"X-Admin-Key": "wrong"}).status_code == 401
     assert client.post("/admin/llm", json={"base_url": "http://x/v1"}, headers={"X-Admin-Key": "secret"}).status_code == 200
+
+
+def test_shock_keeps_thesis_and_notes_consistent(cfg):
+    d = fresh(cfg)
+    d.add_item(FeedItem(item_id="", ts=d.corpus.as_of, **PRESETS["rate_hike"]), use_llm=False)
+    moved = [r for r in d.state.records.values() if "pre_shock" in r.components and abs(r.components["pre_shock"] - r.probability) > 1e-6]
+    assert moved
+    for r in moved:
+        assert f"at about {round(r.probability * 100)} in 100" in r.thesis
+        assert "Shock: Shock:" not in r.confidence_notes

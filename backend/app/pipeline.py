@@ -36,6 +36,7 @@ from app.ingest.corpus import Corpus, load_corpus
 _RATE = re.compile(r"\b(repo|policy|benchmark)\s+rate\b", re.I)
 _UP = re.compile(r"\b(rais\w*|hike\w*|increas\w*)\b", re.I)
 _DOWN = re.compile(r"\b(cut\w*|reduc\w*|lower\w*)\b", re.I)
+_THESIS_P = re.compile(r"at about \d+ in 100 \(lean: [a-z ]+\)")
 _BPS = re.compile(r"(\d+(?:\.\d+)?)\s*(?:bps|basis points)", re.I)
 _CRASH = re.compile(r"\b(market|index|nifty|sensex)\b.{0,40}\b(crash\w*|fell|plunge\w*|slump\w*)\b", re.I)
 
@@ -185,7 +186,7 @@ class Desk:
                 s.probability = self.state.records[c].probability
 
     def _apply_shocks(self) -> None:
-        from app.agents.forecaster import direction_for
+        from app.agents.forecaster import LEAN, direction_for
         from app.portfolio.shock import apply_shock
 
         probs = {c: r.components.get("pre_shock", r.probability) for c, r in self.state.records.items()}
@@ -199,8 +200,10 @@ class Desk:
             r.probability = round(probs[c], 4)
             r.direction = direction_for(r.probability, self.state.base.get(c))
             notes = [n for n in r.confidence_notes.split(" | ") if n and not n.startswith("Shock:")]
+            # keep the thesis's headline number and lean in step with the post-shock probability
+            r.thesis = _THESIS_P.sub(f"at about {round(r.probability * 100)} in 100 ({LEAN[r.direction]})", r.thesis, count=1)
             for s, why in reasons_all.get(c, []):
-                notes.append(f"Shock: {why}")
+                notes.append(why)  # already starts with "Shock: ..."
                 for pid in s.source_passages:
                     p = self.corpus.passage(pid)
                     if p and all(x.passage_id != pid for x in r.citations):

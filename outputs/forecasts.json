@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-09",
   "synthetic_data": false,
-  "run_id": "25d4dfd8",
+  "run_id": "434436e1",
   "config_hash": "650b2fd2bfb8",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
@@ -13,7 +13,7 @@
       "direction": "neutral",
       "probability": 0.497,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that ADANIPORTS beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Adani Ports Shares Gain 2.% As November Cargo Volumes Rise 22%.\"; \"Adani Ports shares jump 4% after Q2 beat as analysts issue buy calls.\". Verified points against: \"ADANIPORTS 20-day return versus equal-weight index -4.5 percentage points\"; \"ADANIPORTS Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 9,126.1 Cr; EBITDA: Rs 5,017.5 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that ADANIPORTS beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Adani Ports Shares Gain 2.% As November Cargo Volumes Rise 22%.\"; \"Adani Ports shares jump 4% after Q2 beat as analysts issue buy calls.\". Verified points against: \"ADANIPORTS 20-day return versus equal-weight index -4.5 percentage points\"; \"ADANIPORTS Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 9,126.1 Cr; EBITDA: Rs 5,017.5 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -219,7 +219,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"ADANIPORTS Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 9,126.1 Cr; EBITDA: Rs 5,017.5 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ADANIPORTS: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ADANIPORTS: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 68.0,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -252,7 +252,7 @@
       "direction": "neutral",
       "probability": 0.4901,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that ASIANPAINT beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 4,595.7 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 8,513.7 Cr to Rs 9,953.9 Cr year on year and PAT rose from Rs 993.6 Cr to Rs 1,067.6 Cr.\". Verified points against: \"ASIANPAINT 20-day return versus equal-weight index -0.1 percentage points\"; \"Asian Paints Share Price Gains Over 3.5% Intraday as Brent Crude Falls Below $90; Paint Stocks Trade Mixed.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that ASIANPAINT beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 4,595.7 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 8,513.7 Cr to Rs 9,953.9 Cr year on year and PAT rose from Rs 993.6 Cr to Rs 1,067.6 Cr.\". Verified points against: \"ASIANPAINT 20-day return versus equal-weight index -0.1 percentage points\"; \"Asian Paints Share Price Gains Over 3.5% Intraday as Brent Crude Falls Below $90; Paint Stocks Trade Mixed.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -404,7 +404,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ASIANPAINT: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ASIANPAINT: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
       "quality_score": 72.3,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -437,7 +437,7 @@
       "direction": "neutral",
       "probability": 0.4668,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that AXISBANK beats the index at about 49 in 100 (lean: neutral). Verified points for: \"AXISBANK 20-day return versus equal-weight index 5.5 percentage points\"; \"Axis Bank shares fall 5% despite 39% rise in Q2 net profit; here's why.\". Verified points against: \"India's Axis Bank slides after quarterly profit falls short of expectations.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that AXISBANK beats the index at about 47 in 100 (lean: neutral). Verified points for: \"AXISBANK 20-day return versus equal-weight index 5.5 percentage points\"; \"Axis Bank shares fall 5% despite 39% rise in Q2 net profit; here's why.\". Verified points against: \"India's Axis Bank slides after quarterly profit falls short of expectations.\".",
       "bull_case": [
         {
           "claim_id": "tech:pos:p-0000-0-5",
@@ -583,7 +583,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"India's Axis Bank slides after quarterly profit falls short of expectations.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". AXISBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". AXISBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -616,7 +616,7 @@
       "direction": "neutral",
       "probability": 0.4698,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that BAJAJ-AUTO beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Bajaj Auto October Sales Up 14% to 5.92 Lakh Units.\"; \"India's Bajaj Auto gains as export strength, EV growth drive earnings beat.\". Verified points against: \"BAJAJ-AUTO 20-day return versus equal-weight index -8.9 percentage points\"; \"BAJAJ-AUTO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 24,003.2 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that BAJAJ-AUTO beats the index at about 47 in 100 (lean: neutral). Verified points for: \"Bajaj Auto October Sales Up 14% to 5.92 Lakh Units.\"; \"India's Bajaj Auto gains as export strength, EV growth drive earnings beat.\". Verified points against: \"BAJAJ-AUTO 20-day return versus equal-weight index -8.9 percentage points\"; \"BAJAJ-AUTO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 24,003.2 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -813,7 +813,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"BAJAJ-AUTO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 24,003.2 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJ-AUTO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJ-AUTO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 67.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -846,7 +846,7 @@
       "direction": "neutral",
       "probability": 0.4661,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that BAJAJFINSV beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Why analysts cutting Bajaj Finserv's price targets despite Q2 earnings beat?.\"; \"Bajaj Finserv Q2 results: Net profit rises 23% to Rs 2,758 crore; NII grows 24%, AUM up 26%.\". Verified points against: \"BAJAJFINSV 20-day return versus equal-weight index -3.1 percentage points\"; \"Total debt of Rs 426,378.5 Cr is high relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that BAJAJFINSV beats the index at about 47 in 100 (lean: neutral). Verified points for: \"Why analysts cutting Bajaj Finserv's price targets despite Q2 earnings beat?.\"; \"Bajaj Finserv Q2 results: Net profit rises 23% to Rs 2,758 crore; NII grows 24%, AUM up 26%.\". Verified points against: \"BAJAJFINSV 20-day return versus equal-weight index -3.1 percentage points\"; \"Total debt of Rs 426,378.5 Cr is high relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "news:pos:E-N58b4164c-0",
@@ -1036,7 +1036,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 426,378.5 Cr is high relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJFINSV: Financials is a rate-sensitive sector, and its latest reported debt is 5.1x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJFINSV: Financials is a rate-sensitive sector, and its latest reported debt is 5.1x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 63.2,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -1069,7 +1069,7 @@
       "direction": "underperform",
       "probability": 0.4547,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that BAJFINANCE beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Key facts: Bajaj Finance Raises ₹175 Billion; Targets Market Share Growth; ICICI Securities Lifts Target.\". Verified points against: \"BAJFINANCE 20-day return versus equal-weight index -0.3 percentage points\"; \"Total debt of Rs 432,228.2 Cr is high relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that BAJFINANCE beats the index at about 45 in 100 (lean: mild negative). Verified points for: \"Key facts: Bajaj Finance Raises ₹175 Billion; Targets Market Share Growth; ICICI Securities Lifts Target.\". Verified points against: \"BAJFINANCE 20-day return versus equal-weight index -0.3 percentage points\"; \"Total debt of Rs 432,228.2 Cr is high relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "news:pos:E-N488ed2e6-0",
@@ -1215,7 +1215,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Key facts: Bajaj Finance Raises ₹175 Billion; Targets Market Share Growth; ICICI Securities Lifts Target.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJFINANCE: Financials is a rate-sensitive sector, and its latest reported debt is 3.5x its net worth, so the desk lowered its probability of beating the index from 48% to 45% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJFINANCE: Financials is a rate-sensitive sector, and its latest reported debt is 3.5x its net worth, so the desk lowered its probability of beating the index from 48% to 45% (bounded update, at most 10 points).",
       "quality_score": 56.4,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -1247,7 +1247,7 @@
       "direction": "neutral",
       "probability": 0.484,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that BHARTIARTL beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Bharti Airtel Shares Climb 3% on Higher Q2 Profit.\"; \"Bharti Airtel share price up 3%; rallies 12% in October, outperforms market.\". Verified points against: \"BHARTIARTL 20-day return versus equal-weight index -4.7 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that BHARTIARTL beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Bharti Airtel Shares Climb 3% on Higher Q2 Profit.\"; \"Bharti Airtel share price up 3%; rallies 12% in October, outperforms market.\". Verified points against: \"BHARTIARTL 20-day return versus equal-weight index -4.7 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -1461,7 +1461,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"BHARTIARTL 20-day return versus equal-weight index -4.7 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BHARTIARTL: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BHARTIARTL: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -1727,7 +1727,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BPCL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BPCL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
       "quality_score": 67.2,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -1760,7 +1760,7 @@
       "direction": "outperform",
       "probability": 0.5086,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that BRITANNIA beats the index at about 49 in 100 (lean: neutral). Verified points for: \"BRITANNIA 20-day return versus equal-weight index 0.5 percentage points\"; \"Revenue grew from Rs 4,534.9 Cr to Rs 5,541.6 Cr year on year and PAT rose from Rs 520.7 Cr to Rs 721.0 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that BRITANNIA beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"BRITANNIA 20-day return versus equal-weight index 0.5 percentage points\"; \"Revenue grew from Rs 4,534.9 Cr to Rs 5,541.6 Cr year on year and PAT rose from Rs 520.7 Cr to Rs 721.0 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -1886,7 +1886,7 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 4,534.9 Cr to Rs 5,541.6 Cr year on year and PAT rose from Rs 520.7 Cr to Rs 721.0 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -1916,7 +1916,7 @@
       "direction": "outperform",
       "probability": 0.5057,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that CIPLA beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Cipla Gets USFDA Nod for Generic Flovent; Shares Rise 0.86%.\"; \"Cipla shares rise 3% after USFDA nod for asthma treatment drug.\". Verified points against: \"Cipla Q2 results: Net profit plunges 35% to Rs 878 crore, revenue down 2.4% YoY; stock falls.\"; \"CIPLA Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,837.0 Cr; EBITDA: Rs 2,036.7 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that CIPLA beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"Cipla Gets USFDA Nod for Generic Flovent; Shares Rise 0.86%.\"; \"Cipla shares rise 3% after USFDA nod for asthma treatment drug.\". Verified points against: \"Cipla Q2 results: Net profit plunges 35% to Rs 878 crore, revenue down 2.4% YoY; stock falls.\"; \"CIPLA Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,837.0 Cr; EBITDA: Rs 2,036.7 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -2106,7 +2106,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"CIPLA Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,837.0 Cr; EBITDA: Rs 2,036.7 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 69.1,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -2138,7 +2138,7 @@
       "direction": "neutral",
       "probability": 0.4951,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that COALINDIA beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 15,667.8 Cr is modest relative to the company's net worth.\"; \"Coal India Reports 120% Premium in November Coal E-Auctions; Shares Rise 1.54%.\". Verified points against: \"COALINDIA 20-day return versus equal-weight index -5.8 percentage points\"; \"Other income (Rs 2,654.0 Cr) was a large share of profit (PAT Rs 6,516.1 Cr) in the latest quarter, so part of earnings is non-core.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that COALINDIA beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 15,667.8 Cr is modest relative to the company's net worth.\"; \"Coal India Reports 120% Premium in November Coal E-Auctions; Shares Rise 1.54%.\". Verified points against: \"COALINDIA 20-day return versus equal-weight index -5.8 percentage points\"; \"Other income (Rs 2,654.0 Cr) was a large share of profit (PAT Rs 6,516.1 Cr) in the latest quarter, so part of earnings is non-core.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -2328,7 +2328,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Other income (Rs 2,654.0 Cr) was a large share of profit (PAT Rs 6,516.1 Cr) in the latest quarter, so part of…\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". COALINDIA: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". COALINDIA: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 64.3,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -2361,7 +2361,7 @@
       "direction": "outperform",
       "probability": 0.5106,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that DABUR beats the index at about 49 in 100 (lean: neutral). Verified points for: \"DABUR 20-day return versus equal-weight index 4.5 percentage points\"; \"Robust recovery likely to help sustain Dabur India's Q2FY27 growth.\". Verified points against: \"Other income (Rs 171.9 Cr) was a large share of profit (PAT Rs 505.5 Cr) in the latest quarter, so part of earnings is non-core.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that DABUR beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"DABUR 20-day return versus equal-weight index 4.5 percentage points\"; \"Robust recovery likely to help sustain Dabur India's Q2FY27 growth.\". Verified points against: \"Other income (Rs 171.9 Cr) was a large share of profit (PAT Rs 505.5 Cr) in the latest quarter, so part of earnings is non-core.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -2511,7 +2511,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Other income (Rs 171.9 Cr) was a large share of profit (PAT Rs 505.5 Cr) in the latest quarter, so part of earnings is…\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DABUR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DABUR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 63.5,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -2543,7 +2543,7 @@
       "direction": "outperform",
       "probability": 0.5127,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that DIVISLAB beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 6.0 Cr is modest relative to the company's net worth.\"; \"DIVISLAB 20-day return versus equal-weight index 6.4 percentage points\". Verified points against: \"Missed Divi's Laboratories' Rally?\"; \"Divi's Laboratories Share Price falls 2.46%: valuation check.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that DIVISLAB beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"Total debt of Rs 6.0 Cr is modest relative to the company's net worth.\"; \"DIVISLAB 20-day return versus equal-weight index 6.4 percentage points\". Verified points against: \"Missed Divi's Laboratories' Rally?\"; \"Divi's Laboratories Share Price falls 2.46%: valuation check.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -2816,7 +2816,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Divi's Laboratories Share Price falls 2.46%: valuation check.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DIVISLAB: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DIVISLAB: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -2850,7 +2850,7 @@
       "direction": "underperform",
       "probability": 0.4584,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that DLF beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Can DLF shares surge as much as 41%?\"; \"DLF 20-day return versus equal-weight index 1.6 percentage points\". Verified points against: \"Revenue fell from Rs 2,716.7 Cr to Rs 1,260.6 Cr year on year.\"; \"DLF Consolidated September 2026 Net Sales at Rs 1,260.58 crore, down 23.28% Y-o-Y.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that DLF beats the index at about 46 in 100 (lean: mild negative). Verified points for: \"Can DLF shares surge as much as 41%?\"; \"DLF 20-day return versus equal-weight index 1.6 percentage points\". Verified points against: \"Revenue fell from Rs 2,716.7 Cr to Rs 1,260.6 Cr year on year.\"; \"DLF Consolidated September 2026 Net Sales at Rs 1,260.58 crore, down 23.28% Y-o-Y.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -3056,7 +3056,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DLF: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DLF: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -3090,7 +3090,7 @@
       "direction": "neutral",
       "probability": 0.5011,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that DRREDDY beats the index at about 48 in 100 (lean: neutral). Verified points for: \"DRREDDY 20-day return versus equal-weight index 1.5 percentage points\"; \"Total debt of Rs 7,228.7 Cr is modest relative to the company's net worth.\". Verified points against: \"DRREDDY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 8,805.1 Cr; EBITDA: Rs 2,497.0 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that DRREDDY beats the index at about 50 in 100 (lean: neutral). Verified points for: \"DRREDDY 20-day return versus equal-weight index 1.5 percentage points\"; \"Total debt of Rs 7,228.7 Cr is modest relative to the company's net worth.\". Verified points against: \"DRREDDY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 8,805.1 Cr; EBITDA: Rs 2,497.0 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -3222,7 +3222,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.3,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -3255,7 +3255,7 @@
       "direction": "neutral",
       "probability": 0.4737,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that EICHERMOT beats the index at about 50 in 100 (lean: neutral). Verified points for: \"EICHERMOT 20-day return versus equal-weight index 5.1 percentage points\"; \"Total debt of Rs 514.6 Cr is modest relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that EICHERMOT beats the index at about 47 in 100 (lean: neutral). Verified points for: \"EICHERMOT 20-day return versus equal-weight index 5.1 percentage points\"; \"Total debt of Rs 514.6 Cr is modest relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -3428,7 +3428,7 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 6,071.2 Cr to Rs 7,262.1 Cr year on year and PAT rose from Rs 1,369.5 Cr to Rs 1,573.4 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". EICHERMOT: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". EICHERMOT: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 47% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -3460,7 +3460,7 @@
       "direction": "outperform",
       "probability": 0.5165,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that GAIL beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"GAIL fixes record date Sep 2 for final dividend.\"; \"GAIL 20-day return versus equal-weight index 2.8 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that GAIL beats the index at about 52 in 100 (lean: mild positive). Verified points for: \"GAIL fixes record date Sep 2 for final dividend.\"; \"GAIL 20-day return versus equal-weight index 2.8 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -3721,7 +3721,7 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 35,310.7 Cr to Rs 47,139.1 Cr year on year and PAT rose from Rs 2,369.2 Cr to Rs 4,719.7 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GAIL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GAIL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -3751,7 +3751,7 @@
       "direction": "underperform",
       "probability": 0.4462,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that GODREJPROP beats the index at about 47 in 100 (lean: neutral). Verified points for: \"Godrej Properties Adds 31-Acre Indore Project; Shares Rise.\"; \"Godrej Properties shares up 1.93% as Nomura upgrades stock to 'Buy', cuts target to Rs 1,900.\". Verified points against: \"GODREJPROP 20-day return versus equal-weight index -0.5 percentage points\"; \"Godrej Properties shares decline 6% as net profit dips to ₹154 crore; check all Q2 FY27 numbers.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that GODREJPROP beats the index at about 45 in 100 (lean: mild negative). Verified points for: \"Godrej Properties Adds 31-Acre Indore Project; Shares Rise.\"; \"Godrej Properties shares up 1.93% as Nomura upgrades stock to 'Buy', cuts target to Rs 1,900.\". Verified points against: \"GODREJPROP 20-day return versus equal-weight index -0.5 percentage points\"; \"Godrej Properties shares decline 6% as net profit dips to ₹154 crore; check all Q2 FY27 numbers.\".",
       "bull_case": [
         {
           "claim_id": "news:pos:E-N0c2f76f7-0",
@@ -3994,7 +3994,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Godrej Properties shares up 1.93% as Nomura upgrades stock to 'Buy', cuts target to Rs 1,900.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GODREJPROP: Realty is a rate-sensitive sector, and its latest reported debt is 1.0x its net worth, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GODREJPROP: Realty is a rate-sensitive sector, and its latest reported debt is 1.0x its net worth, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points).",
       "quality_score": 48.9,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -4028,7 +4028,7 @@
       "direction": "neutral",
       "probability": 0.4808,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that GRASIM beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Earnings call transcript: Grasim posts record Q2 revenue, shares slip on profit hit.\"; \"Suzlon Energy shares gain up to 5% after tie-up with Grasim for recyclable blades wind turbines; Details here.\". Verified points against: \"GRASIM 20-day return versus equal-weight index -3.7 percentage points\"; \"Total debt of Rs 256,060.7 Cr is high relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that GRASIM beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Earnings call transcript: Grasim posts record Q2 revenue, shares slip on profit hit.\"; \"Suzlon Energy shares gain up to 5% after tie-up with Grasim for recyclable blades wind turbines; Details here.\". Verified points against: \"GRASIM 20-day return versus equal-weight index -3.7 percentage points\"; \"Total debt of Rs 256,060.7 Cr is high relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "news:pos:E-Nbf735037-0",
@@ -4205,7 +4205,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GRASIM: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GRASIM: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 53.4,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -4240,7 +4240,7 @@
       "direction": "outperform",
       "probability": 0.5212,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that HCLTECH beats the index at about 50 in 100 (lean: mild positive). Verified points for: \"HCLTech shares surge over 6 pc post Q2 earnings.\"; \"Sensex, Nifty Rally as IT Stocks Surge After HCLTech Q2.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that HCLTECH beats the index at about 52 in 100 (lean: mild positive). Verified points for: \"HCLTech shares surge over 6 pc post Q2 earnings.\"; \"Sensex, Nifty Rally as IT Stocks Surge After HCLTech Q2.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -4488,7 +4488,7 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 30,349.0 Cr to Rs 35,620.0 Cr year on year and PAT rose from Rs 3,843.0 Cr to Rs 5,132.0 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HCLTECH: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HCLTECH: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -4518,7 +4518,7 @@
       "direction": "neutral",
       "probability": 0.4642,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that HDFCBANK beats the index at about 49 in 100 (lean: neutral). Verified points for: \"HDFC Bank shares, Bank Nifty retreat sharply from record highs.\"; \"HDFCBANK 20-day return versus equal-weight index 5.8 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that HDFCBANK beats the index at about 46 in 100 (lean: neutral). Verified points for: \"HDFC Bank shares, Bank Nifty retreat sharply from record highs.\"; \"HDFCBANK 20-day return versus equal-weight index 5.8 percentage points\".",
       "bull_case": [
         {
           "claim_id": "tech:pos:p-0000-0-5",
@@ -4640,7 +4640,7 @@
         "This view weakens if a newer verified filing contradicts: \"HDFCBANK 20-day return versus equal-weight index 5.8 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HDFCBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HDFCBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -4672,7 +4672,7 @@
       "direction": "neutral",
       "probability": 0.4647,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that HEROMOTOCO beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 1,418.8 Cr is modest relative to the company's net worth.\"; \"Hero MotoCorp Q2 Results FY27 Preview: Q1 Dispatches Rose 23%, Earnings Announcement And Share Price Trend.\". Verified points against: \"HEROMOTOCO 20-day return versus equal-weight index -2.3 percentage points\"; \"Hero MotoCorp shares decline but Morgan Stanley bullish after management meet.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that HEROMOTOCO beats the index at about 46 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 1,418.8 Cr is modest relative to the company's net worth.\"; \"Hero MotoCorp Q2 Results FY27 Preview: Q1 Dispatches Rose 23%, Earnings Announcement And Share Price Trend.\". Verified points against: \"HEROMOTOCO 20-day return versus equal-weight index -2.3 percentage points\"; \"Hero MotoCorp shares decline but Morgan Stanley bullish after management meet.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -4878,7 +4878,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"HEROMOTOCO 20-day return versus equal-weight index -2.3 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HEROMOTOCO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HEROMOTOCO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -4911,7 +4911,7 @@
       "direction": "neutral",
       "probability": 0.4921,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that HINDALCO beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Hindalco shares near ₹958 as analysts back stock post Q2 beat.\"; \"Revenue grew from Rs 66,058.0 Cr to Rs 91,708.0 Cr year on year and PAT rose from Rs 4,741.0 Cr to Rs 7,532.0 Cr.\". Verified points against: \"HINDALCO 20-day return versus equal-weight index -6.1 percentage points\"; \"Metal meltdown: SAIL, NALCO, Hindalco drag Nifty Metal 2% lower; here's why.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that HINDALCO beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Hindalco shares near ₹958 as analysts back stock post Q2 beat.\"; \"Revenue grew from Rs 66,058.0 Cr to Rs 91,708.0 Cr year on year and PAT rose from Rs 4,741.0 Cr to Rs 7,532.0 Cr.\". Verified points against: \"HINDALCO 20-day return versus equal-weight index -6.1 percentage points\"; \"Metal meltdown: SAIL, NALCO, Hindalco drag Nifty Metal 2% lower; here's why.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -5079,7 +5079,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HINDALCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HINDALCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -5112,7 +5112,7 @@
       "direction": "outperform",
       "probability": 0.5086,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that HINDUNILVR beats the index at about 49 in 100 (lean: neutral). Verified points for: \"HINDUNILVR 20-day return versus equal-weight index 10.5 percentage points\"; \"Total debt of Rs 1,672.0 Cr is modest relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that HINDUNILVR beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"HINDUNILVR 20-day return versus equal-weight index 10.5 percentage points\"; \"Total debt of Rs 1,672.0 Cr is modest relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -5234,7 +5234,7 @@
         "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 1,672.0 Cr is modest relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 59.0,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -5264,7 +5264,7 @@
       "direction": "neutral",
       "probability": 0.4692,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that ICICIBANK beats the index at about 49 in 100 (lean: neutral). Verified points for: \"ICICI Bank Hits a 52-Week High: Can Growth Drivers Sustain the Rally?.\"; \"ICICIBANK 20-day return versus equal-weight index 2.0 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that ICICIBANK beats the index at about 47 in 100 (lean: neutral). Verified points for: \"ICICI Bank Hits a 52-Week High: Can Growth Drivers Sustain the Rally?.\"; \"ICICIBANK 20-day return versus equal-weight index 2.0 percentage points\".",
       "bull_case": [
         {
           "claim_id": "tech:pos:p-0000-0-5",
@@ -5430,7 +5430,7 @@
         "This view weakens if a newer verified filing contradicts: \"ICICIBANK 20-day return versus equal-weight index 2.0 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ICICIBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ICICIBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -5462,7 +5462,7 @@
       "direction": "neutral",
       "probability": 0.4672,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that INDUSINDBK beats the index at about 49 in 100 (lean: neutral). Verified points for: \"IndusInd Bank shares jump 8% on volume surge, near 52-week high.\"; \"INDUSINDBK 20-day return versus equal-weight index 6.5 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that INDUSINDBK beats the index at about 47 in 100 (lean: neutral). Verified points for: \"IndusInd Bank shares jump 8% on volume surge, near 52-week high.\"; \"INDUSINDBK 20-day return versus equal-weight index 6.5 percentage points\".",
       "bull_case": [
         {
           "claim_id": "tech:pos:p-0000-0-5",
@@ -5659,7 +5659,7 @@
         "This view weakens if a newer verified filing contradicts: \"INDUSINDBK 20-day return versus equal-weight index 6.5 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". INDUSINDBK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". INDUSINDBK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -5692,7 +5692,7 @@
       "direction": "outperform",
       "probability": 0.5129,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that INFY beats the index at about 50 in 100 (lean: neutral). Verified points for: \"INFY 20-day return versus equal-weight index 5.8 percentage points\"; \"Total debt of Rs 51.6 Cr is modest relative to the company's net worth.\". Verified points against: \"Infosys shares drop 4% on Q2, guidance miss; here's what analysts recommend.\"; \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that INFY beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"INFY 20-day return versus equal-weight index 5.8 percentage points\"; \"Total debt of Rs 51.6 Cr is modest relative to the company's net worth.\". Verified points against: \"Infosys shares drop 4% on Q2, guidance miss; here's what analysts recommend.\"; \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -5941,7 +5941,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". INFY: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". INFY: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 51% (bounded update, at most 10 points).",
       "quality_score": 73.1,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -5973,7 +5973,7 @@
       "direction": "neutral",
       "probability": 0.4983,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that IOC beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Indian Oil shares rise over 3% after results beat; Nomura sees 42% upside.\"; \"Earnings call transcript: Indian Oil posts Q2 2026 profit beat on inventory gains.\". Verified points against: \"IOC 20-day return versus equal-weight index -1.5 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that IOC beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Indian Oil shares rise over 3% after results beat; Nomura sees 42% upside.\"; \"Earnings call transcript: Indian Oil posts Q2 2026 profit beat on inventory gains.\". Verified points against: \"IOC 20-day return versus equal-weight index -1.5 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -6187,7 +6187,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"IOC 20-day return versus equal-weight index -1.5 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". IOC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". IOC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -6221,7 +6221,7 @@
       "direction": "outperform",
       "probability": 0.5106,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that ITC beats the index at about 49 in 100 (lean: neutral). Verified points for: \"ITC Share Price Rise 2%.\"; \"ITC 20-day return versus equal-weight index 5.0 percentage points\". Verified points against: \"Revenue fell from Rs 21,372.9 Cr to Rs 20,121.2 Cr year on year.\"; \"ITC Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 21,372.9 Cr; EBITDA: Rs 7,567.4 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that ITC beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"ITC Share Price Rise 2%.\"; \"ITC 20-day return versus equal-weight index 5.0 percentage points\". Verified points against: \"Revenue fell from Rs 21,372.9 Cr to Rs 20,121.2 Cr year on year.\"; \"ITC Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 21,372.9 Cr; EBITDA: Rs 7,567.4 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -6455,7 +6455,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Revenue fell from Rs 21,372.9 Cr to Rs 20,121.2 Cr year on year.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 67.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -6678,7 +6678,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"JSWSTEEL 20-day return versus equal-weight index -1.9 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". JSWSTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". JSWSTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -6711,7 +6711,7 @@
       "direction": "underperform",
       "probability": 0.4631,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that KOTAKBANK beats the index at about 49 in 100 (lean: neutral). Verified points for: \"KOTAKBANK 20-day return versus equal-weight index 5.4 percentage points\"; \"What makes Advanced Materials an emerging long-term growth opportunity for India?\". Verified points against: \"Target, stop loss.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that KOTAKBANK beats the index at about 46 in 100 (lean: mild negative). Verified points for: \"KOTAKBANK 20-day return versus equal-weight index 5.4 percentage points\"; \"What makes Advanced Materials an emerging long-term growth opportunity for India?\". Verified points against: \"Target, stop loss.\".",
       "bull_case": [
         {
           "claim_id": "tech:pos:p-0000-0-5",
@@ -6866,7 +6866,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Target, stop loss.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". KOTAKBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". KOTAKBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -7060,7 +7060,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". LT: most stocks move somewhat with interest rates, and its latest reported debt is 1.2x its net worth, so the desk lowered its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". LT: most stocks move somewhat with interest rates, and its latest reported debt is 1.2x its net worth, so the desk lowered its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
       "quality_score": 62.5,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -7093,7 +7093,7 @@
       "direction": "outperform",
       "probability": 0.509,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that LUPIN beats the index at about 49 in 100 (lean: neutral). Verified points for: \"LUPIN 20-day return versus equal-weight index 2.1 percentage points\"; \"Total debt of Rs 6,180.4 Cr is modest relative to the company's net worth.\". Verified points against: \"Lupin Q2 Results: Net Profit Falls 22% to ₹1,155 Crore; EBITDA Margin Contracts.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that LUPIN beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"LUPIN 20-day return versus equal-weight index 2.1 percentage points\"; \"Total debt of Rs 6,180.4 Cr is modest relative to the company's net worth.\". Verified points against: \"Lupin Q2 Results: Net Profit Falls 22% to ₹1,155 Crore; EBITDA Margin Contracts.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -7250,7 +7250,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Lupin Q2 Results: Net Profit Falls 22% to ₹1,155 Crore; EBITDA Margin Contracts.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 71.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -7281,7 +7281,7 @@
       "direction": "neutral",
       "probability": 0.4642,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that M&M beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Mahindra & Mahindra total sales up 7% YoY to 126,706 units in Oct 2026.\"; \"SML Mahindra offers shares at 36% discount as M&M steps up CV expansion.\". Verified points against: \"M&M 20-day return versus equal-weight index -0.5 percentage points\"; \"Total debt of Rs 154,094.1 Cr is high relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that M&M beats the index at about 46 in 100 (lean: neutral). Verified points for: \"Mahindra & Mahindra total sales up 7% YoY to 126,706 units in Oct 2026.\"; \"SML Mahindra offers shares at 36% discount as M&M steps up CV expansion.\". Verified points against: \"M&M 20-day return versus equal-weight index -0.5 percentage points\"; \"Total debt of Rs 154,094.1 Cr is high relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -7499,7 +7499,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". M&M: Autos is a rate-sensitive sector, and its latest reported debt is 1.6x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". M&M: Autos is a rate-sensitive sector, and its latest reported debt is 1.6x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 65.9,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -7533,7 +7533,7 @@
       "direction": "outperform",
       "probability": 0.5235,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that MARICO beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"MARICO 20-day return versus equal-weight index 0.1 percentage points\"; \"Marico shares rise 8% after Q2 results beat; analysts raise targets.\". Verified points against: \"MARICO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 3,897.0 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that MARICO beats the index at about 52 in 100 (lean: mild positive). Verified points for: \"MARICO 20-day return versus equal-weight index 0.1 percentage points\"; \"Marico shares rise 8% after Q2 results beat; analysts raise targets.\". Verified points against: \"MARICO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 3,897.0 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -7820,7 +7820,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"MARICO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 3,897.0 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
       "quality_score": 70.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -7851,7 +7851,7 @@
       "direction": "neutral",
       "probability": 0.4789,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that MARUTI beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Stock up 22% in one month.\"; \"Maruti Suzuki gains 2% on price hike; stock up 14% in one week.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that MARUTI beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Stock up 22% in one month.\"; \"Maruti Suzuki gains 2% on price hike; stock up 14% in one week.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -8048,7 +8048,7 @@
         "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 83.0 Cr is modest relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARUTI: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARUTI: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 48% (bounded update, at most 10 points).",
       "quality_score": 59.0,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -8080,7 +8080,7 @@
       "direction": "neutral",
       "probability": 0.5018,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that NESTLEIND beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 464.2 Cr is modest relative to the company's net worth.\"; \"Nestlé India shares crash 9% despite strong Q2 numbers: What is spooking investors?.\". Verified points against: \"NESTLEIND 20-day return versus equal-weight index -2.8 percentage points\"; \"Nestlé India Share Price Falls Nearly 9% After Q2 Results Despite 36% Profit Jump; Here's Why.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that NESTLEIND beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 464.2 Cr is modest relative to the company's net worth.\"; \"Nestlé India shares crash 9% despite strong Q2 numbers: What is spooking investors?.\". Verified points against: \"NESTLEIND 20-day return versus equal-weight index -2.8 percentage points\"; \"Nestlé India Share Price Falls Nearly 9% After Q2 Results Despite 36% Profit Jump; Here's Why.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -8286,7 +8286,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"NESTLEIND 20-day return versus equal-weight index -2.8 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NESTLEIND: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NESTLEIND: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -8319,7 +8319,7 @@
       "direction": "neutral",
       "probability": 0.4793,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that NMDC beats the index at about 47 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 7,291.1 Cr is modest relative to the company's net worth.\". Verified points against: \"NMDC 20-day return versus equal-weight index -8.4 percentage points\"; \"NMDC shares fall 3% after weak Q2 results; EBITDA, margins miss estimates, why are brokerages cautious.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that NMDC beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 7,291.1 Cr is modest relative to the company's net worth.\". Verified points against: \"NMDC 20-day return versus equal-weight index -8.4 percentage points\"; \"NMDC shares fall 3% after weak Q2 results; EBITDA, margins miss estimates, why are brokerages cautious.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -8474,7 +8474,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 7,291.1 Cr is modest relative to the company's net worth.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NMDC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 47% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NMDC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 47% to 48% (bounded update, at most 10 points).",
       "quality_score": 69.1,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -8507,7 +8507,7 @@
       "direction": "neutral",
       "probability": 0.481,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that NTPC beats the index at about 49 in 100 (lean: neutral). Verified points for: \"NTPC Shares Rise 4% After Q2 FY27 Profit Jumps 14%; ₹3 Dividend Declared.\"; \"Acme Solar Holdings shares rise 2% after signing PPA with NTPC; shares soar 72% YTD.\". Verified points against: \"NTPC 20-day return versus equal-weight index -6.1 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that NTPC beats the index at about 48 in 100 (lean: neutral). Verified points for: \"NTPC Shares Rise 4% After Q2 FY27 Profit Jumps 14%; ₹3 Dividend Declared.\"; \"Acme Solar Holdings shares rise 2% after signing PPA with NTPC; shares soar 72% YTD.\". Verified points against: \"NTPC 20-day return versus equal-weight index -6.1 percentage points\".",
       "bull_case": [
         {
           "claim_id": "news:pos:E-Nc54a76f2-0",
@@ -8640,7 +8640,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"NTPC 20-day return versus equal-weight index -6.1 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NTPC: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NTPC: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 58.1,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -8673,7 +8673,7 @@
       "direction": "neutral",
       "probability": 0.4723,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that OBEROIRLTY beats the index at about 49 in 100 (lean: neutral). Verified points for: \"OBEROIRLTY 20-day return versus equal-weight index 3.9 percentage points\"; \"Total debt of Rs 2,638.2 Cr is modest relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that OBEROIRLTY beats the index at about 47 in 100 (lean: neutral). Verified points for: \"OBEROIRLTY 20-day return versus equal-weight index 3.9 percentage points\"; \"Total debt of Rs 2,638.2 Cr is modest relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -8877,7 +8877,7 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 987.5 Cr to Rs 1,671.0 Cr year on year and PAT rose from Rs 421.2 Cr to Rs 761.6 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". OBEROIRLTY: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". OBEROIRLTY: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -8910,7 +8910,7 @@
       "direction": "neutral",
       "probability": 0.5,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that ONGC beats the index at about 49 in 100 (lean: neutral). Verified points for: \"ONGC Dividend 2026: Last Buy Date, Record Date And Yield.\"; \"Jindal Drilling shares jump 16% as company wins two ONGC rig conracts.\". Verified points against: \"ONGC 20-day return versus equal-weight index -4.5 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that ONGC beats the index at about 50 in 100 (lean: neutral). Verified points for: \"ONGC Dividend 2026: Last Buy Date, Record Date And Yield.\"; \"Jindal Drilling shares jump 16% as company wins two ONGC rig conracts.\". Verified points against: \"ONGC 20-day return versus equal-weight index -4.5 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -9124,7 +9124,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"ONGC 20-day return versus equal-weight index -4.5 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ONGC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ONGC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -9157,7 +9157,7 @@
       "direction": "neutral",
       "probability": 0.4965,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that POWERGRID beats the index at about 50 in 100 (lean: mild positive). Verified points for: \"POWERGRID 20-day return versus equal-weight index 1.5 percentage points\"; \"BHEL shares up 3.5% on Power Grid order for Gujarat synchronous condensers.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that POWERGRID beats the index at about 50 in 100 (lean: neutral). Verified points for: \"POWERGRID 20-day return versus equal-weight index 1.5 percentage points\"; \"BHEL shares up 3.5% on Power Grid order for Gujarat synchronous condensers.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -9381,7 +9381,7 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 11,196.2 Cr to Rs 11,816.2 Cr year on year and PAT rose from Rs 3,630.6 Cr to Rs 3,866.2 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". POWERGRID: most stocks move somewhat with interest rates, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 50% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". POWERGRID: most stocks move somewhat with interest rates, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 50% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -9413,7 +9413,7 @@
       "direction": "neutral",
       "probability": 0.497,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that RELIANCE beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Reliance Industries shares surge to 8%; here's how high the stock can go - CNBC TV18.\"; \"Reliance Industries shares surge most in 9 months, add over ₹1 lakh crore to market cap after Q2 results.\". Verified points against: \"RELIANCE 20-day return versus equal-weight index -2.7 percentage points\"; \"Reliance earnings, lower oil prices power India's Sensex to near two-month high.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that RELIANCE beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Reliance Industries shares surge to 8%; here's how high the stock can go - CNBC TV18.\"; \"Reliance Industries shares surge most in 9 months, add over ₹1 lakh crore to market cap after Q2 results.\". Verified points against: \"RELIANCE 20-day return versus equal-weight index -2.7 percentage points\"; \"Reliance earnings, lower oil prices power India's Sensex to near two-month high.\".",
       "bull_case": [
         {
           "claim_id": "news:pos:E-N6676e59b-0",
@@ -9633,7 +9633,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". RELIANCE: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". RELIANCE: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 67.2,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -9666,7 +9666,7 @@
       "direction": "underperform",
       "probability": 0.4622,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that SBIN beats the index at about 48 in 100 (lean: neutral). Verified points for: \"SBIN 20-day return versus equal-weight index 5.9 percentage points\"; \"SBI share price target: Jefferies, Motilal, others see up to 34% upside in state lender.\". Verified points against: \"PNB, SBI Share Prices Under Pressure as PSU Bank Stocks Extend Losses Ahead of RBI Monetary Policy Decision.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that SBIN beats the index at about 46 in 100 (lean: mild negative). Verified points for: \"SBIN 20-day return versus equal-weight index 5.9 percentage points\"; \"SBI share price target: Jefferies, Motilal, others see up to 34% upside in state lender.\". Verified points against: \"PNB, SBI Share Prices Under Pressure as PSU Bank Stocks Extend Losses Ahead of RBI Monetary Policy Decision.\".",
       "bull_case": [
         {
           "claim_id": "tech:pos:p-0000-0-5",
@@ -9799,7 +9799,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SBIN: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SBIN: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -9831,7 +9831,7 @@
       "direction": "outperform",
       "probability": 0.505,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that SUNPHARMA beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Sun Pharma Board Approves Plan To Raise Up to Rs 10,000 Cr via NCDs.\"; \"Total debt of Rs 3,241.3 Cr is modest relative to the company's net worth.\". Verified points against: \"Sun Pharma down 2%, stock hits over 5-month low.\"; \"SUNPHARMA 20-day return versus equal-weight index -1.0 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that SUNPHARMA beats the index at about 50 in 100 (lean: mild positive). Verified points for: \"Sun Pharma Board Approves Plan To Raise Up to Rs 10,000 Cr via NCDs.\"; \"Total debt of Rs 3,241.3 Cr is modest relative to the company's net worth.\". Verified points against: \"Sun Pharma down 2%, stock hits over 5-month low.\"; \"SUNPHARMA 20-day return versus equal-weight index -1.0 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:LEVERAGE",
@@ -10030,7 +10030,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"SUNPHARMA 20-day return versus equal-weight index -1.0 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 71.8,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -10062,7 +10062,7 @@
       "direction": "outperform",
       "probability": 0.52,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that TATACONSUM beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Tata Consumer Q2 Profit Rises 15.6% on Strong Volume Growth.\"; \"Tata Consumer Shares Jump as Brokerages Turn Bullish After Q2 Beat.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that TATACONSUM beats the index at about 52 in 100 (lean: mild positive). Verified points for: \"Tata Consumer Q2 Profit Rises 15.6% on Strong Volume Growth.\"; \"Tata Consumer Shares Jump as Brokerages Turn Bullish After Q2 Beat.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -10279,7 +10279,7 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 4,778.9 Cr to Rs 5,661.1 Cr year on year and PAT rose from Rs 334.1 Cr to Rs 469.3 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -10309,7 +10309,7 @@
       "direction": "neutral",
       "probability": 0.4885,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that TATASTEEL beats the index at about 48 in 100 (lean: neutral). Verified points for: \"APL Apollo shares rise after Tata Steel revamps deal, easing investor concerns.\"; \"Revenue grew from Rs 58,216.0 Cr to Rs 64,974.0 Cr year on year and PAT rose from Rs 3,101.8 Cr to Rs 3,666.4 Cr.\". Verified points against: \"TATASTEEL 20-day return versus equal-weight index -14.2 percentage points\"; \"APL Apollo Tubes Falls 22%, Tata Steel Slumps 10% After Business Restructuring.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that TATASTEEL beats the index at about 49 in 100 (lean: neutral). Verified points for: \"APL Apollo shares rise after Tata Steel revamps deal, easing investor concerns.\"; \"Revenue grew from Rs 58,216.0 Cr to Rs 64,974.0 Cr year on year and PAT rose from Rs 3,101.8 Cr to Rs 3,666.4 Cr.\". Verified points against: \"TATASTEEL 20-day return versus equal-weight index -14.2 percentage points\"; \"APL Apollo Tubes Falls 22%, Tata Steel Slumps 10% After Business Restructuring.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -10499,7 +10499,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TATASTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TATASTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
       "quality_score": 71.6,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -10532,7 +10532,7 @@
       "direction": "outperform",
       "probability": 0.5166,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that TCS beats the index at about 50 in 100 (lean: neutral). Verified points for: \"TCS shares surge 4% post Q2 results; analysts split on outlook.\"; \"TCS 20-day return versus equal-weight index 6.0 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that TCS beats the index at about 52 in 100 (lean: mild positive). Verified points for: \"TCS shares surge 4% post Q2 results; analysts split on outlook.\"; \"TCS 20-day return versus equal-weight index 6.0 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -10720,7 +10720,7 @@
         "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 13,630.0 Cr) was broadly in line with PAT (Rs 13,884.0 Cr) in the latest quarter, a sign…\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TCS: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TCS: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -10750,7 +10750,7 @@
       "direction": "outperform",
       "probability": 0.5183,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that TECHM beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Tech Mahindra Shares Hit Record High as IT Stocks Rally.\"; \"TECHM 20-day return versus equal-weight index 3.9 percentage points\". Verified points against: \"Tech Mahindra shares gain, but appear to plunge 50% as stock trades ex-bonus today.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that TECHM beats the index at about 52 in 100 (lean: mild positive). Verified points for: \"Tech Mahindra Shares Hit Record High as IT Stocks Rally.\"; \"TECHM 20-day return versus equal-weight index 3.9 percentage points\". Verified points against: \"Tech Mahindra shares gain, but appear to plunge 50% as stock trades ex-bonus today.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -10969,7 +10969,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Tech Mahindra shares gain, but appear to plunge 50% as stock trades ex-bonus today.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TECHM: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TECHM: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -11000,7 +11000,7 @@
       "direction": "neutral",
       "probability": 0.4791,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that TITAN beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Titan Shares Jump 3% as Tanishq Maker Wins Back Lost Ground.\"; \"Kalyan Jewellers Shares Rise Nearly 3% as Gold Prices Rebound; Titan, PC Jeweller Also Gain.\". Verified points against: \"TITAN 20-day return versus equal-weight index -7.5 percentage points\"; \"Total debt of Rs 39,916.0 Cr is high relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that TITAN beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Titan Shares Jump 3% as Tanishq Maker Wins Back Lost Ground.\"; \"Kalyan Jewellers Shares Rise Nearly 3% as Gold Prices Rebound; Titan, PC Jeweller Also Gain.\". Verified points against: \"TITAN 20-day return versus equal-weight index -7.5 percentage points\"; \"Total debt of Rs 39,916.0 Cr is high relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -11207,7 +11207,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 39,916.0 Cr is high relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TITAN: most stocks move somewhat with interest rates, and its latest reported debt is 2.2x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TITAN: most stocks move somewhat with interest rates, and its latest reported debt is 2.2x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 65.9,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -11419,7 +11419,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"UltraTech Cement: Volume Expansion To Continue.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ULTRACEMCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ULTRACEMCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
       "quality_score": 67.2,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -11453,7 +11453,7 @@
       "direction": "neutral",
       "probability": 0.4783,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that VEDL beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Vedanta Q2 Results: Shares Rise 2.95% on Record Profit.\"; \"TCS, Vedanta Dividend: Record Date, Payout And Eligibility Details.\". Verified points against: \"VEDL 20-day return versus equal-weight index -10.0 percentage points\"; \"Total debt of Rs 31,113.0 Cr is high relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that VEDL beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Vedanta Q2 Results: Shares Rise 2.95% on Record Profit.\"; \"TCS, Vedanta Dividend: Record Date, Payout And Eligibility Details.\". Verified points against: \"VEDL 20-day return versus equal-weight index -10.0 percentage points\"; \"Total debt of Rs 31,113.0 Cr is high relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "news:pos:E-N705f67d7-0",
@@ -11657,7 +11657,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". VEDL: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". VEDL: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 55.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -11691,7 +11691,7 @@
       "direction": "outperform",
       "probability": 0.5127,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that WIPRO beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Wipro Shares Rise 6.19% After Q2 Results; FLARRE.AI Deal.\"; \"Total debt of Rs 22,106.5 Cr is modest relative to the company's net worth.\". Verified points against: \"WIPRO 20-day return versus equal-weight index -0.1 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that WIPRO beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"Wipro Shares Rise 6.19% After Q2 Results; FLARRE.AI Deal.\"; \"Total debt of Rs 22,106.5 Cr is modest relative to the company's net worth.\". Verified points against: \"WIPRO 20-day return versus equal-weight index -0.1 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -11883,7 +11883,7 @@
         "It moves towards neutral if more verified evidence like this appears: \"WIPRO 20-day return versus equal-weight index -0.1 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 73.0,
       "components": {
         "base_rate": -0.06669137449867203,

@@ -93,7 +93,16 @@ function ForecastCard({ f, sector }: { f: ForecastRecord; sector: string }) {
           </>
         )}
       </p>
-      {f.confidence_notes && <p className="small muted">{f.confidence_notes}</p>}
+      {f.confidence_notes && (
+        <ul className="small muted conf-notes">
+          {f.confidence_notes
+            .split(" | ")
+            .filter((n) => n && !(nearCoin && n.startsWith("This is only a small edge")))
+            .map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+        </ul>
+      )}
       {Object.keys(f.components).length > 0 && (
         <details className="components">
           <summary className="small">How the number was built</summary>
