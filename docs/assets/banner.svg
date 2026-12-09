@@ -73,9 +73,9 @@
 
   <!-- coins floating up -->
   <g fill="#ffd166" stroke="#1b1f3b" stroke-width="4">
-    <circle cx="400" cy="120" r="14"><animate attributeName="cy" values="120;80;120" dur="3.4s" repeatCount="indefinite"/></circle>
-    <circle cx="470" cy="150" r="10"><animate attributeName="cy" values="150;110;150" dur="2.8s" repeatCount="indefinite"/></circle>
-    <circle cx="560" cy="110" r="12"><animate attributeName="cy" values="110;70;110" dur="3.9s" repeatCount="indefinite"/></circle>
+    <circle cx="700" cy="120" r="14"><animate attributeName="cy" values="120;80;120" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="752" cy="92" r="10"><animate attributeName="cy" values="150;110;150" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="806" cy="150" r="12"><animate attributeName="cy" values="110;70;110" dur="3.9s" repeatCount="indefinite"/></circle>
   </g>
 
   <!-- title block -->
