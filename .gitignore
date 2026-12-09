@@ -14,3 +14,4 @@ backend/cache/*.tmp
 promptwaves-research/
 # real dataset (when provided) is not redistributed here
 backend/data/real/
+backend/data/market/

@@ -29,6 +29,22 @@ FEATURE_SIGNS: dict[str, int] = {
     "voltr": 0,     # volume trend: sign ambiguous, reported only
 }
 MIN_CS = 5  # minimum names per date for a cross-sectional z-score
+WEIGHT_OVERRIDE: dict[str, float] | None = None  # set by scripts/learn_priors.py for out-of-sample tests
+
+
+def composite_weights(keys: list[str]) -> dict[str, float]:
+    """Weights for the composite S. Default: research priors (+1/-1). If real-market priors are
+    available (forecast/priors.py), price-feature weights come from them, and fundamentals keep
+    their prior sign scaled to the average learned weight magnitude."""
+    from app.forecast.priors import load_priors
+
+    pri = load_priors() or {}
+    # learned weights are used only if they beat the base rate out-of-sample (lam_prior > 0)
+    learned = WEIGHT_OVERRIDE if WEIGHT_OVERRIDE is not None else (pri.get("weights") if pri.get("lam_prior", 0) > 0 else None)
+    if not learned:
+        return {k: float(FEATURE_SIGNS.get(k, 0)) for k in keys}
+    mag = float(np.mean([abs(v) for v in learned.values()])) if learned else 1.0
+    return {k: float(learned[k]) if k in learned else float(FEATURE_SIGNS.get(k, 0)) * mag for k in keys}
 PUBLISH_LAG_DAYS = 20
 
 
@@ -82,7 +98,9 @@ def fingerprint(corpus, cfg: Config) -> str:
     p = _prices_asof(corpus)
     r = published_results(corpus)
     h = hashlib.sha256()
+    from app.forecast.priors import load_priors
     h.update(f"{corpus.as_of}|{cfg.forecast.horizon_days}|{cfg.forecast.lam}|{cfg.forecast.prob_floor}|{cfg.forecast.prob_cap}".encode())
+    h.update(repr((WEIGHT_OVERRIDE, (load_priors() or {}).get("weights"))).encode())
     h.update(pd.util.hash_pandas_object(p.reset_index(drop=True), index=False).values.tobytes())
     if len(r):
         h.update(pd.util.hash_pandas_object(r.drop(columns=["pub"]).reset_index(drop=True), index=False).values.tobytes())
@@ -143,7 +161,8 @@ def build_panels(corpus, cfg: Config) -> Panels:
     raw.update(_fundamental_panels(corpus, px.index, cols))
 
     z = {k: cs_z(v) for k, v in raw.items()}
-    signed = [FEATURE_SIGNS[k] * z[k] for k in z if FEATURE_SIGNS.get(k, 0) != 0]
+    weights = composite_weights(list(z))
+    signed = [weights[k] * z[k] for k in z if weights.get(k, 0) != 0]
     if signed:
         stack = np.stack([s.values for s in signed])
         with warnings.catch_warnings():

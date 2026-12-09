@@ -1,0 +1,78 @@
+{
+  "weights": {
+    "mom3": -0.34769067861579983,
+    "rev1w": 0.30824159785558186,
+    "vol60": 0.7454150663081051,
+    "d52": 0.0028929556995643028,
+    "beta": -0.1419987386116488,
+    "voltr": 0.4563799703273871
+  },
+  "platt_c": 0.061865933286203184,
+  "n_rows": 33655,
+  "base_rate": 0.4767196553261031,
+  "feature_ic_vs_beat": {
+    "mom3": {
+      "ic_mean": -0.0056085400429765064,
+      "ic_t": -0.3275757418745584
+    },
+    "rev1w": {
+      "ic_mean": 0.012550762419336167,
+      "ic_t": 0.8294935197180028
+    },
+    "vol60": {
+      "ic_mean": 0.02298564732190475,
+      "ic_t": 1.3039936218584187
+    },
+    "d52": {
+      "ic_mean": -0.01876322428723181,
+      "ic_t": -1.0411218029414309
+    },
+    "beta": {
+      "ic_mean": 0.011750506450896344,
+      "ic_t": 0.567671786985006
+    },
+    "voltr": {
+      "ic_mean": 0.012556010342119246,
+      "ic_t": 1.0374239620863757
+    }
+  },
+  "horizon_days": 20,
+  "lam_prior": 0.0,
+  "train_end": "2019-12-31",
+  "data_source": {
+    "source": "Yahoo Finance via yfinance (public daily prices)",
+    "start": "2012-01-01",
+    "end": "2025-12-31",
+    "n_companies": 53,
+    "n_rows": 182956
+  },
+  "out_of_sample": {
+    "research_signs": {
+      "n": 3922,
+      "origins": 74,
+      "brier_lam0.5": 0.24960563882972756,
+      "brier_lam0.3": 0.249593711362712,
+      "brier_constant": 0.2495764744519326,
+      "brier_coin": 0.25,
+      "ic_mean": -0.03946506116066403
+    },
+    "learned_weights": {
+      "n": 3922,
+      "origins": 74,
+      "brier_lam0.5": 0.24994556918755562,
+      "brier_lam0.3": 0.2497862611241298,
+      "brier_constant": 0.2495764744519326,
+      "brier_coin": 0.25,
+      "ic_mean": -0.04047080462174803
+    }
+  },
+  "train_window_weights": {
+    "mom3": -0.13196754827871654,
+    "rev1w": 0.39588686750153956,
+    "vol60": 0.5646632723592867,
+    "d52": 0.2496984163093497,
+    "beta": -0.5949402949368688,
+    "voltr": 0.3011814893758565
+  },
+  "note": "Coefficients only. Learned from public NSE daily prices; used as priors for generic price features."
+}

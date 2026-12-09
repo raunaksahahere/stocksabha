@@ -18,6 +18,7 @@ from app.core.config import Config
 from app.core.schemas import BaseForecast
 from app.forecast.backtest import fit_calibration, logit, run_backtest, sigmoid
 from app.forecast.features import fmt_pct, get_panels, latest_features
+from app.forecast.priors import load_priors
 
 _NOTE_RULES = {
     "mom3": ("3-month return excluding the last week", "momentum"),
@@ -67,6 +68,15 @@ def compute_base(corpus, cfg: Config) -> dict[str, BaseForecast]:
     P = get_panels(corpus, cfg)
     bt = run_backtest(corpus, cfg)
     lam = float(bt.lam_recommended)
+    pri = load_priors()
+    if pri is not None:
+        # Real-market evidence caps how much weight the price signal may get: a short dataset can
+        # look predictive by chance; the long NSE history decides whether that is plausible.
+        # Override only when the dataset's own walk-forward evidence is strong (IC t >= 2 and the
+        # bootstrap CI of the Brier improvement excludes zero).
+        strong = (bt.ic_t or 0) >= 2 and bool(bt.brier_diff_ci90) and bt.brier_diff_ci90[1] < 0
+        if float(pri.get("lam_prior", 0.0)) == 0 and not strong:
+            lam = 0.0
     H = cfg.forecast.horizon_days
     last_label = len(P.px) - 1 - H
     b_hat, b, c, n_train = fit_calibration(P, last_label) if last_label >= 0 else (0.5, 0.5, 0.0, 0)
@@ -81,7 +91,11 @@ def compute_base(corpus, cfg: Config) -> dict[str, BaseForecast]:
             f["backtest_ic_t"] = bt.ic_t
         notes = _notes(f) if co in feats else ["No price history available at the as-of date; base rate only."]
         if lam == 0:
-            notes.append("The walk-forward backtest did not beat a constant base rate, so the price/results signal gets zero weight.")
+            if pri is not None and pri.get("lam_prior", 0) == 0:
+                notes.append("On held-out recent years of real NSE price history, these price signals did not beat a constant base rate "
+                             "out-of-sample, so they get zero weight; the forecast stays near the base rate.")
+            else:
+                notes.append("The walk-forward backtest did not beat a constant base rate, so the price/results signal gets zero weight.")
         out[co] = BaseForecast(company=co, base_logit=logit(b), signal=S, signal_confidence=float(np.clip(c, 0, 1)),
                                features=f, feature_notes=notes)
     return out
