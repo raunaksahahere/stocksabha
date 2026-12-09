@@ -124,7 +124,7 @@ def _bt(bt) -> dict:
     return d
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])  # HEAD: uptime monitors check with it
 def health():
     """Liveness check; also says whether the desk has finished its first run."""
     return {"ok": True, "desk_ready": _desk is not None}

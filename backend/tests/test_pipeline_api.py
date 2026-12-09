@@ -207,3 +207,7 @@ def test_warm_start_builds_the_desk_in_the_background(monkeypatch):
     with TestClient(main.app) as c:
         assert c.get("/health").status_code == 200
     assert started == [True]
+
+
+def test_health_answers_head_requests_for_uptime_monitors(client):
+    assert client.head("/health").status_code == 200
