@@ -77,7 +77,7 @@ class Desk:
 
         self.cfg = cfg or load_config()
         self.corpus = corpus or load_corpus(self.cfg)
-        price_passages.register(self.corpus)
+        price_passages.register(self.corpus, self.cfg)
         self.llm = LLMClient(self.cfg)
         self.ledger = Ledger(None)
         self.items: list[FeedItem] = list(self.corpus.feed)
@@ -87,16 +87,14 @@ class Desk:
 
     # ───────────── stages ─────────────
     def _screen(self) -> None:
-        from app.guard.screen import sanitised_text, screen_items
+        from app.guard.screen import sanitised_item, screen_items
 
-        verdicts = screen_items(self.items, self.corpus, self.cfg, self.ledger)
+        verdicts = screen_items(self.items, self.corpus, self.cfg, self.ledger, run_id=self.state.run_id)
         self.state.verdicts = {v.item_id: v for v in verdicts}
         for item in self.items:
             v = self.state.verdicts[item.item_id]
             if v.weight > 0 and item.item_id not in self._indexed:
-                clean = item.model_copy(update={"body": sanitised_text(item), "headline": sanitised_text(
-                    item.model_copy(update={"body": item.headline}))})
-                _, ps = self.corpus.index_item(clean)
+                _, ps = self.corpus.index_item(sanitised_item(item))  # never index raw text
                 self._indexed[item.item_id] = [p.passage_id for p in ps]
 
     def _evidence(self, companies: list[str]) -> None:
