@@ -33,6 +33,7 @@ class Ledger:
 
     @property
     def head(self) -> str:
+        """Hash of the latest entry (the genesis hash when empty)."""
         return self._rows[-1]["hash"] if self._rows else GENESIS
 
     def append(
@@ -46,6 +47,7 @@ class Ledger:
         nonce_id: str = "",
         release_event: str = "",
     ) -> dict[str, Any]:
+        """Append a verdict to the hash chain and return the new entry."""
         raw = (item.headline + ". " if item.headline else "") + (item.body or "")
         record: dict[str, Any] = {
             "seq": len(self._rows),
@@ -84,9 +86,11 @@ class Ledger:
         return dict(record)
 
     def rows(self) -> list[dict[str, Any]]:
+        """A copy of every ledger entry."""
         return [dict(r) for r in self._rows]
 
     def verify_chain(self) -> bool:
+        """Whether every entry's hash and link to the previous entry are intact."""
         prev = GENESIS
         for i, r in enumerate(self._rows):
             body = {k: v for k, v in r.items() if k != "hash"}

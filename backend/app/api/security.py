@@ -58,12 +58,14 @@ class RateLimiter:
         self.lock = threading.Lock()
 
     def rule(self, method: str, path: str) -> tuple[str, int, float] | None:
+        """The (prefix, limit, window) rule that applies to a request, if any."""
         for (m, prefix), (n, per) in self.limits:
             if m == method and path.startswith(prefix):
                 return prefix, n, per
         return None
 
     def reset(self) -> None:
+        """Forget every client's request history."""
         with self.lock:
             self.hits.clear()
 
@@ -91,11 +93,14 @@ LIMITER = RateLimiter(RATE_LIMITS)
 
 
 class SecurityMiddleware(BaseHTTPMiddleware):
+    """Body-size cap, JSON-only POSTs, per-client rate limits and security headers on every response."""
+
     def __init__(self, app, limiter: RateLimiter | None = None):
         super().__init__(app)
         self.limiter = limiter or LIMITER
 
     async def dispatch(self, request: Request, call_next) -> Response:
+        """Reject oversized, non-JSON or rate-limited requests, then add security headers."""
         if request.method != "OPTIONS":
             length = request.headers.get("content-length")
             if length and (not length.isdigit() or int(length) > MAX_BODY_BYTES):

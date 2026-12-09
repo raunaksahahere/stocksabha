@@ -28,6 +28,7 @@ STRESS_LINEAR = (
 
 
 def check_limits(p: Portfolio, cfg, prev: Portfolio | None = None) -> dict[str, bool]:
+    """Pass/fail for every portfolio limit: caps, cash band, names, turnover and stress budget."""
     pc = cfg.portfolio
     ws = [x.weight for x in p.positions]
     out: dict[str, bool] = {}

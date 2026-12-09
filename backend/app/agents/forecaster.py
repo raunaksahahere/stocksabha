@@ -68,6 +68,7 @@ def _fallback_tilt(evidence: list[Evidence], cfg: Config) -> float:
 
 
 def final_probability(base: BaseForecast, tilt: float, cfg: Config) -> float:
+    """Base probability plus a capped text tilt, clipped to the forecast band."""
     try:
         from app.forecast.engine import final_probability as fp
 
@@ -78,6 +79,7 @@ def final_probability(base: BaseForecast, tilt: float, cfg: Config) -> float:
 
 
 def evidence_tilt(evidence: list[Evidence], cfg: Config) -> float:
+    """Logit tilt from verified evidence, capped per source."""
     try:
         from app.forecast.tilt import evidence_tilt as et
 
@@ -89,6 +91,7 @@ def evidence_tilt(evidence: list[Evidence], cfg: Config) -> float:
 
 
 def judge_tilt(debate: Optional[DebateResult]) -> float:
+    """Small logit tilt from the debate judge's stance and conviction."""
     if debate is None or debate.judge_stance == "neutral":
         return 0.0
     t = JUDGE_TILT.get(debate.magnitude, 0.03)
@@ -127,6 +130,7 @@ def build_record(
     llm=None,
     excluded: Optional[list[str]] = None,
 ) -> ForecastRecord:
+    """Assemble the cited ForecastRecord for one company from base forecast, evidence and debate."""
     ev = [e for e in evidence if e.company == company]
     debate = debate or DebateResult(company=company)
     supported = [c for c in debate.bull + debate.bear + debate.risk if c.status == "supported"]

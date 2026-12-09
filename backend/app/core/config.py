@@ -17,6 +17,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 @dataclass(frozen=True)
 class ForecastCfg:
+    """Forecast horizon, probability band and signal weights."""
+
     horizon_days: int = 20
     prob_floor: float = 0.38
     prob_cap: float = 0.62
@@ -27,6 +29,8 @@ class ForecastCfg:
 
 @dataclass(frozen=True)
 class PortfolioCfg:
+    """Paper-portfolio limits: position and sector caps, cash band, turnover and stress budget."""
+
     max_weight: float = 0.10
     max_sector: float = 0.30
     min_names: int = 5
@@ -43,6 +47,8 @@ class PortfolioCfg:
 @dataclass(frozen=True)
 class GuardCfg:
     # source credibility tiers (prior T). Looked up by source_type, never from item text.
+    """Source credibility tiers and the manipulation-score thresholds of the feed guard."""
+
     tiers: tuple = (
         ("exchange_filing", 1.00),
         ("regulator", 1.00),
@@ -61,6 +67,8 @@ class GuardCfg:
 
 @dataclass(frozen=True)
 class LLMCfg:
+    """Local and hosted (Groq) model settings, read from the environment."""
+
     base_url: str = field(default_factory=lambda: os.getenv("LLM_BASE_URL", ""))
     api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", ""))
     model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "qwen3:4b"))
@@ -78,6 +86,8 @@ class LLMCfg:
 
 @dataclass(frozen=True)
 class Config:
+    """Frozen configuration for one desk run."""
+
     data_dir: Path = field(default_factory=lambda: BACKEND_DIR / os.getenv("DATA_DIR", "data/fixture"))
     cache_dir: Path = field(default_factory=lambda: BACKEND_DIR / "cache")
     as_of: str = field(default_factory=lambda: os.getenv("DESK_AS_OF", ""))  # "" => max date in data
@@ -88,6 +98,7 @@ class Config:
     seed: int = 7
 
     def hash(self) -> str:
+        """Short content hash of the configuration, excluding API keys."""
         d = asdict(self)
         d["llm"].pop("api_key", None)
         d["llm"].pop("groq_api_key", None)
@@ -95,4 +106,5 @@ class Config:
 
 
 def load_config() -> Config:
+    """Configuration from the environment."""
     return Config()

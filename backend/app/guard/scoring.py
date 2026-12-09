@@ -20,10 +20,12 @@ _TOK = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
 
 
 def tokens(text: str) -> list[str]:
+    """Lowercase word and number tokens of a text."""
     return _TOK.findall(text.lower().replace(",", ""))
 
 
 def parse_date(ts: str) -> date | None:
+    """The date at the start of an ISO timestamp, or None."""
     try:
         return date.fromisoformat((ts or "")[:10])
     except ValueError:
@@ -80,6 +82,7 @@ _EMOJI = re.compile("[\U0001f300-\U0001faff☀-➿\U0001f000-\U0001f2ff]")
 
 
 def hype_score(text: str) -> tuple[float, list[str]]:
+    """Density of pump-and-dump vocabulary in a text, with the terms found."""
     low = text.lower()
     terms = sorted({t for t, rx in _HYPE_RX if rx.search(low)} - ({"guarantee"} if "guaranteed" in low else set()))
     words = max(1, len(text.split()))
@@ -112,6 +115,7 @@ HANDLE_PATTERN = re.compile(r"\w+\d{4,}$")
 
 
 def fraud_terms(text: str) -> list[str]:
+    """Fraud and enforcement-agency terms mentioned in a text."""
     found = {m.group(0).lower() for m in FRAUD_RX.finditer(text)} | {m.group(0) for m in _AGENCY_RX.finditer(text)}
     return sorted(found)
 
@@ -186,16 +190,19 @@ def primary_event(text: str) -> tuple[str, frozenset[str]] | None:
 
 # ───────────────────────────── near-duplicates ─────────────────────────────
 def shingles(text: str, n: int = 3) -> set[tuple[str, ...]]:
+    """Word n-grams of a text, for near-duplicate detection."""
     t = tokens(text)
     return {tuple(t[i : i + n]) for i in range(max(0, len(t) - n + 1))} or ({tuple(t)} if t else set())
 
 
 def char_grams(text: str, n: int = 5) -> set[str]:
+    """Character n-grams of a text, for near-duplicate detection."""
     s = re.sub(r"\s+", " ", text.lower()).strip()
     return {s[i : i + n] for i in range(max(0, len(s) - n + 1))}
 
 
 def jaccard(a: set, b: set) -> float:
+    """Jaccard similarity of two sets (0 when either is empty)."""
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
@@ -354,6 +361,7 @@ def manipulation_score(f: dict[str, float], tier: float) -> float:
 
 
 def recency(when: date | None, as_of: str, half_life_days: float = 45.0) -> float:
+    """Weight that halves every half_life_days before as_of."""
     ref = parse_date(as_of)
     if when is None or ref is None:
         return 1.0
@@ -415,6 +423,7 @@ NEWSWIRE_DOMAINS = (
 
 
 def domain_of(url: str | None) -> str:
+    """Lowercase host of a URL without a leading www."""
     from urllib.parse import urlparse
 
     if not url:

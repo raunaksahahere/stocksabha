@@ -20,6 +20,8 @@ DocType = Literal["filing", "transcript", "result", "macro", "news", "social", "
 
 
 class Passage(BaseModel):
+    """A citable slice of a source document."""
+
     passage_id: str  # "{doc_id}#p-0012"
     doc_id: str
     company: Optional[str] = None  # None => macro / market-wide
@@ -35,6 +37,8 @@ class Passage(BaseModel):
 
 
 class Document(BaseModel):
+    """A source document: filing, transcript, result, news, macro release or derived price summary."""
+
     doc_id: str
     doc_type: str
     company: Optional[str] = None
@@ -47,6 +51,8 @@ class Document(BaseModel):
 
 # ───────────────────────────── citations & claims ─────────────────────────────
 class Citation(BaseModel):
+    """A verbatim quote from a passage, attached by code with its character offsets."""
+
     doc_id: str
     passage_id: str
     quote: str  # verbatim slice of the passage text, attached by code
@@ -67,6 +73,8 @@ Lang = Literal["en", "hi"]
 
 
 class Claim(BaseModel):
+    """One statement with the citations that support it."""
+
     claim_id: str
     text: str
     kind: ClaimKind = "fact"
@@ -82,6 +90,8 @@ class LLMClaim(BaseModel):
 
 
 class LLMAnswer(BaseModel):
+    """Schema the LLM must answer in: claims citing passage ids, or insufficient evidence."""
+
     claims: list[LLMClaim] = Field(default_factory=list)
     insufficient_evidence: bool = False
 
@@ -91,6 +101,8 @@ SourceType = Literal["exchange_filing", "regulator", "company_transcript", "news
 
 
 class FeedItem(BaseModel):
+    """A news, social or filing item entering the desk; its text is untrusted."""
+
     item_id: str
     ts: str  # ISO date or datetime
     source_type: SourceType = "unknown"
@@ -109,6 +121,8 @@ ItemAction = Literal["accept", "downweight", "quarantine", "drop", "sanitise", "
 
 
 class ItemVerdict(BaseModel):
+    """The guard's decision on one feed item: status, action, weight and the reason."""
+
     item_id: str
     status: ItemStatus
     action: ItemAction
@@ -125,6 +139,8 @@ class ItemVerdict(BaseModel):
 
 # ───────────────────────────── evidence & forecasts ─────────────────────────────
 class Evidence(BaseModel):
+    """A verified, cited signal about one company with its polarity and credibility."""
+
     evidence_id: str
     company: str
     source_item: Optional[str] = None  # feed item id, if from the feed
@@ -135,6 +151,8 @@ class Evidence(BaseModel):
 
 
 class ForecastRecord(BaseModel):
+    """One company's four-week forecast with thesis, citations, risk meter and caveats."""
+
     company: str
     horizon_days: int = 20  # ~4 weeks of trading days
     event: Literal["outperform_index"] = "outperform_index"
@@ -161,6 +179,8 @@ class ForecastRecord(BaseModel):
 
 # ───────────────────────────── portfolio ─────────────────────────────
 class PortfolioPosition(BaseModel):
+    """One paper-portfolio holding with its rationale and risk note."""
+
     company: str
     weight: float
     benchmark_weight: float
@@ -170,6 +190,8 @@ class PortfolioPosition(BaseModel):
 
 
 class Portfolio(BaseModel):
+    """The paper portfolio: positions, cash, constraints, risk metrics, limit checks and stress results."""
+
     as_of: str
     cash_weight: float
     positions: list[PortfolioPosition]
@@ -182,6 +204,8 @@ class Portfolio(BaseModel):
 
 
 class TradeDiff(BaseModel):
+    """A change in one holding's weight after a shock, with the reason."""
+
     company: str
     old_weight: float
     new_weight: float
@@ -189,6 +213,8 @@ class TradeDiff(BaseModel):
 
 
 class RerunResult(BaseModel):
+    """What changed after a judge-submitted item: verdict, forecast moves and trades."""
+
     added_item: FeedItem
     verdict: ItemVerdict
     forecasts_before: dict[str, float]
@@ -201,6 +227,8 @@ class RerunResult(BaseModel):
 
 # ───────────────────────────── shocks, base forecasts, findings ─────────────────────────────
 class ShockEvent(BaseModel):
+    """A detected market shock (rate move, crash, sector or company event) and its source."""
+
     shock_id: str
     kind: ShockKind
     magnitude_bps: Optional[float] = None  # for rate moves
@@ -239,6 +267,8 @@ class Finding(BaseModel):
 
 
 class ForensicReport(BaseModel):
+    """Forensic accounting quality score with its cited findings and coverage."""
+
     company: str
     quality_score: Optional[float] = None  # 0-100; None if too little data
     subscores: dict[str, float] = Field(default_factory=dict)
@@ -264,6 +294,8 @@ class SabhaMember(BaseModel):
 
 
 class Speech(BaseModel):
+    """One seat's statement in a Sabha session, with the claims it cites."""
+
     member_id: str
     stage: Literal["opening", "statement", "rebuttal", "compliance", "resolution"]
     text: str
@@ -274,6 +306,8 @@ class Speech(BaseModel):
 
 
 class Vote(BaseModel):
+    """One seat's vote: stance, conviction and weight."""
+
     member_id: str
     stance: Stance
     conviction: Conviction = "low"
@@ -282,6 +316,8 @@ class Vote(BaseModel):
 
 
 class SabhaSession(BaseModel):
+    """A full council session for one company: agenda, speeches, votes and resolution."""
+
     session_id: str
     company: str
     as_of: str

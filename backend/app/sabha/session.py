@@ -93,6 +93,8 @@ class SeatVoice(BaseModel):
 
 
 class Sabha:
+    """One council session: nine seats speak, rebut, pass compliance and vote; outcomes computed in code."""
+
     def __init__(
         self,
         company: str,
@@ -130,6 +132,7 @@ class Sabha:
         )
 
     def label(self) -> str:
+        """Company label used in speeches: code, name and sector."""
         bits = [self.company]
         if self.name and self.name != self.company:
             bits.append(f"({self.name})")
@@ -326,6 +329,7 @@ class Sabha:
 
     @staticmethod
     def tally(votes: list[Vote]) -> tuple[dict[str, float], Stance, Conviction, float]:
+        """Weighted vote totals, resolved stance, conviction and margin."""
         t = {"lean_outperform": 0.0, "neutral": 0.0, "lean_underperform": 0.0, "abstain": 0.0}
         for v in votes:
             t[v.stance] += v.weight
@@ -340,6 +344,7 @@ class Sabha:
 
     # ───────────────────────── the session ─────────────────────────
     def run(self, voice: Optional[Callable[[Speech, list[Claim], Optional[Speech]], Speech]] = None) -> Iterator[dict]:
+        """Run the session, yielding each speech, the votes and the resolution as events."""
         s = self.session
         yield {"event": "session_start", "session": s.model_copy(update={"speeches": [], "votes": []})}
 
@@ -412,6 +417,7 @@ def _nums(t: str) -> set[str]:
 
 
 def make_voice(llm, company: str) -> Callable[[Speech, list[Claim], Optional[Speech]], Speech]:
+    """A function that rewords a seat's statement with the LLM, keeping only its own cited facts."""
     from app.llm.prompts import SYSTEM_GUARD, new_nonce, wrap
 
     def voice(sp: Speech, claims: list[Claim], prev: Optional[Speech]) -> Speech:

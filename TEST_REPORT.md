@@ -7,16 +7,16 @@ Measured on 9 December 2026 against the real NSE snapshot (`backend/data/real`, 
 
 | Check | Command | Observed outcome |
 |---|---|---|
-| Backend tests | `pytest -q --cov=app` | **134 passed**, 91% line coverage (CI fails below 85%) |
+| Backend tests | `pytest -q --cov=app` | **138 passed**, 92% line coverage (CI fails below 85%) |
 | Frontend unit and accessibility tests | `npm test` | **17 passed** (4 files) |
-| Python lint (incl. bandit security rules) | `ruff check app scripts tests` | 0 findings |
+| Python lint (incl. bandit security rules, McCabe complexity ≤ 10, function-size limits, docstrings on every public API) | `ruff check app scripts tests` | 0 findings |
 | Python formatting | `ruff format --check app scripts tests` | 75 files formatted |
 | Static types | `mypy` | 0 errors in 52 source files |
-| TypeScript and React lint (incl. jsx-a11y strict) | `npx eslint . --max-warnings 0` / `tsc -b` | 0 findings, 0 type errors |
+| TypeScript and React lint (incl. jsx-a11y strict) | `npx eslint . --max-warnings 0` / `tsc -b` | 0 findings, 0 type errors, no `any` and no lint suppressions |
 | Python dependency audit | `pip-audit -r requirements.txt` | 0 known vulnerabilities (CI) |
 | npm dependency audit | `npm audit` | 0 vulnerabilities |
 | Production build | `npm run build` | passes; pages other than the desk are lazy-loaded |
-| Refactor safety | forecasts before vs after the lint, typing and formatting passes | identical probability, direction, risk level and thesis for all 53 companies |
+| Refactor safety | every output file before vs after the complexity refactor; synthetic fixture regenerated from its seed; built CSS before vs after splitting the stylesheet | identical (only run id, config hash and timings differ); fixture byte-identical; CSS bundle byte-identical |
 
 All of the above run in GitHub Actions on every push (`.github/workflows/ci.yml`).
 

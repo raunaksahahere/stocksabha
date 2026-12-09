@@ -52,6 +52,7 @@ PUBLISH_LAG_DAYS = 20
 
 
 def result_publish_date(period_end) -> pd.Timestamp:
+    """Date a quarterly result is assumed public: period end plus the publication lag."""
     return pd.Timestamp(period_end) + pd.Timedelta(days=PUBLISH_LAG_DAYS)
 
 
@@ -77,6 +78,8 @@ def cs_z(df: pd.DataFrame) -> pd.DataFrame:
 
 @dataclass
 class Panels:
+    """Aligned date-by-company price, return and feature panels for one as-of date."""
+
     as_of: str
     horizon: int
     px: pd.DataFrame  # date x company close
@@ -98,6 +101,7 @@ def _prices_asof(corpus) -> pd.DataFrame:
 
 
 def fingerprint(corpus, cfg: Config) -> str:
+    """Hash of the prices, results and priors visible at as_of, used as a cache key."""
     p = _prices_asof(corpus)
     r = published_results(corpus)
     h = hashlib.sha256()
@@ -142,6 +146,7 @@ def _fundamental_panels(corpus, dates: pd.Index, cols: list[str]) -> dict[str, p
 
 
 def build_panels(corpus, cfg: Config) -> Panels:
+    """Price, return, feature and label panels using only data published by as_of."""
     H = cfg.forecast.horizon_days
     p = _prices_asof(corpus)
     cols = [c for c in corpus.companies() if c in set(p["company"])]
@@ -204,6 +209,7 @@ _CACHE: dict[str, Panels] = {}
 
 
 def get_panels(corpus, cfg: Config) -> Panels:
+    """Panels for the current corpus, cached by fingerprint."""
     fp = fingerprint(corpus, cfg)
     if fp not in _CACHE:
         if len(_CACHE) > 8:
@@ -236,6 +242,7 @@ def latest_features(corpus, cfg: Config) -> dict[str, dict[str, float]]:
 
 # ───────────── shared number formatting (price passages and feature notes cite the same strings) ─────────────
 def fmt_pct(x: float) -> str:
+    """A fraction as a one-decimal percentage ('-0.0%' printed as '0.0%')."""
     v = round(float(x) * 100, 1)
     if v == 0:
         v = 0.0
@@ -243,6 +250,7 @@ def fmt_pct(x: float) -> str:
 
 
 def fmt_pp(x: float) -> str:
+    """A fraction as one-decimal percentage points, without the sign."""
     v = round(float(x) * 100, 1)
     if v == 0:
         v = 0.0

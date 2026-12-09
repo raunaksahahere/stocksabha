@@ -19,6 +19,8 @@ from app.core.schemas import FeedItem
 
 @dataclass
 class RawDataset:
+    """Tables and documents loaded from a data folder, before indexing."""
+
     companies: pd.DataFrame  # company, sector ("" if unknown)
     prices: pd.DataFrame  # date, company, close, volume
     results: pd.DataFrame  # company, quarter, period_end, revenue, ebitda, pat, cfo, ... (fields optional)
@@ -28,13 +30,18 @@ class RawDataset:
 
 
 class DatasetAdapter(Protocol):
-    def load(self, data_dir: Path) -> RawDataset: ...
+    """Anything that can load a RawDataset from a folder."""
+
+    def load(self, data_dir: Path) -> RawDataset:
+        """Load the dataset stored in data_dir."""
+        ...
 
 
 class FixtureAdapter:
     """Reads the layout written by scripts/make_fixture.py (CSV + JSONL)."""
 
     def load(self, data_dir: Path) -> RawDataset:
+        """Load companies, prices, results, documents and feed from data_dir."""
         d = Path(data_dir)
         docs = [json.loads(line) for line in (d / "documents.jsonl").read_text().splitlines() if line.strip()]
         feed = [FeedItem(**json.loads(line)) for line in (d / "feed.jsonl").read_text().splitlines() if line.strip()]

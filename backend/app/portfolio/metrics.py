@@ -15,6 +15,7 @@ TD = 252
 
 
 def sharpe(returns, rf: float = 0.065, periods: int = TD) -> float:
+    """Annualised Sharpe ratio of daily returns over the risk-free rate."""
     r = np.asarray(returns, dtype=float)
     r = r[np.isfinite(r)]
     if r.size < 2:
@@ -37,6 +38,7 @@ def max_drawdown(equity) -> float:
 
 
 def max_drawdown_from_returns(returns) -> float:
+    """Largest peak-to-trough fall of the cumulative return path."""
     r = np.asarray(returns, dtype=float)
     return max_drawdown(np.r_[1.0, np.cumprod(1.0 + r)])
 
@@ -62,10 +64,12 @@ def ledoit_wolf(returns) -> tuple[np.ndarray, float]:
 
 
 def ledoit_wolf_cov(returns) -> np.ndarray:
+    """Ledoit-Wolf shrunk covariance of daily returns."""
     return ledoit_wolf(returns)[0]
 
 
 def portfolio_vol(w, cov, periods: int = TD) -> float:
+    """Annualised volatility of weights under a daily covariance."""
     w = np.asarray(w, dtype=float)
     return float(math.sqrt(max(w @ cov @ w, 0.0) * periods))
 
@@ -96,6 +100,7 @@ def hist_var_4w(daily_port_returns, conf: float = 0.95, horizon: int = 20) -> fl
 
 
 def annualised_return(daily_returns, periods: int = TD) -> float:
+    """Compound annual growth rate of daily returns."""
     r = np.asarray(daily_returns, dtype=float)
     if r.size == 0:
         return 0.0
@@ -104,5 +109,6 @@ def annualised_return(daily_returns, periods: int = TD) -> float:
 
 
 def annualised_vol(daily_returns, periods: int = TD) -> float:
+    """Annualised standard deviation of daily returns."""
     r = np.asarray(daily_returns, dtype=float)
     return float(r.std(ddof=1) * math.sqrt(periods)) if r.size > 1 else 0.0

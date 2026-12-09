@@ -111,6 +111,7 @@ _INJ = re.compile(
 
 
 def looks_injected(text: str) -> bool:
+    """Whether text carries prompt-injection patterns (guard scanner, with a regex fallback)."""
     try:
         from app.guard.scanner import scan_injection
 
@@ -145,6 +146,7 @@ def _hits(text: str, lex: dict[str, int]) -> tuple[int, int]:
 
 
 def rule_polarity(text: str) -> tuple[Polarity, Magnitude]:
+    """Rule-based polarity and magnitude from positive and negative keyword hits."""
     ps, ptop = _hits(text, POS)
     ns, ntop = _hits(text, NEG)
     if ps == ns:
@@ -192,6 +194,7 @@ def _best_sentence(passages: list[Passage]) -> tuple[Optional[Passage], str]:
 
 
 def extract(item: FeedItem, verdict: ItemVerdict, corpus, llm=None, passages: Optional[list[Passage]] = None) -> list[Evidence]:
+    """Evidence from an accepted feed item, with polarity from the LLM or rules and citations to its passages."""
     if verdict.weight <= 0 or verdict.action in ("drop", "quarantine", "pending_verification"):
         return []
     company = item.company or (verdict.companies[0] if verdict.companies else None)

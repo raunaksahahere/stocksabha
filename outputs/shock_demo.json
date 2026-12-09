@@ -1,8 +1,8 @@
 {
   "as_of": "2026-12-09",
   "synthetic_data": false,
-  "run_id": "434436e1",
-  "config_hash": "650b2fd2bfb8",
+  "run_id": "22cd90e2",
+  "config_hash": "21dc3776b57e",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
   "scenarios": {

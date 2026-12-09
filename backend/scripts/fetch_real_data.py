@@ -369,25 +369,12 @@ def _did(*parts: str) -> str:
     return hashlib.sha1("|".join(parts).encode(), usedforsecurity=False).hexdigest()[:8]
 
 
-def main() -> None:
-    import yfinance as yf
-
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="data/real")
-    ap.add_argument("--start", default="2023-01-01")
-    ap.add_argument("--news-days", type=int, default=60)
-    ap.add_argument("--skip-news", action="store_true")
-    a = ap.parse_args()
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
-    end = (date.today() + timedelta(days=1)).isoformat()
-    sector = {t: s for s, ts in UNIVERSE.items() for t in ts}
-
-    # 1. prices --------------------------------------------------------------------------------
+def fetch_prices(yf, out: Path, start: str, end: str, sector: dict[str, str]) -> tuple[pd.DataFrame, str, pd.DataFrame]:
+    """Adjusted closes and volumes; writes prices.csv and macro.csv. Returns (prices, as_of, macro)."""
     print("prices …")
     raw = yf.download(
         [t + ".NS" for t in sector] + list(MACRO_TICKERS),
-        start=a.start,
+        start=start,
         end=end,
         progress=False,
         auto_adjust=True,
@@ -406,22 +393,21 @@ def main() -> None:
         v = vol[sym].reindex(s.index).fillna(0)
         rows += [
             (d.date().isoformat(), sym.replace(".NS", ""), round(float(p), 2), int(x))
-            for d, p, x in zip(s.index, s.values, v.values)
+            for d, p, x in zip(s.index, s.values, v.values, strict=True)
         ]
     prices = pd.DataFrame(rows, columns=["date", "company", "close", "volume"])
-    as_of = prices["date"].max()
     # keep only dates where most names traded (drops a partial last bar)
     counts = prices.groupby("date")["company"].count()
-    good = counts[counts >= 0.9 * counts.max()].index
-    prices = prices[prices["date"].isin(good)]
-    as_of = prices["date"].max()
+    prices = prices[prices["date"].isin(counts[counts >= 0.9 * counts.max()].index)]
     prices.to_csv(out / "prices.csv", index=False)
-    cos = sorted(prices["company"].unique())
     macro = close[[c for c in MACRO_TICKERS if c in close.columns]].dropna(how="all")
     macro.index = [d.date().isoformat() for d in macro.index]
     macro.rename(columns=MACRO_TICKERS).round(2).to_csv(out / "macro.csv", index_label="date")
+    return prices, str(prices["date"].max()), macro
 
-    # 2. profiles + fundamentals ----------------------------------------------------------------
+
+def fetch_companies(yf, out: Path, cos: list[str], sector: dict[str, str], as_of: str):
+    """Names, business profiles, quarterly fundamentals and corporate events; writes companies.csv and results.csv."""
     print("profiles + fundamentals …")
     names, docs, results = {}, [], []
     for t in cos:
@@ -437,53 +423,57 @@ def main() -> None:
                 dict(
                     doc_type="profile",
                     company=t,
-                    date=str(as_of),
+                    date=as_of,
                     title=f"{names[t]}: business profile",
                     source="Yahoo Finance company profile",
                     text=summ[:1500],
                 )
             )
         results += fundamentals(tk, t)
-        docs += company_events(tk, t, names[t], str(as_of))
+        docs += company_events(tk, t, names[t], as_of)
         time.sleep(0.3)
     pd.DataFrame({"company": cos, "sector": [sector[c] for c in cos], "name": [names[c] for c in cos]}).to_csv(
         out / "companies.csv", index=False
     )
     res = pd.DataFrame(results)
     res.to_csv(out / "results.csv", index=False)
+    return names, docs, res
 
-    # 3. macro documents --------------------------------------------------------------------------
-    print("macro …")
+
+def market_snapshot(macro: pd.DataFrame, as_of: str) -> list[dict]:
+    """One code-written document with each macro series and its 20-day change."""
     m = macro.rename(columns=MACRO_TICKERS).ffill()
     m = m[m.index <= as_of]
-    if len(m) > 21:
-        last, prev = m.iloc[-1], m.iloc[-21]
-        bits = []
-        for col in m.columns:
-            if pd.notna(last[col]) and pd.notna(prev[col]) and prev[col]:
-                bits.append(f"{col} at {last[col]:,.2f} ({(last[col] / prev[col] - 1) * 100:+.1f}% over 20 trading days)")
-        docs.append(
-            dict(
-                doc_type="macro",
-                company=None,
-                date=str(as_of),
-                title="Market snapshot",
-                source="Yahoo Finance market data",
-                text=f"Market snapshot as of {as_of}: " + "; ".join(bits) + ".",
-            )
-        )
+    if len(m) <= 21:
+        return []
+    last, prev = m.iloc[-1], m.iloc[-21]
+    bits = [
+        f"{col} at {last[col]:,.2f} ({(last[col] / prev[col] - 1) * 100:+.1f}% over 20 trading days)"
+        for col in m.columns
+        if pd.notna(last[col]) and pd.notna(prev[col]) and prev[col]
+    ]
+    text = f"Market snapshot as of {as_of}: " + "; ".join(bits) + "."
+    return [
+        dict(doc_type="macro", company=None, date=as_of, title="Market snapshot", source="Yahoo Finance market data", text=text)
+    ]
+
+
+def rbi_press_releases(as_of: str) -> list[dict]:
+    """Recent RBI press releases from the official RSS feed, up to as_of."""
+    docs: list[dict] = []
     try:
         root = ET.fromstring(_get("https://www.rbi.org.in/pressreleases_rss.xml"))
-        for it in list(root.iter("item"))[:40]:
-            title = html.unescape(it.findtext("title") or "").strip()
-            desc = re.sub(r"<[^>]+>", " ", html.unescape(it.findtext("description") or ""))
-            desc = re.sub(r"\s+", " ", desc).strip()
-            try:
-                d = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").date().isoformat()
-            except (TypeError, ValueError):
-                continue
-            if d > str(as_of):
-                continue
+    except Exception as e:
+        print(f"  ! RBI feed failed: {e}")
+        return docs
+    for it in list(root.iter("item"))[:40]:
+        title = html.unescape(it.findtext("title") or "").strip()
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(it.findtext("description") or ""))).strip()
+        try:
+            d = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").date().isoformat()
+        except (TypeError, ValueError):
+            continue
+        if d <= as_of:
             docs.append(
                 dict(
                     doc_type="macro",
@@ -494,68 +484,63 @@ def main() -> None:
                     text=f"{title}. {desc[:900]}",
                 )
             )
-    except Exception as e:
-        print(f"  ! RBI feed failed: {e}")
+    return docs
 
-    docs += official_docs(str(as_of), names)
 
-    # 4. feed: company + macro headlines ------------------------------------------------------------
-    feed = []
-    if not a.skip_news:
-        print("news …")
-        seen = set()
+MACRO_QUERIES = ["RBI repo rate monetary policy", "India CPI inflation", "Sensex Nifty market today", "FPI flows India equities"]
 
-        def add(items, company):
-            for n in items:
-                key = re.sub(r"\W+", " ", n["headline"].lower()).strip()
-                if not n["headline"] or key in seen or n["ts"] > str(as_of):
-                    continue
+
+def _feed_item(n: dict, company: str | None) -> dict:
+    return dict(
+        item_id=f"N{_did(n['headline'], n['source'])}",
+        ts=n["ts"],
+        source_type=tier_for(n["source"]),
+        source=n["source"] or "unknown outlet",
+        company=company,
+        headline=n["headline"],
+        body=f"{n['headline']} (reported by {n['source'] or 'unknown outlet'} on {n['ts']}).",
+        added_by="dataset",
+    )
+
+
+def fetch_news(cos: list[str], names: dict[str, str], as_of: str, days: int) -> list[dict]:
+    """Macro and per-company headlines (headline, outlet, date only), de-duplicated, none after as_of."""
+    print("news …")
+    feed: list[dict] = []
+    seen: set[str] = set()
+
+    def add(items, company):
+        for n in items:
+            key = re.sub(r"\W+", " ", n["headline"].lower()).strip()
+            if n["headline"] and key not in seen and n["ts"] <= as_of:
                 seen.add(key)
-                feed.append(
-                    dict(
-                        item_id=f"N{_did(n['headline'], n['source'])}",
-                        ts=n["ts"],
-                        source_type=tier_for(n["source"]),
-                        source=n["source"] or "unknown outlet",
-                        company=company,
-                        headline=n["headline"],
-                        body=f"{n['headline']} (reported by {n['source'] or 'unknown outlet'} on {n['ts']}).",
-                        added_by="dataset",
-                    )
-                )
+                feed.append(_feed_item(n, company))
 
-        for q in [
-            "RBI repo rate monetary policy",
-            "India CPI inflation",
-            "Sensex Nifty market today",
-            "FPI flows India equities",
-        ]:
-            add(gnews(q, a.news_days)[:12], None)
-            time.sleep(1.0)
-        for t in cos:
-            nm = SEARCH_NAME.get(t, names[t])
-            items = gnews(f'"{nm}" shares', a.news_days)
-            toks = {w.lower() for w in re.findall(r"[A-Za-z&']{3,}", nm)} | {t.lower()}
-            items = [n for n in items if any(w in n["headline"].lower() for w in toks)][:10]
-            add(items, t)
-            time.sleep(1.0)
-    with open(out / "feed.jsonl", "w") as f:
-        for x in sorted(feed, key=lambda x: (x["ts"], x["item_id"])):
+    for q in MACRO_QUERIES:
+        add(gnews(q, days)[:12], None)
+        time.sleep(1.0)
+    for t in cos:
+        nm = SEARCH_NAME.get(t, names[t])
+        toks = {w.lower() for w in re.findall(r"[A-Za-z&']{3,}", nm)} | {t.lower()}
+        items = [n for n in gnews(f'"{nm}" shares', days) if any(w in n["headline"].lower() for w in toks)][:10]
+        add(items, t)
+        time.sleep(1.0)
+    return feed
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    with open(path, "w") as f:
+        for x in rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
-    with open(out / "documents.jsonl", "w") as f:
-        for d in docs:
-            f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
-    src = {
+
+def source_manifest(as_of: str, start: str, counts: dict[str, int]) -> dict:
+    return {
         "dataset": "market",
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "as_of": str(as_of),
-        "price_start": a.start,
-        "n_companies": len(cos),
-        "n_price_rows": len(prices),
-        "n_result_rows": len(res),
-        "n_documents": len(docs),
-        "n_feed_items": len(feed),
+        "as_of": as_of,
+        "price_start": start,
+        **counts,
         "sources": {
             "prices, fundamentals, profiles, macro series": "Yahoo Finance via yfinance (public)",
             "headlines": "Google News RSS search (headline, outlet and date only)",
@@ -565,6 +550,39 @@ def main() -> None:
         },
         "notes": "Snapshot of public data for an educational demo. Not investment advice. Prices are adjusted closes.",
     }
+
+
+def main() -> None:
+    """Fetch the public snapshot: prices, fundamentals, documents and headlines, then write data/real."""
+    import yfinance as yf
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data/real")
+    ap.add_argument("--start", default="2023-01-01")
+    ap.add_argument("--news-days", type=int, default=60)
+    ap.add_argument("--skip-news", action="store_true")
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    end = (date.today() + timedelta(days=1)).isoformat()
+    sector = {t: s for s, ts in UNIVERSE.items() for t in ts}
+
+    prices, as_of, macro = fetch_prices(yf, out, a.start, end, sector)
+    cos = sorted(prices["company"].unique())
+    names, docs, res = fetch_companies(yf, out, cos, sector, as_of)
+    print("macro …")
+    docs += market_snapshot(macro, as_of) + rbi_press_releases(as_of) + official_docs(as_of, names)
+    feed = [] if a.skip_news else fetch_news(cos, names, as_of, a.news_days)
+    write_jsonl(out / "feed.jsonl", sorted(feed, key=lambda x: (x["ts"], x["item_id"])))
+    write_jsonl(out / "documents.jsonl", docs)
+    counts = {
+        "n_companies": len(cos),
+        "n_price_rows": len(prices),
+        "n_result_rows": len(res),
+        "n_documents": len(docs),
+        "n_feed_items": len(feed),
+    }
+    src = source_manifest(as_of, a.start, counts)
     (out / "SOURCE.json").write_text(json.dumps(src, indent=2))
     print(json.dumps(src, indent=2))
 

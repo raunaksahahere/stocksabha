@@ -34,10 +34,12 @@ _NUM = re.compile(r"\d+(?:[.,]\d+)*")
 
 @lru_cache(maxsize=4)
 def load_templates(lang: str) -> dict:
+    """Explanation templates for one language from the i18n folder."""
     return json.loads((I18N_DIR / f"{lang}.json").read_text(encoding="utf-8"))
 
 
 def template_text(record: ForecastRecord, lang: Literal["en", "hi"] = "en") -> str:
+    """Deterministic plain-language explanation of a forecast, filled from its fields."""
     t = load_templates(lang)
     p = round(record.probability * 100)
     weeks = max(1, round(record.horizon_days / 5))
@@ -59,6 +61,8 @@ def template_text(record: ForecastRecord, lang: Literal["en", "hi"] = "en") -> s
 
 
 class ExplainOut(BaseModel):
+    """Schema for an LLM-written explanation."""
+
     text: str = Field(max_length=900)
 
 
@@ -67,6 +71,7 @@ def _numbers(s: str) -> set[str]:
 
 
 def validate_explanation(text: str, template: str, lang: str) -> bool:
+    """Whether an LLM explanation is safe to show: long enough, no advice words, same numbers as the template."""
     if not text or len(text) < 40:
         return False
     if BANNED_EN.search(text) or BANNED_HI.search(text):
@@ -88,6 +93,7 @@ def _with_disclaimer(text: str, lang: str) -> str:
 
 
 def explain(forecast: ForecastRecord, lang: Literal["en", "hi"] = "en", llm=None) -> str:
+    """Explanation in English or Hindi: the LLM rewording if it validates, else the template."""
     lang = "hi" if lang == "hi" else "en"
     tpl = template_text(forecast, lang)
     if llm is None:

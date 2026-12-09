@@ -1,0 +1,123 @@
+/* Breakpoints for tablet and phone widths. */
+
+/* ───────── responsive ───────── */
+@media (max-width: 1000px) {
+  .masthead-inner {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -0.5rem;
+  }
+  .masthead-tools {
+    margin-left: auto;
+  }
+  .nav a.nav-judge {
+    order: -1;
+    margin-left: 0;
+    margin-right: 0.35rem;
+  }
+  .co-grid,
+  .pf-grid,
+  .judge-grid,
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+  .judge-form {
+    position: static;
+  }
+  .pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.75rem;
+  }
+  .pipeline li:nth-child(3)::after {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .main {
+    padding: 1rem 0.85rem 2.5rem;
+  }
+  .brand-name {
+    font-size: 1.1rem;
+  }
+  .hide-sm {
+    display: none;
+  }
+  .debate {
+    grid-template-columns: 1fr;
+  }
+  .mood-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mood-guard {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+  .fc-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stat-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat:nth-child(2) {
+    border-right: none;
+  }
+  .pf-grid2 {
+    grid-template-columns: 1fr;
+  }
+  .pos {
+    grid-template-columns: 1fr auto;
+  }
+  .pos-bars {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .preset-row {
+    grid-template-columns: 1fr;
+  }
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .pipeline {
+    grid-template-columns: 1fr;
+  }
+  .pipeline li::after {
+    display: none;
+  }
+  .drawer-layer {
+    align-items: flex-end;
+  }
+  .drawer {
+    height: 85vh;
+    width: 100%;
+    border-left: none;
+    border-top: 3px double var(--rule);
+    border-radius: 12px 12px 0 0;
+  }
+  .footer-inner {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.78rem;
+  }
+  .desk-table td,
+  .desk-table th {
+    padding: 0.55rem 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

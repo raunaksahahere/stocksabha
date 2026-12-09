@@ -39,6 +39,7 @@ def _load(path: str) -> dict | None:
 
 
 def load_priors() -> dict | None:
+    """Pre-trained signal priors, unless disabled with DESK_USE_PRIORS=0."""
     if os.getenv("DESK_USE_PRIORS", "1") == "0":
         return None
     return _load(os.getenv("PRIORS_PATH", str(DEFAULT_PATH)))

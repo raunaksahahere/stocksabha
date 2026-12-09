@@ -41,6 +41,40 @@ def breaker_cash(drawdown: float, cfg) -> float:
     return lvl
 
 
+def _cap_sectors(w: np.ndarray, grp: np.ndarray, groups: np.ndarray, sect_cap: float) -> None:
+    """Scale down, in place, any sector whose weights sum above the cap."""
+    for g in groups:
+        m = grp == g
+        s = w[m].sum()
+        if s > sect_cap:
+            w[m] *= sect_cap / s
+
+
+def _fill(w, resid, hi, grp, groups, sect_cap) -> np.ndarray | None:
+    """Spread positive residual in proportion to weight, within stock and sector headroom; None if nothing fits."""
+    room = {g: sect_cap - w[grp == g].sum() for g in groups}
+    head = np.array([max(0.0, min(hi[i] - w[i], room[grp[i]])) for i in range(len(w))])
+    elig = head > 1e-12
+    if not elig.any():
+        return None
+    base = np.where(elig, np.maximum(w, 1e-6), 0.0)
+    add = np.minimum(resid * base / base.sum(), head)
+    for g in groups:  # never overfill a sector within one step
+        m = grp == g
+        s = add[m].sum()
+        if s > room[g] + 1e-15 and s > 0:
+            add[m] *= room[g] / s
+    return None if add.sum() < 1e-14 else w + add
+
+
+def _trim(w: np.ndarray, resid: float, lo: np.ndarray) -> np.ndarray:
+    """Remove excess weight, first from weight above each stock's floor."""
+    above = np.maximum(w - lo, 0.0)
+    if above.sum() < 1e-14:
+        above = w.copy()
+    return w - min(-resid, above.sum()) * above / above.sum()
+
+
 def project(
     target: np.ndarray, lo: np.ndarray, hi: np.ndarray, grp: np.ndarray, sect_cap: float, total: float, iters: int = 300
 ) -> np.ndarray:
@@ -50,37 +84,17 @@ def project(
     w = np.clip(target, lo, hi)
     groups = np.unique(grp)
     for _ in range(iters):
-        for g in groups:
-            m = grp == g
-            s = w[m].sum()
-            if s > sect_cap:
-                w[m] *= sect_cap / s
+        _cap_sectors(w, grp, groups, sect_cap)
         resid = total - w.sum()
         if abs(resid) < 1e-12:
             break
-        if resid > 0:
-            room_sector = {g: sect_cap - w[grp == g].sum() for g in groups}
-            head = np.array([max(0.0, min(hi[i] - w[i], room_sector[grp[i]])) for i in range(len(w))])
-            elig = head > 1e-12
-            if not elig.any():
-                break
-            base = np.where(elig, np.maximum(w, 1e-6), 0.0)
-            add = resid * base / base.sum()
-            add = np.minimum(add, head)
-            # never overfill a sector within one step
-            for g in groups:
-                m = grp == g
-                s = add[m].sum()
-                if s > room_sector[g] + 1e-15 and s > 0:
-                    add[m] *= room_sector[g] / s
-            if add.sum() < 1e-14:
-                break
-            w = w + add
-        else:
-            above = np.maximum(w - lo, 0.0)
-            if above.sum() < 1e-14:
-                above = w.copy()
-            w = w - min(-resid, above.sum()) * above / above.sum()
+        if resid < 0:
+            w = _trim(w, resid, lo)
+            continue
+        filled = _fill(w, resid, hi, grp, groups, sect_cap)
+        if filled is None:
+            break
+        w = filled
     return np.maximum(w, 0.0)
 
 
@@ -200,6 +214,90 @@ def _prev_vector(prev, names) -> np.ndarray | None:
 
 
 # ───────────────────────────── public API ─────────────────────────────
+def _risk_metrics(w, bench, neutral, close, names, stress: float, drawdown: float) -> dict[str, float]:
+    """Ex-ante risk of the book on a Ledoit-Wolf covariance, plus concentration measures."""
+    R = window_returns(close, names, COV_WINDOW)
+    cov, shrink = M.ledoit_wolf(R)
+    return {
+        "projected_vol_ann": M.portfolio_vol(w, cov),
+        "benchmark_vol_ann": M.portfolio_vol(bench, cov),
+        "tracking_error_ann": M.tracking_error(w, bench, cov),
+        "active_tracking_error_ann": M.tracking_error(w, neutral, cov),
+        "var_4w_95_parametric": M.var_4w(w, cov),
+        "var_4w_95_historical": M.hist_var_4w(R @ w),
+        "beta": float(w @ betas(R)),
+        "lw_shrinkage": shrink,
+        "n_names": float((w >= DUST).sum()),
+        "effective_n": float(1.0 / (np.square(w / w.sum())).sum()) if w.sum() > 0 else 0.0,
+        "active_share": float(0.5 * np.abs(w / max(w.sum(), 1e-12) - bench).sum()),
+        "regime_stress_pct": stress,
+        "drawdown_input": float(drawdown),
+    }
+
+
+def _positions(names, w, p, vol, grp, diag, close, volume, cfg) -> list[PortfolioPosition]:
+    """One position per held name, with a plain-language rationale and risk note."""
+    med_vol = float(np.median(vol)) if len(names) else 0.0
+    last = close[names].ffill().iloc[-1]
+    hi52 = close[names].iloc[-252:].max()
+    adv = (close[names] * volume[names]).iloc[-20:].median()
+    out = []
+    for i, c in enumerate(names):
+        if w[i] <= 1e-6:
+            continue
+        dd52 = float(last[c] / hi52[c] - 1.0) if hi52[c] > 0 else 0.0
+        a = float(adv[c]) if np.isfinite(adv[c]) and adv[c] > 0 else 0.0
+        dte = (w[i] * 1_000_000 / (0.1 * a)) if a > 0 else float("inf")
+        neutral = float(diag["neutral"][i])
+        rationale = _rationale(
+            c,
+            float(np.clip(p[i], P_LO, P_HI)),
+            float(w[i]),
+            neutral,
+            float(vol[i]),
+            med_vol,
+            bool(diag["capped_single"][i]),
+            bool(diag["capped_sector"][i]),
+            bool(diag["tilt_capped"][i]),
+            grp[i],
+            cfg,
+        )
+        out.append(
+            PortfolioPosition(
+                company=c,
+                weight=float(w[i]),
+                benchmark_weight=neutral,
+                sector=grp[i],
+                rationale=rationale,
+                risk_note=_risk_note(float(vol[i]), med_vol, dd52, dte),
+            )
+        )
+    return out
+
+
+def _apply_stress_budget(port: Portfolio, corpus, cfg, prev: Portfolio | None) -> None:
+    """Run the stress scenarios; if the worst linear one breaches the budget, scale the book into cash."""
+    from app.portfolio.limits import STRESS_LINEAR
+    from app.portfolio.stress import run_stress
+
+    port.stress = run_stress(port, corpus, cfg)
+    worst_key = min((k for k in port.stress if k in STRESS_LINEAR), key=lambda k: port.stress[k], default=None)
+    budget = getattr(cfg.portfolio, "stress_budget", None)
+    if budget is not None and worst_key and port.stress[worst_key] < budget:
+        # every scenario except liquidity is linear in the weights: scaling the book by s scales its loss by s
+        s = budget / port.stress[worst_key] * 0.995
+        for x in port.positions:
+            x.weight *= s
+        port.cash_weight = 1.0 - sum(x.weight for x in port.positions)
+        port.constraints["stress_cash"] = port.cash_weight
+        port.constraints["stress_scaled_by"] = s
+        port.constraints["stress_binding_scenario_" + worst_key] = 1.0
+        port.stress = run_stress(port, corpus, cfg)
+    else:
+        port.constraints["stress_scaled_by"] = 1.0
+    port.limit_checks = check_limits(port, cfg, prev)
+
+
 def build_portfolio(
     probs: dict[str, float],
     corpus,
@@ -247,61 +345,9 @@ def build_portfolio(
     if diag["turnover_scaled"] and prev is not None and prev.cash_weight > pc.cash_max:
         breaker_level = max(breaker_level, cash_w)  # unwinding a breaker gradually under the turnover cap
 
-    # ---- risk ----
-    R = window_returns(close, names, COV_WINDOW)
-    cov, shrink = M.ledoit_wolf(R)
-    beta = betas(R)
-    port_daily = R @ w
-    risk = {
-        "projected_vol_ann": M.portfolio_vol(w, cov),
-        "benchmark_vol_ann": M.portfolio_vol(bench, cov),
-        "tracking_error_ann": M.tracking_error(w, bench, cov),
-        "active_tracking_error_ann": M.tracking_error(w, diag["neutral"], cov),
-        "var_4w_95_parametric": M.var_4w(w, cov),
-        "var_4w_95_historical": M.hist_var_4w(port_daily),
-        "beta": float(w @ beta),
-        "lw_shrinkage": shrink,
-        "n_names": float((w >= DUST).sum()),
-        "effective_n": float(1.0 / (np.square(w / w.sum())).sum()) if w.sum() > 0 else 0.0,
-        "active_share": float(0.5 * np.abs(w / max(w.sum(), 1e-12) - bench).sum()),
-        "regime_stress_pct": stress,
-        "drawdown_input": float(drawdown),
-    }
+    risk = _risk_metrics(w, bench, diag["neutral"], close, names, stress, drawdown)
 
-    # ---- per-position text ----
-    med_vol = float(np.median(vol)) if n else 0.0
-    last = close[names].ffill().iloc[-1]
-    hi52 = close[names].iloc[-252:].max()
-    adv = (close[names] * volume[names]).iloc[-20:].median()
-    positions = []
-    for i, c in enumerate(names):
-        if w[i] <= 1e-6:
-            continue
-        dd52 = float(last[c] / hi52[c] - 1.0) if hi52[c] > 0 else 0.0
-        a = float(adv[c]) if np.isfinite(adv[c]) and adv[c] > 0 else 0.0
-        dte = (w[i] * 1_000_000 / (0.1 * a)) if a > 0 else float("inf")
-        positions.append(
-            PortfolioPosition(
-                company=c,
-                weight=float(w[i]),
-                benchmark_weight=float(diag["neutral"][i]),
-                sector=grp[i],
-                rationale=_rationale(
-                    c,
-                    float(np.clip(p[i], P_LO, P_HI)),
-                    float(w[i]),
-                    float(diag["neutral"][i]),
-                    float(vol[i]),
-                    med_vol,
-                    bool(diag["capped_single"][i]),
-                    bool(diag["capped_sector"][i]),
-                    bool(diag["tilt_capped"][i]),
-                    grp[i],
-                    cfg,
-                ),
-                risk_note=_risk_note(float(vol[i]), med_vol, dd52, dte),
-            )
-        )
+    positions = _positions(names, w, p, vol, grp, diag, close, volume, cfg)
     positions.sort(key=lambda x: -x.weight)
     # renormalise tiny float drift into cash so sum == 1 exactly
     cash_w = 1.0 - sum(x.weight for x in positions)
@@ -334,26 +380,8 @@ def build_portfolio(
     if prev is not None:
         port.risk["turnover"] = turnover(port, prev)
         port.risk["turnover_uncapped"] = diag["turnover_raw"]
-    port.limit_checks = check_limits(port, cfg, prev)
     if with_stress:
-        from app.portfolio.limits import STRESS_LINEAR
-        from app.portfolio.stress import run_stress
-
-        port.stress = run_stress(port, corpus, cfg)
-        worst_key = min((k for k in port.stress if k in STRESS_LINEAR), key=lambda k: port.stress[k], default=None)
-        budget = getattr(pc, "stress_budget", None)
-        if budget is not None and worst_key and port.stress[worst_key] < budget:
-            # every scenario except liquidity is linear in the weights: scaling the book by s scales its loss by s
-            s = budget / port.stress[worst_key] * 0.995
-            for x in port.positions:
-                x.weight *= s
-            port.cash_weight = 1.0 - sum(x.weight for x in port.positions)
-            port.constraints["stress_cash"] = port.cash_weight
-            port.constraints["stress_scaled_by"] = s
-            port.constraints["stress_binding_scenario_" + worst_key] = 1.0
-            port.stress = run_stress(port, corpus, cfg)
-            port.limit_checks = check_limits(port, cfg, prev)
-        else:
-            port.constraints["stress_scaled_by"] = 1.0
-            port.limit_checks = check_limits(port, cfg, prev)
+        _apply_stress_budget(port, corpus, cfg, prev)
+    else:
+        port.limit_checks = check_limits(port, cfg, prev)
     return port

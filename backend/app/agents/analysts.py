@@ -19,6 +19,7 @@ _POL = {"bullish": "pos", "bearish": "neg", "neutral": "neu"}
 
 
 def claim_polarity(claim: Claim) -> str:
+    """Polarity (pos/neg/neu/risk) encoded in a claim id; neutral when absent."""
     parts = claim.claim_id.split(":")
     if len(parts) >= 2 and parts[1] in ("pos", "neg", "neu", "risk"):
         return parts[1]
@@ -42,6 +43,7 @@ def _row_fragment(p, focus: str) -> Optional[str]:
 
 
 def fundamentals(company: str, forensic: ForensicReport, corpus, as_of: Optional[str] = None) -> list[Claim]:
+    """Cited fundamental claims for one company from its forensic findings."""
     out: list[Claim] = []
     for _i, f in enumerate(forensic.findings):
         if f.company != company or not f.passage_ids:
@@ -114,6 +116,7 @@ def technical(company: str, base: BaseForecast, corpus, as_of: Optional[str] = N
 
 
 def news(company: str, evidence: list[Evidence]) -> list[Claim]:
+    """Cited news claims from supported, credible evidence about one company."""
     out = []
     for ev in evidence:
         if ev.company != company or ev.claim.status != "supported" or ev.credibility <= 0:

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { getMeta, USE_MOCK, wakeServer } from "./api";
 import type { Meta } from "./types";
 
@@ -95,19 +95,26 @@ export function useResource<T>(loader: () => Promise<T>, deps: unknown[] = []) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [n, setN] = useState(0);
+  // The latest loader is read through a ref, so callers can pass an inline arrow without re-fetching on every render;
+  // `deps` (serialised) decides when to fetch again.
+  const loaderRef = useRef(loader);
+  useEffect(() => {
+    loaderRef.current = loader;
+  });
+  const depsKey = JSON.stringify(deps);
   useEffect(() => {
     if (backend !== "ready") return;
     let cancelled = false;
     setLoading(true);
     setError(null);
-    loader()
+    loaderRef
+      .current()
       .then((d) => !cancelled && setData(d))
       .catch((e: unknown) => !cancelled && setError(e instanceof Error ? e.message : String(e)))
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [backend, n, ...deps]);
+  }, [backend, n, depsKey]);
   return { data, error, loading: loading || backend !== "ready", reload: () => setN((x) => x + 1) };
 }

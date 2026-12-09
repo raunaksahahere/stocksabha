@@ -23,6 +23,7 @@ SYSTEM_GUARD = (
 
 
 def new_nonce() -> str:
+    """Random nonce that marks the boundaries of untrusted text in a prompt."""
     try:
         from app.guard.spotlight import new_nonce as _n
 
@@ -32,6 +33,7 @@ def new_nonce() -> str:
 
 
 def wrap(text: str, nonce: str) -> str:
+    """Wrap untrusted text in nonce-tagged delimiters so the model treats it as data."""
     try:
         from app.guard.spotlight import wrap as _w
 

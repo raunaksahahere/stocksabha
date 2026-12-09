@@ -28,6 +28,7 @@ def _h(row: dict) -> str:
 
 
 def read(path: Path) -> list[dict]:
+    """All sealed forecast entries in a ledger file (empty if it does not exist)."""
     p = Path(path)
     return [json.loads(line) for line in p.read_text().splitlines() if line.strip()] if p.exists() else []
 

@@ -200,6 +200,7 @@ DOWN = {
 
 # ───────────────────────────── text utilities ─────────────────────────────
 def norm(s: str) -> str:
+    """Normalise text for comparison: NFKC, plain quotes and dashes, collapsed spaces, casefolded."""
     s = unicodedata.normalize("NFKC", s or "").replace("’", "'").replace("–", "-").replace("—", "-")
     return re.sub(r"\s+", " ", s).strip().casefold()
 
@@ -239,6 +240,7 @@ def _stem(w: str) -> str:
 
 
 def content_tokens(text: str) -> set[str]:
+    """Stemmed content words of a text, without stop words or number separators."""
     t = norm(text).replace(",", "")
     return {_stem(w) for w in _WORD.findall(t) if w not in STOP and len(w) > 1}
 
@@ -261,10 +263,12 @@ def extract_numbers(text: str) -> list[tuple[float, int]]:
 
 
 def extract_dates(text: str) -> set[str]:
+    """ISO dates mentioned in a text."""
     return set(_DATE.findall(text or ""))
 
 
 def companies_in(text: str) -> set[str]:
+    """Fixture company names ('Company A12') mentioned in a text."""
     return {f"Company {m}" for m in _COMPANY.findall(text or "")}
 
 
@@ -273,37 +277,43 @@ def _num_match(x: float, dec: int, pool: Iterable[float]) -> bool:
 
 
 # ───────────────────────────── quote selection ─────────────────────────────
+def _sub_split(text: str, s: int, e: int) -> list[tuple[int, int]]:
+    """Split a long sentence (e.g. a rendered table row) on ' | ' / '; '."""
+    out, p = [], s
+    for m in _SUBSPLIT.finditer(text, s, e):
+        if m.start() > p:
+            out.append((p, m.start()))
+        p = m.end()
+    if p < e:
+        out.append((p, e))
+    return out
+
+
+def _hard_cap(text: str, s: int, e: int) -> list[tuple[int, int]]:
+    """Cut a piece that is still longer than QUOTE_MAX at word boundaries."""
+    out = []
+    while e - s > QUOTE_MAX:
+        cut = text.rfind(" ", s, s + QUOTE_MAX)
+        cut = cut if cut > s else s + QUOTE_MAX
+        out.append((s, cut))
+        s = cut + 1 if text[cut : cut + 1] == " " else cut
+    if e > s:
+        out.append((s, e))
+    return out
+
+
 def _sentence_spans(text: str) -> list[tuple[int, int]]:
+    """Quote-sized (start, end) spans: sentences, long ones split on separators, then hard-capped."""
     spans, pos = [], 0
     for m in _SENT.finditer(text):
         spans.append((pos, m.start()))
         pos = m.end()
     spans.append((pos, len(text)))
-    out = []
+    pieces: list[tuple[int, int]] = []
     for s, e in spans:
-        if e <= s:
-            continue
-        if e - s <= QUOTE_MAX:
-            out.append((s, e))
-            continue
-        # long sentence (e.g. a rendered table row): split on ' | ' / '; '
-        p = s
-        for m in _SUBSPLIT.finditer(text, s, e):
-            if m.start() > p:
-                out.append((p, m.start()))
-            p = m.end()
-        if p < e:
-            out.append((p, e))
-    fixed = []
-    for s, e in out:  # hard-cap pieces that are still too long
-        while e - s > QUOTE_MAX:
-            cut = text.rfind(" ", s, s + QUOTE_MAX)
-            cut = cut if cut > s else s + QUOTE_MAX
-            fixed.append((s, cut))
-            s = cut + 1 if text[cut : cut + 1] == " " else cut
         if e > s:
-            fixed.append((s, e))
-    return fixed
+            pieces += [(s, e)] if e - s <= QUOTE_MAX else _sub_split(text, s, e)
+    return [span for s, e in pieces for span in _hard_cap(text, s, e)]
 
 
 def _trim(text: str, s: int, e: int) -> tuple[int, int]:
@@ -357,6 +367,7 @@ def fragment(passage: Passage, focus: str = "") -> str:
 
 
 def make_citation(passage: Passage, claim_text: str) -> Citation:
+    """Citation to the passage span that best matches the claim text."""
     s, e = best_span(passage.text, claim_text)
     return Citation(
         doc_id=passage.doc_id,
@@ -368,63 +379,71 @@ def make_citation(passage: Passage, claim_text: str) -> Citation:
 
 
 # ───────────────────────────── gates ─────────────────────────────
-def check_claim(claim: Claim, corpus, as_of: str, company: Optional[str] = None) -> list[str]:
-    """Re-verify a claim with its ATTACHED citations; returns failure reasons ([] = supported)."""
-    reasons: list[str] = []
-    if not claim.citations:
-        return ["no_citation"]
-    quotes, pcos = [], set()
-    for c in claim.citations:
-        p = corpus.passage(c.passage_id)
-        if p is None:
-            reasons.append("dead_link")
-            continue
-        doc = corpus.doc(p.doc_id)
-        if c.doc_id != p.doc_id or doc is None:
-            reasons.append("dead_link")
-            continue
-        exact = doc.text[c.char_start : c.char_end] == c.quote and p.char_start <= c.char_start and c.char_end <= p.char_end
-        if not exact:
-            reasons.append("quote_not_exact")
-        ln = len(c.quote)
-        if ln > QUOTE_MAX or (ln < QUOTE_MIN and c.quote.strip() != p.text.strip()):
-            reasons.append("quote_length")
-        if p.date > as_of:
-            reasons.append("lookahead")
-        if company and p.company is not None and p.company != company:
-            reasons.append("cross_company")
-        if p.company is not None:
-            pcos.add(p.company)
-        quotes.append(c.quote)
-    if not quotes:
-        return sorted(set(reasons))
-    qtext = " ".join(quotes)
-    # entity gate
-    allowed = ({company} if company else set()) | pcos
+def _citation_problems(c, corpus, as_of: str, company: Optional[str]) -> tuple[list[str], Optional[Passage]]:
+    """Problems with one attached citation, and its passage when the link resolves."""
+    p = corpus.passage(c.passage_id)
+    doc = corpus.doc(p.doc_id) if p is not None else None
+    if p is None or doc is None or c.doc_id != p.doc_id:
+        return ["dead_link"], None
+    reasons = []
+    exact = doc.text[c.char_start : c.char_end] == c.quote and p.char_start <= c.char_start and c.char_end <= p.char_end
+    if not exact:
+        reasons.append("quote_not_exact")
+    ln = len(c.quote)
+    if ln > QUOTE_MAX or (ln < QUOTE_MIN and c.quote.strip() != p.text.strip()):
+        reasons.append("quote_length")
+    if p.date > as_of:
+        reasons.append("lookahead")
+    if company and p.company is not None and p.company != company:
+        reasons.append("cross_company")
+    return reasons, p
+
+
+def _content_problems(claim: Claim, qtext: str, allowed: set[str]) -> list[str]:
+    """Entity, number, date, lexical-support and direction gates of the claim text against its quotes."""
+    reasons = []
     if companies_in(claim.text) - allowed:
         reasons.append("entity_mismatch")
-    # numeric gate
     pool = [v for v, _ in extract_numbers(qtext)]
-    if any(not _num_match(v, d, pool) for v, d in extract_numbers(claim.text)):
+    claim_nums = extract_numbers(claim.text)
+    if any(not _num_match(v, d, pool) for v, d in claim_nums):
         reasons.append("number_not_in_quote")
     if extract_dates(claim.text) - extract_dates(qtext):
         reasons.append("date_not_in_quote")
-    # lexical support
-    ct, qt = content_tokens(claim.text), content_tokens(qtext)
     # Code-generated analytic statements (kind="inference") whose every number is copied from the
     # quotes may carry interpretive words; they need >= 0.3 lexical recall (E §5 gray zone) and
     # are labelled "Analyst inference" in the UI. Everything else needs >= 0.5.
-    nums_ok = bool(extract_numbers(claim.text)) and "number_not_in_quote" not in reasons
+    nums_ok = bool(claim_nums) and "number_not_in_quote" not in reasons
     thr = SUPPORT_MIN_INFERENCE if claim.kind == "inference" and nums_ok else SUPPORT_MIN
-    if ct:
-        if len(ct & qt) / len(ct) < thr:
-            reasons.append("low_support")
-    elif not extract_numbers(claim.text):
+    ct, qt = content_tokens(claim.text), content_tokens(qtext)
+    if ct and len(ct & qt) / len(ct) < thr:
+        reasons.append("low_support")
+    elif not ct and not claim_nums:
         reasons.append("empty_claim")
-    # direction guard
     cw, qw = set(_WORD.findall(norm(claim.text))), set(_WORD.findall(norm(qtext)))
     if (cw & UP and qw & DOWN and not qw & UP) or (cw & DOWN and qw & UP and not qw & DOWN):
         reasons.append("direction_mismatch")
+    return reasons
+
+
+def check_claim(claim: Claim, corpus, as_of: str, company: Optional[str] = None) -> list[str]:
+    """Re-verify a claim with its ATTACHED citations; returns failure reasons ([] = supported)."""
+    if not claim.citations:
+        return ["no_citation"]
+    reasons: list[str] = []
+    quotes: list[str] = []
+    pcos: set[str] = set()
+    for c in claim.citations:
+        problems, p = _citation_problems(c, corpus, as_of, company)
+        reasons += problems
+        if p is None:
+            continue
+        if p.company is not None:
+            pcos.add(p.company)
+        quotes.append(c.quote)
+    if quotes:
+        allowed = ({company} if company else set()) | pcos
+        reasons += _content_problems(claim, " ".join(quotes), allowed)
     return sorted(set(reasons))
 
 
@@ -441,6 +460,7 @@ def verify_claim_detailed(
     claim_id: Optional[str] = None,
     kind: Optional[ClaimKind] = None,
 ) -> tuple[Claim, list[str]]:
+    """Attach citations to a claim and re-verify it; returns the claim and its failure reasons."""
     text = (text or "").strip()[: QUOTE_MAX * 2]
     pids = list(dict.fromkeys(passage_ids or []))[:3]
     kind = kind or ("numeric" if extract_numbers(text) else "fact")
@@ -472,10 +492,12 @@ def verify_claim(
     claim_id: Optional[str] = None,
     kind: Optional[ClaimKind] = None,
 ) -> Claim:
+    """Attach citations to a claim and keep it only if every gate passes; otherwise None."""
     return verify_claim_detailed(text, passage_ids, corpus, as_of, company, claim_id, kind)[0]
 
 
 def render_insufficient(topic: str) -> str:
+    """The fixed sentence used when the dataset cannot support a statement."""
     return f"Insufficient evidence in the dataset to state: {topic}"
 
 

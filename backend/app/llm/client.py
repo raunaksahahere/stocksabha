@@ -51,6 +51,8 @@ def _strip_json(text: str) -> str:
 
 @dataclass
 class Provider:
+    """One model endpoint with its own circuit-breaker state."""
+
     name: Literal["local", "groq"]
     base_url: str
     api_key: str
@@ -60,6 +62,8 @@ class Provider:
 
 
 class LLMClient:
+    """JSON-only chat client with local and hosted providers, a disk cache and circuit breakers; never raises."""
+
     def __init__(
         self,
         cfg: Config | LLMCfg | None = None,
@@ -87,13 +91,16 @@ class LLMClient:
     # ------------------------------------------------------------------ admin
     @property
     def base_url(self) -> str:
+        """URL of the local model ('' when unset)."""
         return self.local.base_url
 
     @property
     def fail_streak(self) -> int:
+        """Consecutive failures of the local model."""
         return self.local.fail_streak
 
     def set_base_url(self, url: str) -> None:
+        """Point the local provider at a new URL and reset its breaker."""
         self.local.base_url = (url or "").rstrip("/")
         self.local.fail_streak, self.local.breaker_until = 0, 0.0
 
@@ -113,6 +120,7 @@ class LLMClient:
         return av[0].name if av else ""
 
     def new_run(self) -> None:
+        """Reset the per-run call counter."""
         self.calls_this_run = 0
 
     def breaker_open(self) -> bool:
@@ -120,6 +128,7 @@ class LLMClient:
         return bool(self._configured()) and not self._available()
 
     def status(self) -> Literal["live", "cached", "rule-based"]:
+        """'live' if a provider is reachable, 'cached' if replies are cached, else 'rule-based'."""
         if self._available():
             return "live"
         if self.cache_hits or (self.cache_dir.exists() and any(self.cache_dir.glob("*.json"))):
@@ -189,6 +198,7 @@ class LLMClient:
     def chat_json(
         self, system: str, user: str, schema: type[BaseModel], purpose: str, model: str | None = None
     ) -> Optional[BaseModel]:
+        """Ask for JSON matching `schema`; returns the parsed model or None on any failure."""
         try:
             return self._chat_json(system, user, schema, purpose, model)
         except Exception as e:  # never raise
@@ -259,6 +269,7 @@ _default: LLMClient | None = None
 
 
 def get_client(cfg: Config | None = None) -> LLMClient:
+    """The process-wide LLM client."""
     global _default
     if _default is None:
         _default = LLMClient(cfg or Config())

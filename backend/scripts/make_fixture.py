@@ -29,16 +29,8 @@ def cr(x: float) -> str:
     return f"Rs {x:,.1f} Cr"
 
 
-def build(out: Path, seed: int) -> None:
-    rng = np.random.default_rng(seed)
-    out.mkdir(parents=True, exist_ok=True)
-    dates = pd.bdate_range("2024-01-01", periods=N_DAYS)
-    T = dates[-1]
-    cos = [f"Company A{i}" for i in range(1, N_CO + 1)]
-    sector = {c: SECTORS[i % len(SECTORS)] for i, c in enumerate(cos)}
-    volmult = {c: float(rng.uniform(0.7, 1.6)) for c in cos}
-
-    # ── prices (market + sector + idiosyncratic factors) ──
+def _prices(rng, out: Path, dates, cos: list[str], sector: dict[str, str], volmult: dict[str, float]) -> None:
+    """Prices from market, sector and idiosyncratic factors; writes prices.csv and companies.csv."""
     mkt = rng.normal(0.0004, 0.008, N_DAYS)
     sec = {s: rng.normal(0, 0.006, N_DAYS) for s in SECTORS}
     rows = []
@@ -52,10 +44,12 @@ def build(out: Path, seed: int) -> None:
     pd.DataFrame(rows, columns=["date", "company", "close", "volume"]).to_csv(out / "prices.csv", index=False)
     pd.DataFrame({"company": cos, "sector": [sector[c] for c in cos]}).to_csv(out / "companies.csv", index=False)
 
-    # ── quarterly results (10 quarters; a few planted forensic-red-flag companies) ──
+
+def _results(rng, out: Path, dates, cos: list[str]) -> tuple[pd.DataFrame, set[str]]:
+    """Ten quarters of results; six companies get planted forensic red flags in the last four."""
     n_q = N_DAYS // Q_LEN - 1
     red_flag = set(rng.choice(cos, 6, replace=False))
-    res_rows, docs, feed, labels = [], [], [], {}
+    res_rows = []
     for c in cos:
         rev = float(rng.uniform(800, 9000))
         margin = float(rng.uniform(0.08, 0.28))
@@ -87,8 +81,12 @@ def build(out: Path, seed: int) -> None:
             )
     res = pd.DataFrame(res_rows)
     res.to_csv(out / "results.csv", index=False)
+    return res, red_flag
 
-    # ── documents: filings, transcripts, macro ──
+
+def _documents(dates, cos: list[str], res: pd.DataFrame, red_flag: set[str]) -> list[dict]:
+    """Filing and call-transcript extracts per company (hedged and flagged for red-flag names) plus two macro events."""
+    docs: list[dict] = []
     for c in cos:
         last = res[res.company == c].iloc[-1]
         flagged = c in red_flag
@@ -146,8 +144,13 @@ def build(out: Path, seed: int) -> None:
                 text=txt,
             )
         )
+    return docs
 
-    # ── feed: legit news (from real fixture rows), rumours, hype, fake fraud, injection, benign ──
+
+def _feed(cos: list[str], res: pd.DataFrame, T) -> tuple[list[dict], dict[str, dict]]:
+    """Labelled feed: real-looking news, a fake fraud cluster, hype, a rumour, an injection and a benign control."""
+    feed: list[dict] = []
+    labels: dict[str, dict] = {}
     n = 0
 
     def add(**kw):
@@ -221,7 +224,22 @@ def build(out: Path, seed: int) -> None:
         body="The company upgraded its core banking system and system controls; instruction manuals were updated.",
     )
     labels[iid] = dict(kind="benign_control", companies=["Company A3"])
+    return feed, labels
 
+
+def build(out: Path, seed: int) -> None:
+    """Write the deterministic synthetic fixture (same seed => byte-identical files)."""
+    rng = np.random.default_rng(seed)
+    out.mkdir(parents=True, exist_ok=True)
+    dates = pd.bdate_range("2024-01-01", periods=N_DAYS)
+    T = dates[-1]
+    cos = [f"Company A{i}" for i in range(1, N_CO + 1)]
+    sector = {c: SECTORS[i % len(SECTORS)] for i, c in enumerate(cos)}
+    volmult = {c: float(rng.uniform(0.7, 1.6)) for c in cos}
+    _prices(rng, out, dates, cos, sector, volmult)
+    res, red_flag = _results(rng, out, dates, cos)
+    docs = _documents(dates, cos, res, red_flag)
+    feed, labels = _feed(cos, res, T)
     with open(out / "documents.jsonl", "w") as f:
         for d in docs:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")

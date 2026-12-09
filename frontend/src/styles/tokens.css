@@ -1,0 +1,212 @@
+/* StockSabha — "assembly floor meets lab notebook".
+   White dot-grid paper, near-black ink, one lime signal colour; cobalt/mint/violet/amber
+   identify council seats. Geist for text, Geist Mono for labels and figures. Sharp corners. */
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f8f6;
+  --ink: #0a0e0c;
+  --muted: #5f6c64;
+  --accent: #1546c2;
+  --accent-soft: rgba(47, 111, 255, 0.1);
+  --border: #e1e8e3;
+  --border-strong: #c5d1ca;
+  --rule: #0a0e0c;
+  --ok: #0a7c5c;
+  --ok-bg: #e9fbf5;
+  --warn: #8f6200;
+  --warn-bg: #fff9e5;
+  --bad: #c2261a;
+  --bad-bg: #fdecea;
+  --info: #1546c2;
+  --mark: #e6f8a0;
+  --dot-off: #e1e8e3;
+  --dot: #a9b8ae;
+
+  --signal: #c6f135;
+  --signal-dark: #5e7a00;
+  --signal-light: #e6f8a0;
+  --signal-white: #f7fce4;
+  --cobalt: #2f6fff;
+  --cobalt-dark: #1546c2;
+  --cobalt-light: #cfe0ff;
+  --mint: #17d69e;
+  --mint-dark: #076449;
+  --mint-light: #bdf4e2;
+  --violet: #a45bff;
+  --violet-dark: #6a22c9;
+  --violet-light: #ead6ff;
+  --amber: #ffc81f;
+  --amber-dark: #7a5300;
+  --amber-light: #ffeaa6;
+  --grey-1: #eff3f0;
+  --grey-2: #e1e8e3;
+  --grey-3: #c5d1ca;
+  --grey-4: #9aa89f;
+
+  --f-display: "Geist", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --f-body: "Geist", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-hi: "Noto Sans Devanagari", "Geist", sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.75, 0, 0.1, 0.99);
+  --r: 3px;
+  --maxw: 1240px;
+  --paper: radial-gradient(circle at 1px 1px, var(--dot) 0.5px, transparent 0.85px) 0 0 / 10px 10px,
+    radial-gradient(circle at 1px 1px, var(--dot) 0.5px, transparent 0.85px) 5px 5px / 10px 10px, var(--bg);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0e0c;
+  --surface: #111714;
+  --surface-2: #161d19;
+  --ink: #eff3f0;
+  --muted: #9aa89f;
+  --accent: #8fb3ff;
+  --accent-soft: rgba(143, 179, 255, 0.14);
+  --border: #2b332e;
+  --border-strong: #4f5b54;
+  --rule: #eff3f0;
+  --ok: #17d69e;
+  --ok-bg: rgba(23, 214, 158, 0.12);
+  --warn: #ffc81f;
+  --warn-bg: rgba(255, 200, 31, 0.12);
+  --bad: #ff8a80;
+  --bad-bg: rgba(255, 138, 128, 0.12);
+  --info: #8fb3ff;
+  --mark: #3d4a0a;
+  --dot-off: #2b332e;
+  --dot: #2f3833;
+  --grey-1: #161d19;
+  --grey-2: #2b332e;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  font-weight: 700;
+  font-variation-settings: "opsz" 144;
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.05rem;
+}
+p {
+  margin: 0 0 0.75em;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+.muted {
+  color: var(--muted);
+}
+.mono {
+  font-family: var(--f-mono);
+}
+.tabnum {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--f-mono);
+}
+.t-ok {
+  color: var(--ok);
+}
+.t-warn {
+  color: var(--warn);
+}
+.t-bad {
+  color: var(--bad);
+}
+.t-info {
+  color: var(--info);
+}
+.pad {
+  padding: 0.6rem 1rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip:focus {
+  left: 0.5rem;
+}
+.lang-hi,
+[lang="hi"] {
+  font-family: var(--f-hi);
+}
+.lang-hi p,
+p[lang="hi"],
+.explain-text[lang="hi"] p {
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+

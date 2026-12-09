@@ -24,6 +24,7 @@ def _rolling_compound(r: np.ndarray, h: int) -> np.ndarray:
 
 
 def run_stress(p: Portfolio, corpus, cfg) -> dict[str, float]:
+    """Loss of the book under each stress scenario (market crash, rate shock, sector shock, liquidity)."""
     close, volume = panels(corpus)
     names_all = universe(corpus, close, min_obs=20)
     held = [x for x in p.positions if x.company in close.columns]

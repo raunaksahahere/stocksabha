@@ -72,6 +72,7 @@ def _average_linkage(D: np.ndarray, k: int) -> list[list[int]]:
 
 
 def infer_clusters(corpus, names: list[str] | None = None, as_of: str | None = None, window: int = 250) -> dict[str, str]:
+    """Return-correlation clusters standing in for sectors when the dataset has none."""
     close, _ = panels(corpus, as_of)
     names = names or universe(corpus, close, min_obs=20)
     if not names:
@@ -131,10 +132,12 @@ def sector_map(corpus, as_of: str | None = None) -> tuple[dict[str, str], bool]:
 
 
 def is_rate_sensitive(sector: str) -> bool:
+    """Whether a sector usually moves with interest rates."""
     return sector.strip().lower() in RATE_SENSITIVE
 
 
 def is_defensive(sector: str) -> bool:
+    """Whether a sector is usually defensive."""
     return sector.strip().lower() in DEFENSIVE
 
 
@@ -150,4 +153,5 @@ def high_beta_cluster(smap: dict[str, str], beta: dict[str, float]) -> str:
 
 
 def sector_frame(smap: dict[str, str]) -> pd.Series:
+    """The sector map as a Series."""
     return pd.Series(smap, name="sector")

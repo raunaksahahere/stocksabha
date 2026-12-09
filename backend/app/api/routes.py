@@ -27,6 +27,7 @@ _desk: Optional[Desk] = None
 
 
 def desk() -> Desk:
+    """The process-wide research desk, built and run on first use."""
     global _desk
     with _lock:
         if _desk is None:
@@ -117,11 +118,13 @@ def _bt(bt) -> dict:
 
 @router.get("/health")
 def health():
+    """Liveness check; also says whether the desk has finished its first run."""
     return {"ok": True, "desk_ready": _desk is not None}
 
 
 @router.get("/meta")
 def meta():
+    """Dataset, model and backtest summary for the header and About page."""
     d = desk()
     bt = d.state.backtest
     return {
@@ -153,6 +156,7 @@ def meta():
 
 @router.get("/companies")
 def companies():
+    """Every company with its name, sector and current forecast summary."""
     d = desk()
     known = set(d.corpus.companies())
     out = []
@@ -167,11 +171,13 @@ def companies():
 
 @router.get("/forecasts")
 def forecasts():
+    """All current forecast records."""
     return [r.model_dump() for r in desk().state.records.values()]
 
 
 @router.get("/company/{company}")
 def company(company: str):
+    """One company's forecast with its evidence, debate, forensics and screened feed items."""
     d = desk()
     if company not in d.state.records:
         raise HTTPException(404, "unknown company code")
@@ -199,6 +205,7 @@ def _sector(d: Desk, company: str) -> str:
 
 @router.get("/passage/{passage_id:path}")
 def passage(passage_id: str):
+    """A source passage with its surrounding document context, for the citation drawer."""
     d = desk()
     p = d.corpus.passage(passage_id)
     if p is None:
@@ -218,6 +225,7 @@ def passage(passage_id: str):
 
 @router.get("/doc/{doc_id}")
 def document(doc_id: str):
+    """A full source document."""
     doc = desk().corpus.doc(doc_id)
     if doc is None:
         raise HTTPException(404, "unknown document")
@@ -226,6 +234,7 @@ def document(doc_id: str):
 
 @router.get("/flagged")
 def flagged():
+    """Every feed verdict with its item, and the manipulation ledger summary."""
     d = desk()
     items = {i.item_id: i for i in d.items}
     return {
@@ -238,6 +247,7 @@ def flagged():
 
 @router.get("/portfolio")
 def portfolio():
+    """The current paper portfolio."""
     return desk().state.portfolio.model_dump()
 
 
@@ -246,6 +256,7 @@ MAX_JUDGE_ITEMS = 300
 
 @router.post("/feed")
 def add_feed_item(body: NewFeedItem):
+    """Screen a judge-submitted item, re-run the desk and report what changed."""
     d = desk()
     if body.company and body.company not in set(d.corpus.companies()):
         raise HTTPException(422, "unknown company code")
@@ -258,16 +269,19 @@ def add_feed_item(body: NewFeedItem):
 
 @router.get("/presets")
 def presets():
+    """The demo shock items offered in the Judge console."""
     return _presets()
 
 
 @router.post("/shock/preset/{name}")
 def preset(name: Literal["rate_hike", "fake_fraud", "poisoned_doc"]):
+    """Submit one of the demo shock items."""
     return add_feed_item(NewFeedItem(**_presets()[name]))
 
 
 @router.post("/rerun")
 def rerun():
+    """Re-run the whole desk, using the LLM if one is reachable."""
     d = desk()
     with _lock:
         d.run_all(use_llm=True, with_backtest=False)
@@ -276,6 +290,7 @@ def rerun():
 
 @router.get("/explain/{company}")
 def explain(company: str, lang: Literal["en", "hi"] = "en"):
+    """Plain-language explanation of one company's forecast in English or Hindi."""
     d = desk()
     if company not in d.state.records:
         raise HTTPException(404, "unknown company code")
@@ -283,11 +298,14 @@ def explain(company: str, lang: Literal["en", "hi"] = "en"):
 
 
 class LLMUpdate(BaseModel):
+    """Request body for switching the local model URL."""
+
     base_url: str = Field(..., max_length=300, pattern=r"^https?://[^\s]+$")
 
 
 @router.post("/admin/llm")
 def admin_llm(body: LLMUpdate, x_admin_key: str = Header(default="")):
+    """Switch the local model URL without a redeploy; requires the admin key."""
     key = os.getenv("ADMIN_KEY", "")
     if not key or not hmac.compare_digest(x_admin_key.encode(), key.encode()):
         raise HTTPException(401, "bad admin key")
@@ -298,11 +316,13 @@ def admin_llm(body: LLMUpdate, x_admin_key: str = Header(default="")):
 # ───────────────────────────── the StockSabha council ─────────────────────────────
 @router.get("/sabha/members")
 def sabha_members():
+    """The nine seats of the Sabha and their roles."""
     return [m.model_dump() for m in ROSTER]
 
 
 @router.get("/sabha/{company}")
 def sabha_session(company: str):
+    """One company's Sabha session, streamed as NDJSON events seat by seat."""
     d = desk()
     s = d.state.sessions.get(company)
     if s is None:

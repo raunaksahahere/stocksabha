@@ -43,6 +43,7 @@ _CRASH = re.compile(r"\b(market|index|nifty|sensex)\b.{0,40}\b(crash\w*|fell|plu
 
 
 def detect_shock(item: FeedItem, verdict: ItemVerdict, text: str, passage_ids: list[str]) -> Optional[ShockEvent]:
+    """A ShockEvent from a verified item that describes a rate move, crash or sector event, if any."""
     if verdict.status != "verified":
         return None
     kind: Optional[ShockKind] = None
@@ -68,6 +69,8 @@ def detect_shock(item: FeedItem, verdict: ItemVerdict, text: str, passage_ids: l
 
 @dataclass
 class DeskState:
+    """Everything one desk run produced: verdicts, evidence, forecasts, sessions, portfolio and timings."""
+
     run_id: str = ""
     verdicts: dict[str, ItemVerdict] = field(default_factory=dict)
     evidence: dict[str, list[Evidence]] = field(default_factory=dict)
@@ -83,6 +86,8 @@ class DeskState:
 
 
 class Desk:
+    """The research desk: guard, analysts, forecaster, Sabha and portfolio over one corpus."""
+
     def __init__(self, cfg: Config | None = None, corpus: Corpus | None = None):
         from app.forecast import price_passages
         from app.guard.ledger import Ledger
@@ -133,6 +138,7 @@ class Desk:
         return str(r.get("sector", "") or ""), str(r.get("name", "") or "")
 
     def sabha(self, c: str, claims: list, caveats: list, excluded: list[str]):
+        """Convene the Sabha for one company and return its session."""
         from app.agents.analysts import events, macro
         from app.forecast.engine import final_probability
         from app.sabha.session import Sabha
@@ -186,6 +192,7 @@ class Desk:
         return self.sabha(c, claims, [x for x in debate.risk if x.status != "supported"], excluded)
 
     def dataset_info(self) -> dict:
+        """Dataset provenance from SOURCE.json plus corpus counts."""
         import json as _json
 
         src = self.cfg.data_dir / "SOURCE.json"
@@ -250,6 +257,7 @@ class Desk:
 
     # ───────────── public API ─────────────
     def run_all(self, use_llm: bool = True, with_backtest: bool = True) -> DeskState:
+        """Screen the feed, forecast every company, convene the Sabha and rebuild the portfolio."""
         from app.forecast.engine import compute_base
         from app.forecast.forensics import analyse
 
@@ -357,6 +365,7 @@ class Desk:
         return f"The item was accepted ({v.status}; {v.reason}). Forecasts updated: {moves}{more}."
 
     def explain(self, company: str, lang: Lang = "en") -> str:
+        """Plain-language explanation of one company's forecast."""
         from app.agents.explainer import explain
 
         return explain(self.state.records[company], lang, self.llm)

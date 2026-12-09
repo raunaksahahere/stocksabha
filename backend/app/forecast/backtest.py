@@ -33,6 +33,8 @@ REL_EDGES = [0.0, 0.44, 0.48, 0.52, 0.56, 1.0]
 
 
 class ReliabilityBin(BaseModel):
+    """One bin of the reliability diagram: forecast range, count, mean forecast and observed frequency."""
+
     lo: float
     hi: float
     n: int
@@ -41,6 +43,8 @@ class ReliabilityBin(BaseModel):
 
 
 class BacktestReport(BaseModel):
+    """Walk-forward backtest results: Brier scores, information coefficient, reliability and caveats."""
+
     as_of: str
     horizon_days: int
     n_origins: int = 0
@@ -64,12 +68,14 @@ class BacktestReport(BaseModel):
 
 
 def brier(p, y) -> float:
+    """Mean squared error of probabilities against 0/1 outcomes."""
     p = np.asarray(p, dtype=float)
     y = np.asarray(y, dtype=float)
     return float(np.mean((p - y) ** 2))
 
 
 def logit(p):
+    """Log-odds of a probability (scalar or array)."""
     if np.ndim(p) == 0:
         return float(np.log(p / (1 - p)))
     p = np.asarray(p, dtype=float)
@@ -77,10 +83,12 @@ def logit(p):
 
 
 def sigmoid(x):
+    """Inverse of logit."""
     return 1.0 / (1.0 + np.exp(-x))
 
 
 def shrunk_base_rate(y) -> tuple[float, float]:
+    """Observed base rate and a version shrunk halfway to 50%, clipped to a narrow band."""
     b_hat = float(np.mean(y)) if len(y) else 0.5
     b = float(np.clip(0.5 + 0.5 * (b_hat - 0.5), 0.45, 0.52))
     return b_hat, b
@@ -135,42 +143,97 @@ def _predict(S, b, c, lam, cfg: Config):
     return np.clip(sigmoid(z), cfg.forecast.prob_floor, cfg.forecast.prob_cap)
 
 
-def _compute(corpus, cfg: Config) -> BacktestReport:
-    P = get_panels(corpus, cfg)
-    H = cfg.forecast.horizon_days
-    lam = cfg.forecast.lam
-    rep = BacktestReport(
-        as_of=corpus.as_of, horizon_days=H, lam_used=lam, synthetic=bool(getattr(corpus.raw, "synthetic", False))
-    )
-    n_dates = len(P.px)
-    last_label = n_dates - 1 - H
-    origins = []
-    t0 = last_label
+def _origins(n_dates: int, H: int) -> list[int]:
+    """Non-overlapping forecast origins, stepping back H days from the last labelled date."""
+    out, t0 = [], n_dates - 1 - H
     while t0 >= MIN_HIST:
-        origins.append(t0)
+        out.append(t0)
         t0 -= H
-    origins = origins[::-1]
+    return out[::-1]
+
+
+def _walk_forward(P, origins: list[int], H: int, lam: float, cfg: Config) -> list[pd.DataFrame]:
+    """Predictions at each origin from a calibration fitted only on data that ended before it (purged)."""
     preds = []
     for t0 in origins:
         upto = t0 - H - PURGE_EXTRA
         if upto < MIN_HIST:
             continue
         _b_hat, b, c, ntr = fit_calibration(P, upto)
-        if ntr < MIN_TRAIN_ROWS:
-            continue
         te = long_rows(P, [t0])
-        if len(te) < MIN_CS_TEST:
+        if ntr < MIN_TRAIN_ROWS or len(te) < MIN_CS_TEST:
             continue
-        te = te.assign(b=b, c=c, p=_predict(te["S"], b, c, lam, cfg), origin=P.px.index[t0])
-        preds.append(te)
-    caveats = [
+        preds.append(te.assign(b=b, c=c, p=_predict(te["S"], b, c, lam, cfg), origin=P.px.index[t0]))
+    return preds
+
+
+def _caveats(synthetic: bool) -> list[str]:
+    return [
         "Synthetic development fixture: these numbers say nothing about real markets."
-        if rep.synthetic
+        if synthetic
         else "Real public price history (about 4 years, 53 large caps): a small sample, so treat every number as noisy.",
         "The sealed evaluation window will differ from this in-sample history.",
         "Brier standard error is about 0.01 at this sample size, larger than any plausible edge (0.001-0.004).",
         "Text tilts from news/filings are NOT backtested (no time-stamped text history); they are capped at +/-0.20 logit.",
     ]
+
+
+def _information_coefficients(rep: BacktestReport, R: pd.DataFrame) -> None:
+    """Rank IC of signal vs forward return per origin, with its mean and t-stat."""
+    ics = {}
+    for o, g in R.groupby("origin"):
+        if g["S"].std() > 0 and g["fwd"].std() > 0:
+            ics[str(o)] = float(g["S"].rank().corr(g["fwd"].rank()))
+    rep.ic_by_origin = ics
+    if len(ics) >= 2:
+        v = np.array(list(ics.values()))
+        rep.ic_mean = float(v.mean())
+        sd = float(v.std(ddof=1))
+        rep.ic_t = float(rep.ic_mean / (sd / np.sqrt(len(v)))) if sd > 0 else 0.0
+
+
+def _reliability(R: pd.DataFrame) -> list[ReliabilityBin]:
+    bins = []
+    for lo, hi in itertools.pairwise(REL_EDGES):
+        g = R[(R["p"] >= lo) & (R["p"] < hi)]
+        mean_p = float(g["p"].mean()) if len(g) else None
+        freq = float(g["y"].mean()) if len(g) else None
+        bins.append(ReliabilityBin(lo=lo, hi=hi, n=len(g), mean_p=mean_p, freq=freq))
+    return bins
+
+
+def _bootstrap_ci90(R: pd.DataFrame, seed: int) -> list[float] | None:
+    """Date-block bootstrap of the Brier difference (model - constant base rate)."""
+    rng = np.random.default_rng(seed)
+    per = R.assign(dm=(R["p"] - R["y"]) ** 2, dc=(R["b"] - R["y"]) ** 2).groupby("origin")[["dm", "dc"]].agg(["sum", "count"])
+    sm, sc, cnt = per[("dm", "sum")].values, per[("dc", "sum")].values, per[("dm", "count")].values
+    if len(cnt) < 3:
+        return None
+    diffs = []
+    for _ in range(1000):
+        k = rng.integers(0, len(cnt), len(cnt))
+        diffs.append((sm[k].sum() - sc[k].sum()) / cnt[k].sum())
+    return [float(np.percentile(diffs, 5)), float(np.percentile(diffs, 95))]
+
+
+def _recommended_lam(rep: BacktestReport) -> float:
+    """0.5 by default; 0.3 if the IC t-stat is below 1; 0 if the model does not beat the constant base rate."""
+    if rep.brier_model is not None and rep.brier_const is not None and rep.brier_model >= rep.brier_const:
+        return 0.0
+    return 0.3 if rep.ic_t is None or rep.ic_t < 1 else 0.5
+
+
+def _compute(corpus, cfg: Config) -> BacktestReport:
+    """Purged walk-forward backtest of the calibrated signal against the constant base rate."""
+    P = get_panels(corpus, cfg)
+    H = cfg.forecast.horizon_days
+    lam = cfg.forecast.lam
+    rep = BacktestReport(
+        as_of=corpus.as_of, horizon_days=H, lam_used=lam, synthetic=bool(getattr(corpus.raw, "synthetic", False))
+    )
+    last_label = len(P.px) - 1 - H
+    preds = _walk_forward(P, _origins(len(P.px), H), H, lam, cfg)
+    caveats = _caveats(rep.synthetic)
     if not preds:
         rep.caveats = caveats + ["Not enough history for a walk-forward backtest; signal weight set to 0."]
         rep.lam_recommended = 0.0
@@ -184,48 +247,12 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
     rep.brier_const = brier(R["b"], R["y"])
     rep.bss_vs_coin = 1 - rep.brier_model / 0.25
     rep.base_rate_hat = float(R["y"].mean())
-
-    ics = {}
-    for o, g in R.groupby("origin"):
-        if g["S"].std() > 0 and g["fwd"].std() > 0:
-            ics[str(o)] = float(g["S"].rank().corr(g["fwd"].rank()))
-    rep.ic_by_origin = ics
-    if len(ics) >= 2:
-        v = np.array(list(ics.values()))
-        rep.ic_mean = float(v.mean())
-        sd = float(v.std(ddof=1))
-        rep.ic_t = float(rep.ic_mean / (sd / np.sqrt(len(v)))) if sd > 0 else 0.0
-
-    bins = []
-    for lo, hi in itertools.pairwise(REL_EDGES):
-        g = R[(R["p"] >= lo) & (R["p"] < hi)]
-        bins.append(
-            ReliabilityBin(
-                lo=lo,
-                hi=hi,
-                n=len(g),
-                mean_p=float(g["p"].mean()) if len(g) else None,
-                freq=float(g["y"].mean()) if len(g) else None,
-            )
-        )
-    rep.reliability = bins
-
-    # date-block bootstrap of the Brier difference (model - constant-b)
-    rng = np.random.default_rng(cfg.seed)
-    per = R.assign(dm=(R["p"] - R["y"]) ** 2, dc=(R["b"] - R["y"]) ** 2).groupby("origin")[["dm", "dc"]].agg(["sum", "count"])
-    sm, sc, cnt = per[("dm", "sum")].values, per[("dc", "sum")].values, per[("dm", "count")].values
-    if len(cnt) >= 3:
-        diffs = []
-        for _ in range(1000):
-            k = rng.integers(0, len(cnt), len(cnt))
-            diffs.append((sm[k].sum() - sc[k].sum()) / cnt[k].sum())
-        rep.brier_diff_ci90 = [float(np.percentile(diffs, 5)), float(np.percentile(diffs, 95))]
-
-    lam_rec = 0.5
-    if rep.ic_t is None or rep.ic_t < 1:
-        lam_rec = 0.3
-    if rep.brier_model >= rep.brier_const:
-        lam_rec = 0.0
+    _information_coefficients(rep, R)
+    rep.reliability = _reliability(R)
+    ci = _bootstrap_ci90(R, cfg.seed)
+    if ci is not None:
+        rep.brier_diff_ci90 = ci
+    lam_rec = _recommended_lam(rep)
     rep.lam_recommended = lam_rec
     rep.brier_model_at_recommended = (
         brier(_predict(R["S"], R["b"], R["c"], lam_rec, cfg), R["y"]) if lam_rec != lam else rep.brier_model
@@ -241,6 +268,7 @@ _CACHE: dict[str, BacktestReport] = {}
 
 
 def run_backtest(corpus, cfg: Config) -> BacktestReport:
+    """Backtest for the current corpus, cached by data fingerprint."""
     P = get_panels(corpus, cfg)
     if P.fingerprint not in _CACHE:
         if len(_CACHE) > 8:
@@ -254,6 +282,7 @@ def _f(x, nd=4):
 
 
 def to_markdown(r: BacktestReport) -> str:
+    """The backtest report as Markdown for outputs/calibration_backtest.md."""
     lines = [
         f"### Walk-forward backtest (as of {r.as_of}, horizon {r.horizon_days} trading days)",
         "",

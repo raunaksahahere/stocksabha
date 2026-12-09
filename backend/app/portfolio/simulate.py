@@ -10,9 +10,11 @@ Honest caveats are returned with the numbers: in-sample window, few 4-week perio
 from __future__ import annotations
 
 import copy
+from dataclasses import dataclass, field
 
 import numpy as np
 
+from app.core.schemas import Portfolio
 from app.portfolio import metrics as M
 from app.portfolio._data import panels, returns, universe
 from app.portfolio.construct import build_portfolio
@@ -47,9 +49,108 @@ def _stats(r: np.ndarray, rf: float) -> dict[str, float]:
     }
 
 
+@dataclass
+class _Book:
+    """Running state of the strategy and its equal-weight benchmark (holdings in NAV units)."""
+
+    h: np.ndarray
+    hb: np.ndarray
+    cash: float = 1.0
+    peak: float = 1.0
+    n_reb: int = 0
+    breaker_events: int = 0
+    prev: Portfolio | None = None
+    strat_r: list[float] = field(default_factory=list)
+    bench_r: list[float] = field(default_factory=list)
+    bcash_r: list[float] = field(default_factory=list)
+    turnovers: list[float] = field(default_factory=list)
+    curve: list[dict] = field(default_factory=list)
+
+
+def _drifted_prev(b: _Book, col_ix: dict[str, int], nav: float) -> Portfolio | None:
+    """Previous portfolio with drifted weights, so the turnover cap is measured against what is actually held."""
+    if b.prev is None:
+        return None
+    prev = b.prev.model_copy(deep=True)
+    for x in prev.positions:
+        x.weight = float(b.h[col_ix[x.company]] / nav)
+    prev.cash_weight = float(b.cash / nav)
+    return prev
+
+
+def _rebalance(b: _Book, view, close, d, probs, cfg, cols: list[str], col_ix: dict[str, int], cost: float) -> None:
+    """Trade the strategy to its new target and the benchmark to equal weight, both paying the same costs."""
+    nav = b.h.sum() + b.cash
+    port = build_portfolio(probs, view, cfg, prev=_drifted_prev(b, col_ix, nav), drawdown=nav / b.peak - 1.0, with_stress=False)
+    if port.constraints.get("turnover_exempt", 0.0) > 0:
+        b.breaker_events += 1
+    w = np.zeros(len(cols))
+    for x in port.positions:
+        w[col_ix[x.company]] = x.weight
+    new_h = w * nav
+    traded = np.abs(new_h - b.h).sum()
+    b.turnovers.append(0.5 * traded / nav)
+    b.h = new_h
+    b.cash = nav - b.h.sum() - cost * traded
+    names = universe(view, close.loc[:d])
+    wb = np.zeros(len(cols))
+    wb[[col_ix[c] for c in names]] = 1.0 / max(len(names), 1)
+    navb = b.hb.sum() if b.n_reb else 1.0
+    tb = np.abs(wb * navb - b.hb).sum()
+    b.hb = wb * navb * (1 - cost * tb / max(navb, 1e-12))
+    b.n_reb += 1
+    b.prev = port
+
+
+def _hold(b: _Book, Rm: np.ndarray, dates: list, start: int, stop: int, rf_d: float) -> None:
+    """Let both books drift with daily returns until the next rebalance; cash earns the risk-free rate."""
+    for k in range(start, stop):
+        r = Rm[k]
+        nav0, navb0 = b.h.sum() + b.cash, b.hb.sum()
+        b.h = b.h * (1 + r)
+        b.cash = b.cash * (1 + rf_d)
+        nav1 = b.h.sum() + b.cash
+        b.hb = b.hb * (1 + r)
+        b.strat_r.append(nav1 / nav0 - 1)
+        b.bench_r.append(b.hb.sum() / navb0 - 1)
+        b.bcash_r.append(0.9 * b.bench_r[-1] + 0.1 * rf_d)
+        b.peak = max(b.peak, nav1)
+        b.curve.append({"date": dates[k + 1], "strategy": float(nav1), "benchmark": float(np.prod(1 + np.array(b.bench_r)))})
+
+
+def _summary(b: _Book, dates: list, t0: int, step: int, rf: float, cost_bps: float, source: str) -> dict:
+    sr, br, bc = np.array(b.strat_r), np.array(b.bench_r), np.array(b.bcash_r)
+    act = sr - br
+    te = float(act.std(ddof=1) * np.sqrt(M.TD)) if act.size > 1 else 0.0
+    return {
+        "start": dates[t0],
+        "end": dates[-1],
+        "n_days": int(sr.size),
+        "n_rebalances": b.n_reb,
+        "rebalance_every_days": step,
+        "rf": rf,
+        "cost_bps": cost_bps,
+        "strategy": _stats(sr, rf) | {"avg_turnover": float(np.mean(b.turnovers)) if b.turnovers else 0.0},
+        "benchmark_equal_weight": _stats(br, rf),
+        "benchmark_ew_10pct_cash": _stats(bc, rf),
+        "tracking_error_ann": te,
+        "information_ratio": float(act.mean() * M.TD / te) if te > 0 else 0.0,
+        "breaker_events": b.breaker_events,
+        "prob_source": source,
+        "curve": b.curve,
+        "caveats": [
+            "Paper simulation on pre-T history only; not a forecast of future returns.",
+            f"Only {b.n_reb} four-week periods: Sharpe and drawdown estimates have wide error bars.",
+            "The probability proxy is deliberately weak and shrunk; the benchmark is equal weight (no index weights provided).",
+            f"Transaction cost assumed {cost_bps:.0f} bps of traded value; cash earns rf={rf:.1%} a year (assumed).",
+        ],
+    }
+
+
 def walk_forward(
     corpus, cfg, prob_fn=None, rf: float | None = None, step: int = STEP, cost_bps: float = COST_BPS, t0: int | None = None
 ) -> dict:
+    """Rebalance every `step` days on pre-T history only and compare with an equal-weight benchmark."""
     rf = cfg.portfolio.risk_free if rf is None else rf
     source = "custom" if prob_fn is not None else "momentum proxy"
     prob_fn = prob_fn or (lambda view: momentum_probs(view, cfg))
@@ -60,91 +161,13 @@ def walk_forward(
         t0 = 250 if 250 + 3 * step <= T else max(70, T // 3)
     if t0 + step + 1 > T:
         return {"error": "not enough pre-T history for a walk-forward simulation", "n_days": T}
-    R = returns(close).fillna(0.0)  # row k = return from dates[k] to dates[k+1]
+    Rm = returns(close).fillna(0.0).to_numpy()  # row k = return from dates[k] to dates[k+1]
     cols = list(close.columns)
     col_ix = {c: i for i, c in enumerate(cols)}
-    Rm = R.to_numpy()
-    rf_d = rf / M.TD
-    cost = cost_bps / 1e4
-
-    h = np.zeros(len(cols))  # strategy holdings (NAV units)
-    cash = 1.0
-    hb = np.zeros(len(cols))  # equal-weight benchmark holdings
-    peak = 1.0
-    prev = None
-    strat_r, bench_r, bcash_r, curve = [], [], [], []
-    turnovers, breaker_events, n_reb = [], 0, 0
-
+    b = _Book(h=np.zeros(len(cols)), hb=np.zeros(len(cols)))
     for t in range(t0, T - 1, step):
-        d = dates[t]
         view = copy.copy(corpus)
-        view.as_of = d
-        nav = h.sum() + cash
-        dd = nav / peak - 1.0
-        probs = prob_fn(view)
-        # prev with drifted weights so the turnover cap is measured against what is actually held
-        if prev is not None:
-            prev = prev.model_copy(deep=True)
-            for x in prev.positions:
-                x.weight = float(h[col_ix[x.company]] / nav)
-            prev.cash_weight = float(cash / nav)
-        port = build_portfolio(probs, view, cfg, prev=prev, drawdown=dd, with_stress=False)
-        if port.constraints.get("turnover_exempt", 0.0) > 0:
-            breaker_events += 1
-        w = np.zeros(len(cols))
-        for x in port.positions:
-            w[col_ix[x.company]] = x.weight
-        new_h = w * nav
-        traded = np.abs(new_h - h).sum()
-        turnovers.append(0.5 * traded / nav)
-        h = new_h
-        cash = nav - h.sum() - cost * traded
-        # benchmark: equal weight over the same universe, fully invested, same costs
-        names = universe(view, close.loc[:d])
-        wb = np.zeros(len(cols))
-        wb[[col_ix[c] for c in names]] = 1.0 / max(len(names), 1)
-        navb = hb.sum() if n_reb else 1.0
-        tb = np.abs(wb * navb - hb).sum()
-        hb = wb * navb * (1 - cost * tb / max(navb, 1e-12))
-        n_reb += 1
-        prev = port
-        for k in range(t, min(t + step, T - 1)):
-            r = Rm[k]
-            nav0, navb0 = h.sum() + cash, hb.sum()
-            h = h * (1 + r)
-            cash = cash * (1 + rf_d)
-            nav1 = h.sum() + cash
-            hb = hb * (1 + r)
-            navb1 = hb.sum()
-            strat_r.append(nav1 / nav0 - 1)
-            bench_r.append(navb1 / navb0 - 1)
-            bcash_r.append(0.9 * bench_r[-1] + 0.1 * rf_d)
-            peak = max(peak, nav1)
-            curve.append({"date": dates[k + 1], "strategy": float(nav1), "benchmark": float(np.prod(1 + np.array(bench_r)))})
-
-    sr, br, bc = np.array(strat_r), np.array(bench_r), np.array(bcash_r)
-    act = sr - br
-    te = float(act.std(ddof=1) * np.sqrt(M.TD)) if act.size > 1 else 0.0
-    return {
-        "start": dates[t0],
-        "end": dates[-1],
-        "n_days": int(sr.size),
-        "n_rebalances": n_reb,
-        "rebalance_every_days": step,
-        "rf": rf,
-        "cost_bps": cost_bps,
-        "strategy": _stats(sr, rf) | {"avg_turnover": float(np.mean(turnovers)) if turnovers else 0.0},
-        "benchmark_equal_weight": _stats(br, rf),
-        "benchmark_ew_10pct_cash": _stats(bc, rf),
-        "tracking_error_ann": te,
-        "information_ratio": float(act.mean() * M.TD / te) if te > 0 else 0.0,
-        "breaker_events": breaker_events,
-        "prob_source": source,
-        "curve": curve,
-        "caveats": [
-            "Paper simulation on pre-T history only; not a forecast of future returns.",
-            f"Only {n_reb} four-week periods: Sharpe and drawdown estimates have wide error bars.",
-            "The probability proxy is deliberately weak and shrunk; the benchmark is equal weight (no index weights provided).",
-            f"Transaction cost assumed {cost_bps:.0f} bps of traded value; cash earns rf={rf:.1%} a year (assumed).",
-        ],
-    }
+        view.as_of = dates[t]
+        _rebalance(b, view, close, dates[t], prob_fn(view), cfg, cols, col_ix, cost_bps / 1e4)
+        _hold(b, Rm, dates, t, min(t + step, T - 1), rf / M.TD)
+    return _summary(b, dates, t0, step, rf, cost_bps, source)

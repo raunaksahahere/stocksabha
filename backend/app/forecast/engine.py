@@ -31,48 +31,58 @@ _NOTE_RULES = {
 }
 
 
+def _strength(contrib: float, good: str = "strong", bad: str = "weak") -> str:
+    return good if contrib > 0 else bad
+
+
+def _d52_note(v: float, lean: str) -> str:
+    if v < 0:
+        return f"The stock is {fmt_pct(-v)} below its 52-week high, which {lean}."
+    return f"The stock is at its 52-week high, which {lean}."
+
+
+# feature -> (sign of its effect on the forecast, sentence builder(value, contribution, lean))
+_NOTE_TEXT = {
+    "mom3": (1, lambda v, c, lean: f"3-month return excluding the last week was {fmt_pct(v)}, which {lean} (momentum)."),
+    "rev1w": (1, lambda v, c, lean: f"5-day return was {fmt_pct(-v)}; short-term reversal {lean}."),
+    "vol60": (
+        -1,
+        lambda v, c, lean: (
+            f"60-day volatility of {fmt_pct(v)} annualised is {_strength(c, 'low', 'high')} versus peers, which {lean}."
+        ),
+    ),
+    "d52": (1, lambda v, c, lean: _d52_note(v, lean)),
+    "eg": (
+        1,
+        lambda v, c, lean: (
+            f"Latest published PAT growth versus a year earlier is {_strength(c)} relative to peers, which {lean}."
+        ),
+    ),
+    "cfo_pat": (
+        1,
+        lambda v, c, lean: f"Cash conversion (operating cash flow versus PAT) is {_strength(c)} relative to peers, which {lean}.",
+    ),
+}
+
+
 def _notes(f: dict[str, float]) -> list[str]:
     """Plain-language drivers, strongest first. Price numbers use the same formatting as the
     derived price-summary passage so they can be cited from it."""
     items = []
-    for k, sign in (("mom3", 1), ("rev1w", 1), ("vol60", -1), ("d52", 1), ("eg", 1), ("cfo_pat", 1)):
-        z = f.get("z_" + k)
-        if z is None:
+    for k, (sign, text) in _NOTE_TEXT.items():
+        z, v = f.get("z_" + k), f.get(k)
+        if z is None or v is None or abs(sign * z) < 0.5:
             continue
         contrib = sign * z
-        if abs(contrib) < 0.5:
-            continue
         lean = "supports outperformance" if contrib > 0 else "weighs against outperformance"
-        v = f.get(k)
-        if v is None:
-            continue
-        if k == "mom3":
-            txt = f"3-month return excluding the last week was {fmt_pct(v)}, which {lean} (momentum)."
-        elif k == "rev1w":
-            txt = f"5-day return was {fmt_pct(-v)}; short-term reversal {lean}."
-        elif k == "vol60":
-            txt = (
-                f"60-day volatility of {fmt_pct(v)} annualised is {'low' if contrib > 0 else 'high'} versus peers, which {lean}."
-            )
-        elif k == "d52":
-            txt = (
-                f"The stock is {fmt_pct(-v)} below its 52-week high, which {lean}."
-                if v < 0
-                else f"The stock is at its 52-week high, which {lean}."
-            )
-        elif k == "eg":
-            txt = f"Latest published PAT growth versus a year earlier is {'strong' if contrib > 0 else 'weak'} relative to peers, which {lean}."
-        else:
-            txt = f"Cash conversion (operating cash flow versus PAT) is {'strong' if contrib > 0 else 'weak'} relative to peers, which {lean}."
-        items.append((abs(contrib), txt))
+        items.append((abs(contrib), text(v, contrib, lean)))
     items.sort(key=lambda t: -t[0])
     notes = [t for _, t in items[:4]]
-    if not notes:
-        notes = ["No price or results feature is far from the peer average; the forecast stays near the base rate."]
-    return notes
+    return notes or ["No price or results feature is far from the peer average; the forecast stays near the base rate."]
 
 
 def compute_base(corpus, cfg: Config) -> dict[str, BaseForecast]:
+    """Base forecast for every company from price and results features, weighted by the backtest."""
     P = get_panels(corpus, cfg)
     bt = run_backtest(corpus, cfg)
     lam = float(bt.lam_recommended)
@@ -114,6 +124,7 @@ def compute_base(corpus, cfg: Config) -> dict[str, BaseForecast]:
 
 
 def final_probability(base: BaseForecast, tilt_logit: float, cfg: Config) -> float:
+    """Base probability plus a capped text tilt, clipped to the forecast band."""
     lam = float(base.features.get("lam", cfg.forecast.lam))
     cap = cfg.forecast.text_tilt_cap_logit
     tilt = float(np.clip(tilt_logit if np.isfinite(tilt_logit) else 0.0, -cap, cap))

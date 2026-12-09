@@ -34,12 +34,17 @@ function Typewriter({ text, onDone, instant: instantProp }: { text: string; onDo
   const instant = instantProp || reducedMotion();
   const [n, setN] = useState(instant ? text.length : 0);
   const done = useRef(false);
+  const onDoneRef = useRef(onDone);
   useEffect(() => {
+    onDoneRef.current = onDone;
+  });
+  useEffect(() => {
+    const finish = () => onDoneRef.current?.();
     if (instant) {
       setN(text.length);
       if (!done.current) {
         done.current = true;
-        onDone?.();
+        finish();
       }
       return;
     }
@@ -51,14 +56,13 @@ function Typewriter({ text, onDone, instant: instantProp }: { text: string; onDo
           clearInterval(t);
           if (!done.current) {
             done.current = true;
-            setTimeout(() => onDone?.(), 420);
+            setTimeout(finish, 420);
           }
         }
         return next;
       });
     }, 16);
     return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, instant]);
   return (
     <>

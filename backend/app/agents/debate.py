@@ -24,6 +24,8 @@ Magnitude = Literal["low", "medium"]
 
 
 class DebateResult(BaseModel):
+    """Bull, bear and risk claims for one company and the judge's stance on them."""
+
     company: str
     bull: list[Claim] = Field(default_factory=list)
     bear: list[Claim] = Field(default_factory=list)
@@ -105,6 +107,7 @@ def _wwcmm(stance: str, bull: list[Claim], bear: list[Claim]) -> list[str]:
 def run_debate(
     company: str, claims: list[Claim], llm=None, quarantined: Optional[list[str]] = None, data_gaps: Optional[list[str]] = None
 ) -> DebateResult:
+    """Split verified claims into bull, bear and risk cases and reach a code-computed judgement."""
     ok = [c for c in claims if c.status == "supported"]
     bull = [c for c in ok if claim_polarity(c) == "pos"]
     bear = [c for c in ok if claim_polarity(c) == "neg"]

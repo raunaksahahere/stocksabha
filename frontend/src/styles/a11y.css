@@ -1,0 +1,35 @@
+/* Risk meter, convene bar and minimum touch-target sizes. */
+
+/* ───────── risk meter + why not ───────── */
+.risk-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.risk-bars { display: inline-flex; gap: 4px; }
+.risk-bar { width: 22px; height: 12px; border-radius: 2px; background: var(--dot-off); border: 1px solid var(--border-strong); }
+.risk-bar.on.lvl-1, .risk-bar.on.lvl-2 { background: var(--mint); border-color: var(--mint-dark); }
+.risk-bar.on.lvl-3 { background: var(--amber); border-color: var(--amber-dark); }
+.risk-bar.on.lvl-4, .risk-bar.on.lvl-5 { background: var(--bad); border-color: var(--bad); }
+.risk-label { font-family: var(--f-mono); font-size: 13px; font-weight: 600; }
+.risk-factors { margin: 10px 0 6px; padding-left: 18px; }
+.risk-factors li { margin: 3px 0; }
+.why-not { border-left: 3px solid var(--amber); }
+.conf-notes { margin: 8px 0 0; padding-left: 18px; }
+.conf-notes li { margin: 3px 0; }
+/* convene bar: the company select may shrink; the voice chips keep their natural width */
+.convene-bar .field { flex: 1 1 240px; min-width: 0; margin-bottom: 0; }
+.convene-bar .field select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.convene-bar .field:has(.chips) { flex: 0 0 auto; }
+
+/* ───────── touch targets ─────────
+   Primary controls are at least 44x44 px (WCAG 2.5.5); inline citation chips and glossary terms that sit inside
+   running text are at least 24 px (WCAG 2.5.8) so they stay readable in a sentence. */
+.btn, .btn-sm, .icon-btn, .chip-btn, .seg button, .nav a, .tabs button, .modal-actions .btn,
+.field select, .field input, .search input, .toolbar select, textarea {
+  min-height: 44px;
+}
+.icon-btn, .seg button { min-width: 44px; }
+.btn, .btn-sm, .chip-btn, .nav a, .seg button { display: inline-flex; align-items: center; justify-content: center; }
+.cite-chip { min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; justify-content: center; }
+.term { min-height: 24px; }
+@media (max-width: 480px) {
+  .main { overflow-wrap: anywhere; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+}

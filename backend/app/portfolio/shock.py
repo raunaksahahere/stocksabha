@@ -84,53 +84,74 @@ def _sign(shock: ShockEvent) -> float:
     return -1.0
 
 
+_BROAD_RATE = (0.4, "most stocks move somewhat with interest rates")
+
+
+def _rate_base(sec: str, inferred: bool, high_beta: str) -> tuple[float, str]:
+    """Rate sensitivity from the sector (or, when sectors are inferred, from the highest-beta cluster)."""
+    if inferred:
+        if sec == high_beta:
+            return 1.0, f"{sec} is the highest-beta group, used as the rate-sensitive proxy (sectors are inferred)"
+        return _BROAD_RATE
+    if is_rate_sensitive(sec):
+        return 1.0, f"{sec} is a rate-sensitive sector"
+    if is_defensive(sec):
+        return 0.2, f"{sec} is usually less sensitive to interest rates"
+    return _BROAD_RATE
+
+
+def _rate_sensitivities(corpus, companies, smap, inferred: bool) -> dict[str, tuple[float, str]]:
+    """Rate moves: sector sensitivity, raised for companies whose debt exceeds their net worth."""
+    lev = _leverage(corpus)
+    high_beta = high_beta_cluster(smap, _betas(corpus)) if inferred else ""
+    out = {}
+    for c in companies:
+        s, why = _rate_base(smap.get(c, ""), inferred, high_beta)
+        de = lev.get(c)
+        if de is not None and de > 1.0:
+            s = min(1.0, s + 0.3)
+            why += f", and its latest reported debt is {de:.1f}x its net worth"
+        out[c] = (s, why)
+    return out
+
+
+def _crash_sensitivities(corpus, companies) -> dict[str, tuple[float, str]]:
+    """Market crash: sensitivity scales with beta to the index."""
+    beta = _betas(corpus)
+    out = {}
+    for c in companies:
+        b = beta.get(c, 1.0)
+        why = f"its beta to the market is {b:.2f}, so it tends to fall {'more' if b > 1 else 'less'} than the market"
+        out[c] = (float(np.clip(b / 1.5, 0.0, 1.0)), why)
+    return out
+
+
+def _event_sensitivities(shock: ShockEvent, companies, smap) -> dict[str, tuple[float, str]]:
+    """Sector shock or company event: named companies fully, same-sector peers partly."""
+    secs = {s.strip().lower() for s in shock.sectors}
+    named = set(shock.companies)
+    out = {}
+    for c in companies:
+        if c in named:
+            out[c] = (1.0, "it is named in the event")
+        elif smap.get(c, "").strip().lower() in secs:
+            out[c] = (0.8 if shock.kind == "sector_shock" else 0.4, f"it is in the affected sector ({smap.get(c)})")
+    return out
+
+
 def sensitivities(shock: ShockEvent, corpus, cfg) -> dict[str, tuple[float, str]]:
     """company -> (s in [-1,1] magnitude before sign, plain-language why)."""
     smap, inferred = sector_map(corpus)
     companies = corpus.companies()
-    out: dict[str, tuple[float, str]] = {}
     if shock.kind in ("rate_hike", "rate_cut"):
-        lev = _leverage(corpus)
-        beta = _betas(corpus) if inferred else {}
-        hb = high_beta_cluster(smap, beta) if inferred else ""
-        for c in companies:
-            sec = smap.get(c, "")
-            if inferred:
-                if sec == hb:
-                    s, why = 1.0, f"{sec} is the highest-beta group, used as the rate-sensitive proxy (sectors are inferred)"
-                else:
-                    s, why = 0.4, "most stocks move somewhat with interest rates"
-            elif is_rate_sensitive(sec):
-                s, why = 1.0, f"{sec} is a rate-sensitive sector"
-            elif is_defensive(sec):
-                s, why = 0.2, f"{sec} is usually less sensitive to interest rates"
-            else:
-                s, why = 0.4, "most stocks move somewhat with interest rates"
-            de = lev.get(c)
-            if de is not None and de > 1.0:
-                s = min(1.0, s + 0.3)
-                why += f", and its latest reported debt is {de:.1f}x its net worth"
-            out[c] = (s, why)
-    elif shock.kind == "market_crash":
-        beta = _betas(corpus)
-        for c in companies:
-            b = beta.get(c, 1.0)
-            out[c] = (
-                float(np.clip(b / 1.5, 0.0, 1.0)),
-                f"its beta to the market is {b:.2f}, so it tends to fall {'more' if b > 1 else 'less'} than the market",
-            )
-    else:  # sector_shock / company_event
-        secs = {s.strip().lower() for s in shock.sectors}
-        tgt = set(shock.companies)
-        for c in companies:
-            if c in tgt:
-                out[c] = (1.0, "it is named in the event")
-            elif smap.get(c, "").strip().lower() in secs:
-                out[c] = (0.8 if shock.kind == "sector_shock" else 0.4, f"it is in the affected sector ({smap.get(c)})")
-    return out
+        return _rate_sensitivities(corpus, companies, smap, inferred)
+    if shock.kind == "market_crash":
+        return _crash_sensitivities(corpus, companies)
+    return _event_sensitivities(shock, companies, smap)
 
 
 def apply_shock(probs: dict[str, float], shock: ShockEvent, corpus, cfg) -> tuple[dict[str, float], dict[str, str]]:
+    """Shift each company's probability by its shock sensitivity; returns new probabilities and reasons."""
     fc = cfg.forecast
     sev, sign = _severity(shock), _sign(shock)
     sens = sensitivities(shock, corpus, cfg)
@@ -172,6 +193,7 @@ def shock_cash_bump(shock: ShockEvent) -> float:
 
 
 def diff_portfolios(old: Portfolio, new: Portfolio, reasons: dict[str, str]) -> list[TradeDiff]:
+    """Weight changes between two portfolios, largest first, with reasons."""
     a = {x.company: x.weight for x in old.positions}
     b = {x.company: x.weight for x in new.positions}
     diffs = []

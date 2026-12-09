@@ -29,10 +29,12 @@ MAX_CHARS = 600
 
 
 def tokenize(text: str) -> list[str]:
+    """Lowercase word and number tokens for BM25 retrieval."""
     return _TOKEN.findall(text.lower().replace(",", ""))
 
 
 def doc_id_for(text: str, company: str | None, date: str, doc_type: str) -> str:
+    """Stable document id from its type, company, date and text."""
     return "D-" + hashlib.sha1(f"{doc_type}|{company}|{date}|{text}".encode(), usedforsecurity=False).hexdigest()[:10]
 
 
@@ -97,6 +99,8 @@ def _render_result(r: pd.Series) -> str:
 
 @dataclass
 class Corpus:
+    """Indexed documents and passages with BM25 retrieval, frozen at an as-of date."""
+
     as_of: str
     raw: RawDataset
     docs: dict[str, Document] = field(default_factory=dict)
@@ -123,6 +127,7 @@ class Corpus:
         return self._add_doc(doc, derived=derived)
 
     def index_item(self, item: FeedItem) -> tuple[Document, list[Passage]]:
+        """Index an accepted feed item as a news document and return its passages."""
         text = (item.headline + ". " if item.headline else "") + item.body
         doc = Document(
             doc_id=doc_id_for(text, item.company, item.ts[:10], "news"),
@@ -142,12 +147,15 @@ class Corpus:
 
     # ---- lookups ----
     def passage(self, pid: str) -> Passage | None:
+        """A passage by id, or None."""
         return self.passages.get(pid)
 
     def doc(self, did: str) -> Document | None:
+        """A document by id, or None."""
         return self.docs.get(did)
 
     def companies(self) -> list[str]:
+        """Every company code in the dataset."""
         return list(self.raw.companies["company"])
 
     def retrieve(
@@ -175,6 +183,7 @@ class Corpus:
 
 
 def load_corpus(cfg: Config, adapter=None, data_dir: Path | None = None) -> Corpus:
+    """Load a dataset and index its documents up to the as-of date."""
     raw = (adapter or FixtureAdapter()).load(data_dir or cfg.data_dir)
     as_of = cfg.as_of or str(raw.prices["date"].max())
     c = Corpus(as_of=as_of, raw=raw, feed=list(raw.feed))
