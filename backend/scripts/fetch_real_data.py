@@ -150,6 +150,46 @@ def fundamentals(tk, ticker: str) -> list[dict]:
     return rows
 
 
+WB_SERIES = {"FP.CPI.TOTL.ZG": "CPI inflation (annual %)", "NY.GDP.MKTP.KD.ZG": "real GDP growth (annual %)",
+             "FR.INR.LEND": "bank lending rate (%)"}
+
+
+def official_docs(as_of: str, names: dict[str, str]) -> list[dict]:
+    """SEBI press releases/orders (official RSS) and World Bank India macro series."""
+    docs: list[dict] = []
+    try:
+        root = ET.fromstring(_get("https://www.sebi.gov.in/sebirss.xml"))
+        for it in root.iter("item"):
+            title = html.unescape(it.findtext("title") or "").strip()
+            raw_d = (it.findtext("pubDate") or "").strip()
+            try:
+                d = datetime.strptime(raw_d[:12].strip(), "%d %b, %Y").date().isoformat()
+            except ValueError:
+                continue
+            if not title or d > as_of:
+                continue
+            low = title.lower()
+            co = next((t for t, n in names.items() if len(n) > 4 and n.split(" Limited")[0].lower() in low), None)
+            docs.append(dict(doc_type="filing" if co else "macro", company=co, date=d, title=f"SEBI: {title[:120]}",
+                             source="Securities and Exchange Board of India (official RSS)",
+                             text=f"SEBI published on {d}: {title}. Link: {it.findtext('link') or ''}"))
+    except Exception as e:
+        print(f"  ! SEBI feed failed: {e}")
+    bits = []
+    for code, label in WB_SERIES.items():
+        try:
+            js = json.loads(_get(f"https://api.worldbank.org/v2/country/IND/indicator/{code}?format=json&per_page=6"))
+            pts = [(r["date"], r["value"]) for r in js[1] if r.get("value") is not None][:3]
+            if pts:
+                bits.append(f"India {label}: " + ", ".join(f"{v:.1f} in {y}" for y, v in pts))
+        except Exception as e:
+            print(f"  ! World Bank {code} failed: {e}")
+    if bits:
+        docs.append(dict(doc_type="macro", company=None, date=as_of, title="India macro indicators (World Bank)",
+                         source="World Bank Open Data API", text="; ".join(bits) + "."))
+    return docs
+
+
 def _did(*parts: str) -> str:
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:8]
 
@@ -246,6 +286,8 @@ def main() -> None:
     except Exception as e:
         print(f"  ! RBI feed failed: {e}")
 
+    docs += official_docs(str(as_of), names)
+
     # 4. feed: company + macro headlines ------------------------------------------------------------
     feed = []
     if not a.skip_news:
@@ -288,6 +330,8 @@ def main() -> None:
             "prices, fundamentals, profiles, macro series": "Yahoo Finance via yfinance (public)",
             "headlines": "Google News RSS search (headline, outlet and date only)",
             "rbi": "Reserve Bank of India press-release RSS (official)",
+            "sebi": "SEBI press releases and orders RSS (official)",
+            "world_bank": "World Bank Open Data API (India CPI, GDP growth, lending rate)",
         },
         "notes": "Snapshot of public data for an educational demo. Not investment advice. Prices are adjusted closes.",
     }

@@ -29,6 +29,23 @@ UNIVERSE = {
 }
 
 
+# wider universe for training (Nifty 100 + liquid midcaps); used with --wide
+EXTRA = {
+    "Financials": ["BANKBARODA", "PNB", "CANBK", "IDFCFIRSTB", "FEDERALBNK", "AUBANK", "CHOLAFIN", "SHRIRAMFIN", "MUTHOOTFIN",
+                   "HDFCLIFE", "SBILIFE", "ICICIPRULI", "ICICIGI", "LICHSGFIN", "PFC", "RECLTD", "M&MFIN", "BANDHANBNK"],
+    "IT": ["LTIM", "MPHASIS", "PERSISTENT", "COFORGE", "OFSS", "TATAELXSI"],
+    "FMCG": ["GODREJCP", "COLPAL", "VBL", "UBL", "EMAMILTD", "JUBLFOOD", "TRENT", "DMART", "PAGEIND"],
+    "Pharma": ["TORNTPHARM", "ZYDUSLIFE", "AUROPHARMA", "ALKEM", "BIOCON", "GLENMARK", "APOLLOHOSP", "IPCALAB"],
+    "Autos": ["TVSMOTOR", "ASHOKLEY", "BOSCHLTD", "MOTHERSON", "BHARATFORG", "MRF", "BALKRISIND", "ESCORTS", "EXIDEIND"],
+    "Energy": ["TATAPOWER", "ADANIGREEN", "ADANIENSOL", "PETRONET", "IGL", "HINDPETRO", "TORNTPOWER", "NHPC", "OIL"],
+    "Realty": ["PRESTIGE", "PHOENIXLTD", "BRIGADE", "SOBHA"],
+    "Metals": ["SAIL", "JINDALSTEL", "HINDZINC", "NATIONALUM", "APLAPOLLO"],
+    "Industrials": ["SIEMENS", "ABB", "HAVELLS", "PIDILITIND", "BERGEPAINT", "SHREECEM", "AMBUJACEM", "ACC", "BEL", "HAL",
+                    "BHEL", "CUMMINSIND", "POLYCAB", "VOLTAS", "INDIGO", "CONCOR", "DIXON", "ADANIENT", "SRF", "UPL", "PIIND",
+                    "IDEA", "INDUSTOWER"],
+}
+
+
 def main() -> None:
     import yfinance as yf
 
@@ -36,10 +53,13 @@ def main() -> None:
     ap.add_argument("--start", default="2012-01-01")
     ap.add_argument("--end", default="2025-12-31")
     ap.add_argument("--out", default="data/market")
+    ap.add_argument("--wide", action="store_true", help="add ~100 more liquid NSE names for training")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     sector = {t: s for s, ts in UNIVERSE.items() for t in ts}
+    if a.wide:
+        sector.update({t: s for s, ts in EXTRA.items() for t in ts})
     syms = [t + ".NS" for t in sector]
     raw = yf.download(syms, start=a.start, end=a.end, progress=False, auto_adjust=True, group_by="column", threads=True)
     close, vol = raw["Close"], raw["Volume"]
