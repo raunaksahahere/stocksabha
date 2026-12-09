@@ -195,3 +195,15 @@ def test_judge_console_payload_is_accepted(client):
     assert r.status_code == 200, r.text
     assert client.post("/feed", json={"body": "x", "added_by": "dataset"}).status_code == 422
     assert client.post("/feed", json={"headline": "", "body": ""}).status_code == 422
+
+
+def test_warm_start_builds_the_desk_in_the_background(monkeypatch):
+    """With WARM_START=1 the app starts building the desk at startup instead of on the first data request."""
+    from app import main
+
+    started = []
+    monkeypatch.setenv("WARM_START", "1")
+    monkeypatch.setattr(main, "desk", lambda: started.append(True))
+    with TestClient(main.app) as c:
+        assert c.get("/health").status_code == 200
+    assert started == [True]

@@ -3,15 +3,30 @@
 from __future__ import annotations
 
 import os
+import threading
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
-from app.api.routes import router
+from app.api.routes import desk, router
 from app.api.security import SecurityMiddleware
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Build the research desk in the background at startup, so the first visitor after a deploy or restart does
+    not wait for it (about a minute on a small CPU). The server answers /health immediately meanwhile.
+    WARM_START=0 turns this off (tests)."""
+    if os.getenv("WARM_START", "1") == "1":
+        threading.Thread(target=desk, name="desk-warmup", daemon=True).start()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="StockSabha: the AI research assembly",
     description="Multi-agent research desk for Indian retail investors. Educational research, not investment advice. "
     "Paper trading only.",

@@ -14,3 +14,4 @@ def _fresh_rate_limits():
 def _no_hosted_llm(monkeypatch):
     """A developer's GROQ_API_KEY must never make the test suite call the real Groq API."""
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setenv("WARM_START", "0")  # tests build the desk on demand, not in a startup thread
