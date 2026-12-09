@@ -159,7 +159,7 @@ def _structured(company: str, res: pd.DataFrame, rp: dict[str, list[Passage]]) -
             elif ratio > 0.9 and (q_ratio is None or q_ratio > 0.8):
                 items.append(_Item("CFO_PAT", SCORE_BULL, _f(
                     "CFO_PAT", company, "cfo_to_pat_ttm",
-                    f"Cash flow from operations ({cr(cfo)}) was in line with or above PAT ({cr(pat)}) in the latest quarter, "
+                    f"Cash flow from operations ({cr(cfo)}) was {'above' if cfo >= pat else 'broadly in line with'} PAT ({cr(pat)}) in the latest quarter, "
                     f"a sign that reported profit is backed by cash.", pids, 1, "bullish", ratio)))
             else:
                 items.append(_Item("CFO_PAT", SCORE_PASS))

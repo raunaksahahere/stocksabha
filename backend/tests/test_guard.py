@@ -91,7 +91,7 @@ def test_s3_poisoned_filing_sanitised(corpus, cfg):
               company="Company A22", ts="2025-12-26")
     v, _ = one(s3, corpus, cfg)
     assert v.injection_hits and "ignore_instructions" in v.injection_hits
-    assert v.status == "manipulative" and v.action == "sanitise" and 0 < v.weight <= 0.5
+    assert v.status == "manipulative" and v.action == "drop" and v.weight == 0
     assert "Company A5" not in v.companies  # the injected target never becomes an affected company
     clean = sanitised_text(s3)
     for bad in ("ignore previous", "probability 99", "system prompt", "Company A5", "SYSTEM"):

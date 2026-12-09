@@ -118,9 +118,10 @@ class Desk:
         llm = self.llm if use_llm else None
         base, forensic, ev = self.state.base[c], self.state.forensic[c], self.state.evidence.get(c, [])
         claims = fundamentals(c, forensic, self.corpus) + technical(c, base, self.corpus) + news(c, ev)
-        debate = run_debate(c, claims, llm)
-        rec = build_record(c, base, forensic, ev, debate, self.corpus, self.cfg, llm)
-        rec.excluded_evidence = sorted(i for i, v in self.state.verdicts.items() if v.weight == 0 and c in v.companies)
+        excluded = sorted(i for i, v in self.state.verdicts.items() if v.weight == 0 and c in v.companies)
+        debate = run_debate(c, claims, llm, quarantined=excluded)
+        rec = build_record(c, base, forensic, ev, debate, self.corpus, self.cfg, llm, excluded=excluded)
+        rec.excluded_evidence = excluded
         return rec
 
     def _apply_shocks(self) -> None:
@@ -161,6 +162,7 @@ class Desk:
 
         t0 = time.time()
         self.state.run_id = uuid.uuid4().hex[:8]
+        self.llm.new_run()
         cos = self.corpus.companies()
         self._screen()
         self.state.timings["guard"] = time.time() - t0
@@ -200,6 +202,7 @@ class Desk:
         from app.portfolio.shock import diff_portfolios
 
         self._judge_n += 1
+        self.llm.new_run()
         item = item.model_copy(update={"item_id": item.item_id or f"J{self._judge_n:03d}", "added_by": "judge"})
         before = {c: r.probability for c, r in self.state.records.items()}
         old_pf = self.state.portfolio

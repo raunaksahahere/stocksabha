@@ -1,0 +1,1862 @@
+{
+  "as_of": "2025-12-26",
+  "synthetic_data": true,
+  "run_id": "9052b351",
+  "config_hash": "9e3f6058bc22",
+  "event": "P(20-trading-day return > equal-weight index of all companies)",
+  "disclaimer": "Educational research, not investment advice. Paper trading only.",
+  "portfolio": {
+    "as_of": "2025-12-26",
+    "cash_weight": 0.06319999999999992,
+    "positions": [
+      {
+        "company": "Company A25",
+        "weight": 0.02239300666414851,
+        "benchmark_weight": 0.018736,
+        "sector": "Financials",
+        "rationale": "Company A25 is slightly overweight (2.2% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; nudged up for lower volatility (18% a year vs 25% median).",
+        "risk_note": "Trading 55% below its 52-week high."
+      },
+      {
+        "company": "Company A33",
+        "weight": 0.022329386150354215,
+        "benchmark_weight": 0.018736,
+        "sector": "Financials",
+        "rationale": "Company A33 is slightly overweight (2.2% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; nudged up for lower volatility (19% a year vs 25% median).",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A24",
+        "weight": 0.022099994298547025,
+        "benchmark_weight": 0.018736,
+        "sector": "Metals",
+        "rationale": "Company A24 is slightly overweight (2.2% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; nudged up for lower volatility (19% a year vs 25% median).",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A47",
+        "weight": 0.02187182854038677,
+        "benchmark_weight": 0.018736,
+        "sector": "Realty",
+        "rationale": "Company A47 is slightly overweight (2.2% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; nudged up for lower volatility (19% a year vs 25% median).",
+        "risk_note": "Trading 26% below its 52-week high."
+      },
+      {
+        "company": "Company A4",
+        "weight": 0.021557382820066848,
+        "benchmark_weight": 0.018736,
+        "sector": "Pharma",
+        "rationale": "Company A4 is slightly overweight (2.2% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; nudged up for lower volatility (20% a year vs 25% median).",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A38",
+        "weight": 0.020978768442011148,
+        "benchmark_weight": 0.018736,
+        "sector": "Energy",
+        "rationale": "Company A38 is slightly overweight (2.1% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 45% below its 52-week high."
+      },
+      {
+        "company": "Company A36",
+        "weight": 0.02093574858187276,
+        "benchmark_weight": 0.018736,
+        "sector": "Pharma",
+        "rationale": "Company A36 is slightly overweight (2.1% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 25% below its 52-week high."
+      },
+      {
+        "company": "Company A22",
+        "weight": 0.02085437070396807,
+        "benchmark_weight": 0.018736,
+        "sector": "Energy",
+        "rationale": "Company A22 is slightly overweight (2.1% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A32",
+        "weight": 0.02081776604734119,
+        "benchmark_weight": 0.018736,
+        "sector": "Metals",
+        "rationale": "Company A32 is slightly overweight (2.1% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 33% below its 52-week high."
+      },
+      {
+        "company": "Company A7",
+        "weight": 0.020793074404110243,
+        "benchmark_weight": 0.018736,
+        "sector": "Realty",
+        "rationale": "Company A7 is slightly overweight (2.1% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 26% below its 52-week high."
+      },
+      {
+        "company": "Company A40",
+        "weight": 0.020718078902327887,
+        "benchmark_weight": 0.018736,
+        "sector": "Metals",
+        "rationale": "Company A40 is slightly overweight (2.1% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 45% below its 52-week high."
+      },
+      {
+        "company": "Company A34",
+        "weight": 0.02057875063194321,
+        "benchmark_weight": 0.018736,
+        "sector": "IT",
+        "rationale": "Company A34 is slightly overweight (2.1% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A21",
+        "weight": 0.020495622640557026,
+        "benchmark_weight": 0.018736,
+        "sector": "Autos",
+        "rationale": "Company A21 is slightly overweight (2.0% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 30% below its 52-week high."
+      },
+      {
+        "company": "Company A26",
+        "weight": 0.020474513228399285,
+        "benchmark_weight": 0.018736,
+        "sector": "IT",
+        "rationale": "Company A26 is slightly overweight (2.0% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 27% below its 52-week high."
+      },
+      {
+        "company": "Company A13",
+        "weight": 0.020437709705438855,
+        "benchmark_weight": 0.018736,
+        "sector": "Autos",
+        "rationale": "Company A13 is slightly overweight (2.0% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 27% below its 52-week high."
+      },
+      {
+        "company": "Company A37",
+        "weight": 0.02029488103744747,
+        "benchmark_weight": 0.018736,
+        "sector": "Autos",
+        "rationale": "Company A37 is slightly overweight (2.0% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 27% below its 52-week high."
+      },
+      {
+        "company": "Company A11",
+        "weight": 0.0200168203580734,
+        "benchmark_weight": 0.018736,
+        "sector": "FMCG",
+        "rationale": "Company A11 is slightly overweight (2.0% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A43",
+        "weight": 0.01962640847185969,
+        "benchmark_weight": 0.018736,
+        "sector": "FMCG",
+        "rationale": "Company A43 is slightly overweight (2.0% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 30% below its 52-week high."
+      },
+      {
+        "company": "Company A27",
+        "weight": 0.019443392094407413,
+        "benchmark_weight": 0.018736,
+        "sector": "FMCG",
+        "rationale": "Company A27 is slightly overweight (1.9% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A14",
+        "weight": 0.019144733564580255,
+        "benchmark_weight": 0.018736,
+        "sector": "Energy",
+        "rationale": "Company A14 is held close to its benchmark weight (1.9% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 31% below its 52-week high."
+      },
+      {
+        "company": "Company A16",
+        "weight": 0.01883321115234521,
+        "benchmark_weight": 0.018736,
+        "sector": "Metals",
+        "rationale": "Company A16 is held close to its benchmark weight (1.9% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 32% below its 52-week high."
+      },
+      {
+        "company": "Company A41",
+        "weight": 0.01882897556095451,
+        "benchmark_weight": 0.018736,
+        "sector": "Financials",
+        "rationale": "Company A41 is held close to its benchmark weight (1.9% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 27% below its 52-week high."
+      },
+      {
+        "company": "Company A49",
+        "weight": 0.018704480347054422,
+        "benchmark_weight": 0.018736,
+        "sector": "Financials",
+        "rationale": "Company A49 is held close to its benchmark weight (1.9% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 36% below its 52-week high."
+      },
+      {
+        "company": "Company A15",
+        "weight": 0.018656874247896745,
+        "benchmark_weight": 0.018736,
+        "sector": "Realty",
+        "rationale": "Company A15 is held close to its benchmark weight (1.9% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%.",
+        "risk_note": "Trading 34% below its 52-week high."
+      },
+      {
+        "company": "Company A35",
+        "weight": 0.01843456176914108,
+        "benchmark_weight": 0.018736,
+        "sector": "FMCG",
+        "rationale": "Company A35 is held close to its benchmark weight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 66% below its 52-week high."
+      },
+      {
+        "company": "Company A10",
+        "weight": 0.018399118532125867,
+        "benchmark_weight": 0.018736,
+        "sector": "IT",
+        "rationale": "Company A10 is held close to its benchmark weight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 45% below its 52-week high."
+      },
+      {
+        "company": "Company A31",
+        "weight": 0.018391737111724083,
+        "benchmark_weight": 0.018736,
+        "sector": "Realty",
+        "rationale": "Company A31 is held close to its benchmark weight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 44% below its 52-week high."
+      },
+      {
+        "company": "Company A23",
+        "weight": 0.018280774605632884,
+        "benchmark_weight": 0.018736,
+        "sector": "Realty",
+        "rationale": "Company A23 is held close to its benchmark weight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A18",
+        "weight": 0.01805119144518428,
+        "benchmark_weight": 0.018736,
+        "sector": "IT",
+        "rationale": "Company A18 is slightly underweight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 42% below its 52-week high."
+      },
+      {
+        "company": "Company A12",
+        "weight": 0.01795158172065768,
+        "benchmark_weight": 0.018736,
+        "sector": "Pharma",
+        "rationale": "Company A12 is slightly underweight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
+        "risk_note": "Trading 31% below its 52-week high."
+      },
+      {
+        "company": "Company A5",
+        "weight": 0.017905750797750333,
+        "benchmark_weight": 0.018736,
+        "sector": "Autos",
+        "rationale": "Company A5 is slightly underweight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A29",
+        "weight": 0.01786153200869145,
+        "benchmark_weight": 0.018736,
+        "sector": "Autos",
+        "rationale": "Company A29 is slightly underweight (1.8% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 39% below its 52-week high."
+      },
+      {
+        "company": "Company A39",
+        "weight": 0.01741375671607886,
+        "benchmark_weight": 0.018736,
+        "sector": "Realty",
+        "rationale": "Company A39 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A30",
+        "weight": 0.017409325705343173,
+        "benchmark_weight": 0.018736,
+        "sector": "Energy",
+        "rationale": "Company A30 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 45% below its 52-week high."
+      },
+      {
+        "company": "Company A46",
+        "weight": 0.01736859727148695,
+        "benchmark_weight": 0.018736,
+        "sector": "Energy",
+        "rationale": "Company A46 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": ""
+      },
+      {
+        "company": "Company A9",
+        "weight": 0.017359688283003175,
+        "benchmark_weight": 0.018736,
+        "sector": "Financials",
+        "rationale": "Company A9 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%.",
+        "risk_note": "Trading 30% below its 52-week high."
+      },
+      {
+        "company": "Company A45",
+        "weight": 0.017334256655944635,
+        "benchmark_weight": 0.018736,
+        "sector": "Autos",
+        "rationale": "Company A45 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; trimmed for higher volatility (31% a year vs 25% median).",
+        "risk_note": "Trading 25% below its 52-week high."
+      },
+      {
+        "company": "Company A44",
+        "weight": 0.01697658602476979,
+        "benchmark_weight": 0.018736,
+        "sector": "Pharma",
+        "rationale": "Company A44 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; trimmed for higher volatility (32% a year vs 25% median).",
+        "risk_note": "Trading 58% below its 52-week high."
+      },
+      {
+        "company": "Company A1",
+        "weight": 0.016910719740996543,
+        "benchmark_weight": 0.018736,
+        "sector": "Financials",
+        "rationale": "Company A1 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; trimmed for higher volatility (31% a year vs 25% median).",
+        "risk_note": "Trading 27% below its 52-week high."
+      },
+      {
+        "company": "Company A6",
+        "weight": 0.01687796243128101,
+        "benchmark_weight": 0.018736,
+        "sector": "Energy",
+        "rationale": "Company A6 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; trimmed for higher volatility (32% a year vs 25% median).",
+        "risk_note": "Trading 36% below its 52-week high."
+      },
+      {
+        "company": "Company A48",
+        "weight": 0.016799503672337842,
+        "benchmark_weight": 0.018736,
+        "sector": "Metals",
+        "rationale": "Company A48 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
+        "risk_note": "Trading 28% below its 52-week high."
+      },
+      {
+        "company": "Company A28",
+        "weight": 0.016778518860432398,
+        "benchmark_weight": 0.018736,
+        "sector": "Pharma",
+        "rationale": "Company A28 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; trimmed for higher volatility (33% a year vs 25% median).",
+        "risk_note": "Trading 27% below its 52-week high."
+      },
+      {
+        "company": "Company A42",
+        "weight": 0.016656329968847913,
+        "benchmark_weight": 0.018736,
+        "sector": "IT",
+        "rationale": "Company A42 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; trimmed for higher volatility (30% a year vs 25% median).",
+        "risk_note": "Trading 30% below its 52-week high."
+      },
+      {
+        "company": "Company A19",
+        "weight": 0.016648875273654204,
+        "benchmark_weight": 0.018736,
+        "sector": "FMCG",
+        "rationale": "Company A19 is slightly underweight (1.7% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 48%.",
+        "risk_note": "Trading 33% below its 52-week high."
+      },
+      {
+        "company": "Company A50",
+        "weight": 0.01648947884642177,
+        "benchmark_weight": 0.018736,
+        "sector": "IT",
+        "rationale": "Company A50 is slightly underweight (1.6% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; trimmed for higher volatility (31% a year vs 25% median).",
+        "risk_note": "Trading 37% below its 52-week high."
+      },
+      {
+        "company": "Company A2",
+        "weight": 0.016281938238079403,
+        "benchmark_weight": 0.018736,
+        "sector": "IT",
+        "rationale": "Company A2 is slightly underweight (1.6% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 51%; trimmed for higher volatility (35% a year vs 25% median).",
+        "risk_note": "Trading 50% below its 52-week high."
+      },
+      {
+        "company": "Company A8",
+        "weight": 0.01607132349980311,
+        "benchmark_weight": 0.018736,
+        "sector": "Metals",
+        "rationale": "Company A8 is slightly underweight (1.6% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; trimmed for higher volatility (34% a year vs 25% median).",
+        "risk_note": "Trading 32% below its 52-week high."
+      },
+      {
+        "company": "Company A3",
+        "weight": 0.016050358178623245,
+        "benchmark_weight": 0.018736,
+        "sector": "FMCG",
+        "rationale": "Company A3 is slightly underweight (1.6% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 49%; trimmed for higher volatility (31% a year vs 25% median).",
+        "risk_note": "Trading 57% below its 52-week high."
+      },
+      {
+        "company": "Company A20",
+        "weight": 0.015842757911678575,
+        "benchmark_weight": 0.018736,
+        "sector": "Pharma",
+        "rationale": "Company A20 is slightly underweight (1.6% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 50%; trimmed for higher volatility (35% a year vs 25% median).",
+        "risk_note": "Trading 60% below its 52-week high."
+      },
+      {
+        "company": "Company A17",
+        "weight": 0.01536799613421768,
+        "benchmark_weight": 0.018736,
+        "sector": "Financials",
+        "rationale": "Company A17 is slightly underweight (1.5% vs 1.9% neutral) because the desk's probability of beating the index over ~4 weeks is 48%; trimmed for higher volatility (32% a year vs 25% median).",
+        "risk_note": "Trading 33% below its 52-week high."
+      }
+    ],
+    "constraints": {
+      "max_weight": 0.1,
+      "max_sector": 0.3,
+      "min_names": 5.0,
+      "cash_min": 0.05,
+      "cash_base": 0.1,
+      "cash_max": 0.2,
+      "max_turnover": 0.25,
+      "max_abs_tilt": 0.015,
+      "risk_free": 0.065,
+      "cash_target": 0.0632,
+      "breaker_cash": 0.0,
+      "turnover_exempt": 0.0,
+      "benchmark_equal_weight": 1.0,
+      "k_tilt": 4.0,
+      "a_vol": 0.5
+    },
+    "risk": {
+      "projected_vol_ann": 0.10991331122198515,
+      "benchmark_vol_ann": 0.11796031898596467,
+      "tracking_error_ann": 0.008630273187962709,
+      "active_tracking_error_ann": 0.0030761796512288812,
+      "var_4w_95_parametric": -0.05093361715233625,
+      "var_4w_95_historical": -0.061294788509463995,
+      "beta": 0.9313800759364144,
+      "lw_shrinkage": 0.09311416143389362,
+      "n_names": 50.0,
+      "effective_n": 49.48195327601639,
+      "active_share": 0.04412086251189257,
+      "regime_stress_pct": 0.132,
+      "drawdown_input": 0.0
+    },
+    "stress": {
+      "worst_4w_replay": -0.07497362044893213,
+      "p5_4w_replay": -0.05724448721713924,
+      "benchmark_worst_4w_replay": -0.08110357775082062,
+      "portfolio_beta": 0.9313800759364145,
+      "market_-10pct": -0.09313800759364145,
+      "market_-20pct": -0.1862760151872829,
+      "sector_-15pct_largest": -0.04356990888698835,
+      "largest_sector_weight": 0.13189425288072906,
+      "rate_hike_proxy": -0.029584961540571653,
+      "gap_top3_5sigma": -0.004074590892640178,
+      "liquidity_max_days_to_exit": 0.012749870824629493,
+      "liquidity_names_over_1day": 0.0,
+      "notional_rs": 1000000.0
+    },
+    "limit_checks": {
+      "single_name": true,
+      "sector": true,
+      "min_names": true,
+      "long_only": true,
+      "cash_band": true,
+      "weights_sum_to_1": true
+    },
+    "sectors_inferred": false,
+    "disclaimer": "Educational research, not investment advice. Paper trading only."
+  },
+  "walk_forward_simulation": {
+    "start": "2024-12-16",
+    "end": "2025-12-26",
+    "n_days": 269,
+    "n_rebalances": 14,
+    "rebalance_every_days": 20,
+    "rf": 0.065,
+    "cost_bps": 10.0,
+    "strategy": {
+      "ann_return": -0.07779342348939311,
+      "ann_vol": 0.09505463478585931,
+      "sharpe": -1.4883484325020973,
+      "sharpe_rf0": -0.804531171550718,
+      "max_drawdown": -0.18241470346613808,
+      "total_return": -0.08281801643870246,
+      "avg_turnover": 0.07079416929626933
+    },
+    "benchmark_equal_weight": {
+      "ann_return": -0.17478683879320367,
+      "ann_vol": 0.12246117619136265,
+      "sharpe": -2.0379385520320037,
+      "sharpe_rf0": -1.5071580873855714,
+      "max_drawdown": -0.2867221569576287,
+      "total_return": -0.18541263110876793
+    },
+    "benchmark_ew_10pct_cash": {
+      "ann_return": -0.1527148539879678,
+      "ann_vol": 0.1102150585722264,
+      "sharpe": -2.0379385520320024,
+      "sharpe_rf0": -1.4481824802026342,
+      "max_drawdown": -0.2580438236327304,
+      "total_return": -0.16213423383346792
+    },
+    "tracking_error_ann": 0.038111755111240236,
+    "information_ratio": 2.8362360926822974,
+    "breaker_events": 7,
+    "prob_source": "momentum proxy",
+    "curve": [
+      {
+        "date": "2024-12-17",
+        "strategy": 1.0123429319230863,
+        "benchmark": 1.0145550132473238
+      },
+      {
+        "date": "2024-12-18",
+        "strategy": 1.0138130750240923,
+        "benchmark": 1.0163222420114462
+      },
+      {
+        "date": "2024-12-19",
+        "strategy": 1.0134013656179386,
+        "benchmark": 1.0156135539436832
+      },
+      {
+        "date": "2024-12-20",
+        "strategy": 1.0100028098814928,
+        "benchmark": 1.0120629986588183
+      },
+      {
+        "date": "2024-12-23",
+        "strategy": 1.0137679847694592,
+        "benchmark": 1.0156168123663254
+      },
+      {
+        "date": "2024-12-24",
+        "strategy": 1.02263711858202,
+        "benchmark": 1.0249872059765348
+      },
+      {
+        "date": "2024-12-25",
+        "strategy": 1.0302633371902516,
+        "benchmark": 1.0331930741679816
+      },
+      {
+        "date": "2024-12-26",
+        "strategy": 1.0319126389261823,
+        "benchmark": 1.0354238211448081
+      },
+      {
+        "date": "2024-12-27",
+        "strategy": 1.028498109805004,
+        "benchmark": 1.0313305598412823
+      },
+      {
+        "date": "2024-12-30",
+        "strategy": 1.0177097013848946,
+        "benchmark": 1.0194149900252796
+      },
+      {
+        "date": "2024-12-31",
+        "strategy": 1.0168908357977589,
+        "benchmark": 1.0190574786924624
+      },
+      {
+        "date": "2025-01-01",
+        "strategy": 1.0221093547635014,
+        "benchmark": 1.0242657384004348
+      },
+      {
+        "date": "2025-01-02",
+        "strategy": 1.0235548852043046,
+        "benchmark": 1.0261860230827884
+      },
+      {
+        "date": "2025-01-03",
+        "strategy": 1.0206625349230922,
+        "benchmark": 1.0234929020578254
+      },
+      {
+        "date": "2025-01-06",
+        "strategy": 1.0195516944350647,
+        "benchmark": 1.0222685936266611
+      },
+      {
+        "date": "2025-01-07",
+        "strategy": 1.0182736511990906,
+        "benchmark": 1.021022980411743
+      },
+      {
+        "date": "2025-01-08",
+        "strategy": 1.0031472112382853,
+        "benchmark": 1.004599414139997
+      },
+      {
+        "date": "2025-01-09",
+        "strategy": 0.9993898779661844,
+        "benchmark": 1.0009043390170786
+      },
+      {
+        "date": "2025-01-10",
+        "strategy": 0.996007123437484,
+        "benchmark": 0.9972268645997441
+      },
+      {
+        "date": "2025-01-13",
+        "strategy": 0.9992876802100534,
+        "benchmark": 1.0008401179827566
+      },
+      {
+        "date": "2025-01-14",
+        "strategy": 0.9966153471881121,
+        "benchmark": 0.9982689253989411
+      },
+      {
+        "date": "2025-01-15",
+        "strategy": 1.0023735013672874,
+        "benchmark": 1.0043738577326922
+      },
+      {
+        "date": "2025-01-16",
+        "strategy": 1.0131675449008786,
+        "benchmark": 1.0156318356293248
+      },
+      {
+        "date": "2025-01-17",
+        "strategy": 1.0098664932546177,
+        "benchmark": 1.0121035711234685
+      },
+      {
+        "date": "2025-01-20",
+        "strategy": 1.0058726969468526,
+        "benchmark": 1.00824041971393
+      },
+      {
+        "date": "2025-01-21",
+        "strategy": 1.0083406493659115,
+        "benchmark": 1.0113719067645015
+      },
+      {
+        "date": "2025-01-22",
+        "strategy": 1.0071372542888166,
+        "benchmark": 1.009820924062507
+      },
+      {
+        "date": "2025-01-23",
+        "strategy": 0.9958383250427826,
+        "benchmark": 0.9977586149990096
+      },
+      {
+        "date": "2025-01-24",
+        "strategy": 1.0030632964642339,
+        "benchmark": 1.0057364011856453
+      },
+      {
+        "date": "2025-01-27",
+        "strategy": 1.014105252160337,
+        "benchmark": 1.0175234723999678
+      },
+      {
+        "date": "2025-01-28",
+        "strategy": 1.0150161642117368,
+        "benchmark": 1.0189307891655601
+      },
+      {
+        "date": "2025-01-29",
+        "strategy": 1.0137410577457484,
+        "benchmark": 1.017439312338326
+      },
+      {
+        "date": "2025-01-30",
+        "strategy": 1.006113154674082,
+        "benchmark": 1.0093212585205782
+      },
+      {
+        "date": "2025-01-31",
+        "strategy": 1.005893089315287,
+        "benchmark": 1.008644735912655
+      },
+      {
+        "date": "2025-02-03",
+        "strategy": 1.0002034668879474,
+        "benchmark": 1.0023392904757924
+      },
+      {
+        "date": "2025-02-04",
+        "strategy": 0.9895129101122169,
+        "benchmark": 0.9904969281420893
+      },
+      {
+        "date": "2025-02-05",
+        "strategy": 1.001840880300736,
+        "benchmark": 1.0032561556687638
+      },
+      {
+        "date": "2025-02-06",
+        "strategy": 0.997911797745976,
+        "benchmark": 0.9986677855130438
+      },
+      {
+        "date": "2025-02-07",
+        "strategy": 1.0076273621108829,
+        "benchmark": 1.0087175699617672
+      },
+      {
+        "date": "2025-02-10",
+        "strategy": 1.0169923723840648,
+        "benchmark": 1.0182213352445337
+      },
+      {
+        "date": "2025-02-11",
+        "strategy": 1.0221349976607517,
+        "benchmark": 1.0239633065523592
+      },
+      {
+        "date": "2025-02-12",
+        "strategy": 1.0288157503705924,
+        "benchmark": 1.0311579252126846
+      },
+      {
+        "date": "2025-02-13",
+        "strategy": 1.0461800396401588,
+        "benchmark": 1.0510420567236
+      },
+      {
+        "date": "2025-02-14",
+        "strategy": 1.0442734733232368,
+        "benchmark": 1.0482984508651738
+      },
+      {
+        "date": "2025-02-17",
+        "strategy": 1.046132757765703,
+        "benchmark": 1.0508793257711297
+      },
+      {
+        "date": "2025-02-18",
+        "strategy": 1.038551714514172,
+        "benchmark": 1.0430389349872673
+      },
+      {
+        "date": "2025-02-19",
+        "strategy": 1.0427364052107007,
+        "benchmark": 1.0480306588840043
+      },
+      {
+        "date": "2025-02-20",
+        "strategy": 1.0525349734343519,
+        "benchmark": 1.0589329516826143
+      },
+      {
+        "date": "2025-02-21",
+        "strategy": 1.0596149950594989,
+        "benchmark": 1.0673431090266952
+      },
+      {
+        "date": "2025-02-24",
+        "strategy": 1.0527338702413738,
+        "benchmark": 1.059230928781804
+      },
+      {
+        "date": "2025-02-25",
+        "strategy": 1.0457654362374365,
+        "benchmark": 1.0511516626694868
+      },
+      {
+        "date": "2025-02-26",
+        "strategy": 1.04071856031517,
+        "benchmark": 1.044535881856968
+      },
+      {
+        "date": "2025-02-27",
+        "strategy": 1.0480439095296976,
+        "benchmark": 1.052507072705829
+      },
+      {
+        "date": "2025-02-28",
+        "strategy": 1.0500173498433658,
+        "benchmark": 1.0549825800674761
+      },
+      {
+        "date": "2025-03-03",
+        "strategy": 1.0597622802057298,
+        "benchmark": 1.0657205828230416
+      },
+      {
+        "date": "2025-03-04",
+        "strategy": 1.0618555601725834,
+        "benchmark": 1.0675696940244395
+      },
+      {
+        "date": "2025-03-05",
+        "strategy": 1.0591552807568907,
+        "benchmark": 1.064507394297366
+      },
+      {
+        "date": "2025-03-06",
+        "strategy": 1.0617893217746726,
+        "benchmark": 1.06753554939413
+      },
+      {
+        "date": "2025-03-07",
+        "strategy": 1.0654307089420123,
+        "benchmark": 1.071707705950842
+      },
+      {
+        "date": "2025-03-10",
+        "strategy": 1.0703468624110537,
+        "benchmark": 1.0773201406396848
+      },
+      {
+        "date": "2025-03-11",
+        "strategy": 1.0768924229560675,
+        "benchmark": 1.0843028479392107
+      },
+      {
+        "date": "2025-03-12",
+        "strategy": 1.099551061800748,
+        "benchmark": 1.108557961672384
+      },
+      {
+        "date": "2025-03-13",
+        "strategy": 1.1040656913147837,
+        "benchmark": 1.1133580219051469
+      },
+      {
+        "date": "2025-03-14",
+        "strategy": 1.1051975391041213,
+        "benchmark": 1.1142962940211656
+      },
+      {
+        "date": "2025-03-17",
+        "strategy": 1.0971433943104631,
+        "benchmark": 1.1050907217343588
+      },
+      {
+        "date": "2025-03-18",
+        "strategy": 1.1017115088217855,
+        "benchmark": 1.1097478143009327
+      },
+      {
+        "date": "2025-03-19",
+        "strategy": 1.08362135263206,
+        "benchmark": 1.089841341880969
+      },
+      {
+        "date": "2025-03-20",
+        "strategy": 1.0731583832436384,
+        "benchmark": 1.0783446728317228
+      },
+      {
+        "date": "2025-03-21",
+        "strategy": 1.0784821609265347,
+        "benchmark": 1.0839849342991292
+      },
+      {
+        "date": "2025-03-24",
+        "strategy": 1.0856676135161505,
+        "benchmark": 1.0918463034630614
+      },
+      {
+        "date": "2025-03-25",
+        "strategy": 1.0884540465436907,
+        "benchmark": 1.0951087974424414
+      },
+      {
+        "date": "2025-03-26",
+        "strategy": 1.0751453850391695,
+        "benchmark": 1.0804324430975314
+      },
+      {
+        "date": "2025-03-27",
+        "strategy": 1.07193633290963,
+        "benchmark": 1.0768466220882873
+      },
+      {
+        "date": "2025-03-28",
+        "strategy": 1.0682813853899316,
+        "benchmark": 1.0723630801360227
+      },
+      {
+        "date": "2025-03-31",
+        "strategy": 1.0753343240927042,
+        "benchmark": 1.0796049982948253
+      },
+      {
+        "date": "2025-04-01",
+        "strategy": 1.0928887889819856,
+        "benchmark": 1.0989685686826893
+      },
+      {
+        "date": "2025-04-02",
+        "strategy": 1.0951108199368889,
+        "benchmark": 1.1014060168477497
+      },
+      {
+        "date": "2025-04-03",
+        "strategy": 1.0852210143233736,
+        "benchmark": 1.091014337786374
+      },
+      {
+        "date": "2025-04-04",
+        "strategy": 1.0734330768022444,
+        "benchmark": 1.077954353778708
+      },
+      {
+        "date": "2025-04-07",
+        "strategy": 1.071680774105075,
+        "benchmark": 1.076535710213497
+      },
+      {
+        "date": "2025-04-08",
+        "strategy": 1.0691606310648187,
+        "benchmark": 1.0727679961737144
+      },
+      {
+        "date": "2025-04-09",
+        "strategy": 1.060695923210962,
+        "benchmark": 1.0624138538498795
+      },
+      {
+        "date": "2025-04-10",
+        "strategy": 1.0577673998462862,
+        "benchmark": 1.0587893899878607
+      },
+      {
+        "date": "2025-04-11",
+        "strategy": 1.0525518054198313,
+        "benchmark": 1.0521932887579437
+      },
+      {
+        "date": "2025-04-14",
+        "strategy": 1.059474324072322,
+        "benchmark": 1.059802707924881
+      },
+      {
+        "date": "2025-04-15",
+        "strategy": 1.0684448261327155,
+        "benchmark": 1.070105911436931
+      },
+      {
+        "date": "2025-04-16",
+        "strategy": 1.0764325145277778,
+        "benchmark": 1.0795523067008086
+      },
+      {
+        "date": "2025-04-17",
+        "strategy": 1.0702743886121548,
+        "benchmark": 1.0726501856472703
+      },
+      {
+        "date": "2025-04-18",
+        "strategy": 1.0703303129741113,
+        "benchmark": 1.073161020012231
+      },
+      {
+        "date": "2025-04-21",
+        "strategy": 1.0688986670569178,
+        "benchmark": 1.0711107725003712
+      },
+      {
+        "date": "2025-04-22",
+        "strategy": 1.067451766464392,
+        "benchmark": 1.0693810683302125
+      },
+      {
+        "date": "2025-04-23",
+        "strategy": 1.0656426694019834,
+        "benchmark": 1.067574186083346
+      },
+      {
+        "date": "2025-04-24",
+        "strategy": 1.057735577435456,
+        "benchmark": 1.0584812213859247
+      },
+      {
+        "date": "2025-04-25",
+        "strategy": 1.0449670223058525,
+        "benchmark": 1.0435438956864835
+      },
+      {
+        "date": "2025-04-28",
+        "strategy": 1.04608642175015,
+        "benchmark": 1.0454860910972246
+      },
+      {
+        "date": "2025-04-29",
+        "strategy": 1.0405779536821727,
+        "benchmark": 1.0385319717386663
+      },
+      {
+        "date": "2025-04-30",
+        "strategy": 1.0425226266038985,
+        "benchmark": 1.0407951067869015
+      },
+      {
+        "date": "2025-05-01",
+        "strategy": 1.046969605710296,
+        "benchmark": 1.0463694659724354
+      },
+      {
+        "date": "2025-05-02",
+        "strategy": 1.034227988386168,
+        "benchmark": 1.031734171388024
+      },
+      {
+        "date": "2025-05-05",
+        "strategy": 1.0327959859982807,
+        "benchmark": 1.029539218990021
+      },
+      {
+        "date": "2025-05-06",
+        "strategy": 1.0331106336116418,
+        "benchmark": 1.0300674368285005
+      },
+      {
+        "date": "2025-05-07",
+        "strategy": 1.0397799130275187,
+        "benchmark": 1.037954434481143
+      },
+      {
+        "date": "2025-05-08",
+        "strategy": 1.0353940876127217,
+        "benchmark": 1.0330556143145646
+      },
+      {
+        "date": "2025-05-09",
+        "strategy": 1.0421514679344157,
+        "benchmark": 1.039995304009683
+      },
+      {
+        "date": "2025-05-12",
+        "strategy": 1.0458071664059732,
+        "benchmark": 1.0440669799980637
+      },
+      {
+        "date": "2025-05-13",
+        "strategy": 1.0364102073843586,
+        "benchmark": 1.0342413093188632
+      },
+      {
+        "date": "2025-05-14",
+        "strategy": 1.028820323179085,
+        "benchmark": 1.025815121630857
+      },
+      {
+        "date": "2025-05-15",
+        "strategy": 1.036987842819333,
+        "benchmark": 1.0345713868875466
+      },
+      {
+        "date": "2025-05-16",
+        "strategy": 1.045003660557349,
+        "benchmark": 1.0433425586864153
+      },
+      {
+        "date": "2025-05-19",
+        "strategy": 1.0287750718577455,
+        "benchmark": 1.0261517070441895
+      },
+      {
+        "date": "2025-05-20",
+        "strategy": 1.0380596298609177,
+        "benchmark": 1.0357703077032592
+      },
+      {
+        "date": "2025-05-21",
+        "strategy": 1.040265125930085,
+        "benchmark": 1.0382043478647813
+      },
+      {
+        "date": "2025-05-22",
+        "strategy": 1.0463246879331742,
+        "benchmark": 1.0443649054574031
+      },
+      {
+        "date": "2025-05-23",
+        "strategy": 1.0471234314340263,
+        "benchmark": 1.0452730188010344
+      },
+      {
+        "date": "2025-05-26",
+        "strategy": 1.0467894611298516,
+        "benchmark": 1.044952073653584
+      },
+      {
+        "date": "2025-05-27",
+        "strategy": 1.0382039047457652,
+        "benchmark": 1.0357448969466179
+      },
+      {
+        "date": "2025-05-28",
+        "strategy": 1.0543882488503742,
+        "benchmark": 1.0531167286575787
+      },
+      {
+        "date": "2025-05-29",
+        "strategy": 1.0588439920931576,
+        "benchmark": 1.0574070505005773
+      },
+      {
+        "date": "2025-05-30",
+        "strategy": 1.0685288734156262,
+        "benchmark": 1.0675202092713416
+      },
+      {
+        "date": "2025-06-02",
+        "strategy": 1.0615484784134313,
+        "benchmark": 1.0599651204376177
+      },
+      {
+        "date": "2025-06-03",
+        "strategy": 1.0630031457086586,
+        "benchmark": 1.0612311000544459
+      },
+      {
+        "date": "2025-06-04",
+        "strategy": 1.0478454145927227,
+        "benchmark": 1.0441758352763912
+      },
+      {
+        "date": "2025-06-05",
+        "strategy": 1.046759289855348,
+        "benchmark": 1.042351522279186
+      },
+      {
+        "date": "2025-06-06",
+        "strategy": 1.05485317232774,
+        "benchmark": 1.0509533204785668
+      },
+      {
+        "date": "2025-06-09",
+        "strategy": 1.0443945020685736,
+        "benchmark": 1.039630982421032
+      },
+      {
+        "date": "2025-06-10",
+        "strategy": 1.05700728958119,
+        "benchmark": 1.0538909862083943
+      },
+      {
+        "date": "2025-06-11",
+        "strategy": 1.0631245933218962,
+        "benchmark": 1.0606747435511006
+      },
+      {
+        "date": "2025-06-12",
+        "strategy": 1.0580879433769081,
+        "benchmark": 1.0545955253689023
+      },
+      {
+        "date": "2025-06-13",
+        "strategy": 1.0525765131854397,
+        "benchmark": 1.0488299374012473
+      },
+      {
+        "date": "2025-06-16",
+        "strategy": 1.0462352290511632,
+        "benchmark": 1.0419066923308002
+      },
+      {
+        "date": "2025-06-17",
+        "strategy": 1.0474252789176195,
+        "benchmark": 1.0430032818166035
+      },
+      {
+        "date": "2025-06-18",
+        "strategy": 1.0424990675070158,
+        "benchmark": 1.0372295385994033
+      },
+      {
+        "date": "2025-06-19",
+        "strategy": 1.034533392190267,
+        "benchmark": 1.0283528145448977
+      },
+      {
+        "date": "2025-06-20",
+        "strategy": 1.0331374730811043,
+        "benchmark": 1.0272505102269598
+      },
+      {
+        "date": "2025-06-23",
+        "strategy": 1.0252528242880736,
+        "benchmark": 1.0183325401817551
+      },
+      {
+        "date": "2025-06-24",
+        "strategy": 1.0173808433867333,
+        "benchmark": 1.009046026562607
+      },
+      {
+        "date": "2025-06-25",
+        "strategy": 1.017866626522573,
+        "benchmark": 1.0098588283554775
+      },
+      {
+        "date": "2025-06-26",
+        "strategy": 1.024997368458258,
+        "benchmark": 1.0181405187907782
+      },
+      {
+        "date": "2025-06-27",
+        "strategy": 1.0130427997244968,
+        "benchmark": 1.0041632226158743
+      },
+      {
+        "date": "2025-06-30",
+        "strategy": 1.0111098662130384,
+        "benchmark": 1.0019513257700283
+      },
+      {
+        "date": "2025-07-01",
+        "strategy": 1.0076826589428216,
+        "benchmark": 0.9975384018990913
+      },
+      {
+        "date": "2025-07-02",
+        "strategy": 1.0048988978893616,
+        "benchmark": 0.9938945449059133
+      },
+      {
+        "date": "2025-07-03",
+        "strategy": 1.0087432059780714,
+        "benchmark": 0.9992337678605345
+      },
+      {
+        "date": "2025-07-04",
+        "strategy": 1.0022004028955447,
+        "benchmark": 0.9899686537322784
+      },
+      {
+        "date": "2025-07-07",
+        "strategy": 1.0101036972198334,
+        "benchmark": 1.0011499140575508
+      },
+      {
+        "date": "2025-07-08",
+        "strategy": 1.0074538225738523,
+        "benchmark": 0.9969730497362167
+      },
+      {
+        "date": "2025-07-09",
+        "strategy": 1.0122424951109308,
+        "benchmark": 1.0034127699623423
+      },
+      {
+        "date": "2025-07-10",
+        "strategy": 1.0134566969660312,
+        "benchmark": 1.0051931714587743
+      },
+      {
+        "date": "2025-07-11",
+        "strategy": 1.0128888134684404,
+        "benchmark": 1.0046832962611085
+      },
+      {
+        "date": "2025-07-14",
+        "strategy": 1.0186641135996168,
+        "benchmark": 1.0125102734122604
+      },
+      {
+        "date": "2025-07-15",
+        "strategy": 1.0177506776953353,
+        "benchmark": 1.010801075210955
+      },
+      {
+        "date": "2025-07-16",
+        "strategy": 1.0248035570638772,
+        "benchmark": 1.0203917798217337
+      },
+      {
+        "date": "2025-07-17",
+        "strategy": 1.0223166430006654,
+        "benchmark": 1.0168487222917124
+      },
+      {
+        "date": "2025-07-18",
+        "strategy": 1.0172868172834748,
+        "benchmark": 1.0091828560317557
+      },
+      {
+        "date": "2025-07-21",
+        "strategy": 1.0136421012666659,
+        "benchmark": 1.0038520002895233
+      },
+      {
+        "date": "2025-07-22",
+        "strategy": 1.0149565900267987,
+        "benchmark": 1.0055514817348536
+      },
+      {
+        "date": "2025-07-23",
+        "strategy": 1.0198448115297265,
+        "benchmark": 1.0122035573684747
+      },
+      {
+        "date": "2025-07-24",
+        "strategy": 1.0148876603000563,
+        "benchmark": 1.0052336062610803
+      },
+      {
+        "date": "2025-07-25",
+        "strategy": 1.0167888248705677,
+        "benchmark": 1.008018840050534
+      },
+      {
+        "date": "2025-07-28",
+        "strategy": 1.0058643652311592,
+        "benchmark": 0.9926672859952319
+      },
+      {
+        "date": "2025-07-29",
+        "strategy": 1.0059014709904175,
+        "benchmark": 0.9924759703704459
+      },
+      {
+        "date": "2025-07-30",
+        "strategy": 0.9993698048381334,
+        "benchmark": 0.9838852065224118
+      },
+      {
+        "date": "2025-07-31",
+        "strategy": 0.9912661919181889,
+        "benchmark": 0.9721143503352679
+      },
+      {
+        "date": "2025-08-01",
+        "strategy": 0.9951079256750544,
+        "benchmark": 0.9775267887357517
+      },
+      {
+        "date": "2025-08-04",
+        "strategy": 1.0058025076359556,
+        "benchmark": 0.9923122803066616
+      },
+      {
+        "date": "2025-08-05",
+        "strategy": 1.0003075964409036,
+        "benchmark": 0.9846628266881895
+      },
+      {
+        "date": "2025-08-06",
+        "strategy": 0.9957056824086701,
+        "benchmark": 0.9780576402392647
+      },
+      {
+        "date": "2025-08-07",
+        "strategy": 0.9918440028417803,
+        "benchmark": 0.9725695116868792
+      },
+      {
+        "date": "2025-08-08",
+        "strategy": 0.9913564400313781,
+        "benchmark": 0.971928651738691
+      },
+      {
+        "date": "2025-08-11",
+        "strategy": 0.9887322812256452,
+        "benchmark": 0.9683058746429993
+      },
+      {
+        "date": "2025-08-12",
+        "strategy": 0.9846507593019136,
+        "benchmark": 0.9623177701128102
+      },
+      {
+        "date": "2025-08-13",
+        "strategy": 0.9808742407506887,
+        "benchmark": 0.9572793344955234
+      },
+      {
+        "date": "2025-08-14",
+        "strategy": 0.9839289898673758,
+        "benchmark": 0.9613810981953561
+      },
+      {
+        "date": "2025-08-15",
+        "strategy": 0.982066426456743,
+        "benchmark": 0.9582980927298272
+      },
+      {
+        "date": "2025-08-18",
+        "strategy": 0.9846996119905485,
+        "benchmark": 0.9617203851394499
+      },
+      {
+        "date": "2025-08-19",
+        "strategy": 0.9769444963300955,
+        "benchmark": 0.9507111065738986
+      },
+      {
+        "date": "2025-08-20",
+        "strategy": 0.9697148231515823,
+        "benchmark": 0.9400908022803932
+      },
+      {
+        "date": "2025-08-21",
+        "strategy": 0.9582831833879907,
+        "benchmark": 0.9240654716933777
+      },
+      {
+        "date": "2025-08-22",
+        "strategy": 0.9697614803270724,
+        "benchmark": 0.9405654300202916
+      },
+      {
+        "date": "2025-08-25",
+        "strategy": 0.9678927648988116,
+        "benchmark": 0.9378759459088738
+      },
+      {
+        "date": "2025-08-26",
+        "strategy": 0.9701187066662615,
+        "benchmark": 0.9423448975855949
+      },
+      {
+        "date": "2025-08-27",
+        "strategy": 0.9684667590623279,
+        "benchmark": 0.9388485456635285
+      },
+      {
+        "date": "2025-08-28",
+        "strategy": 0.9702220898786609,
+        "benchmark": 0.9420349465951673
+      },
+      {
+        "date": "2025-08-29",
+        "strategy": 0.9707349829674184,
+        "benchmark": 0.9429831310735008
+      },
+      {
+        "date": "2025-09-01",
+        "strategy": 0.9792621622499165,
+        "benchmark": 0.9593028270553222
+      },
+      {
+        "date": "2025-09-02",
+        "strategy": 0.9751222383546017,
+        "benchmark": 0.9502626435049071
+      },
+      {
+        "date": "2025-09-03",
+        "strategy": 0.9704687782630106,
+        "benchmark": 0.9412882015903998
+      },
+      {
+        "date": "2025-09-04",
+        "strategy": 0.9664554262491787,
+        "benchmark": 0.9328215080370647
+      },
+      {
+        "date": "2025-09-05",
+        "strategy": 0.9621626860826347,
+        "benchmark": 0.9240450981239157
+      },
+      {
+        "date": "2025-09-08",
+        "strategy": 0.965381712468588,
+        "benchmark": 0.9300743279962288
+      },
+      {
+        "date": "2025-09-09",
+        "strategy": 0.9688048445427988,
+        "benchmark": 0.9365089373016581
+      },
+      {
+        "date": "2025-09-10",
+        "strategy": 0.9662352977903332,
+        "benchmark": 0.93141235461291
+      },
+      {
+        "date": "2025-09-11",
+        "strategy": 0.9616263757244217,
+        "benchmark": 0.9215412921964299
+      },
+      {
+        "date": "2025-09-12",
+        "strategy": 0.9611091570459303,
+        "benchmark": 0.9204839087858468
+      },
+      {
+        "date": "2025-09-15",
+        "strategy": 0.9655419518182976,
+        "benchmark": 0.929038063565178
+      },
+      {
+        "date": "2025-09-16",
+        "strategy": 0.9543755250463131,
+        "benchmark": 0.9073433730161732
+      },
+      {
+        "date": "2025-09-17",
+        "strategy": 0.9563184221114152,
+        "benchmark": 0.9105811202175046
+      },
+      {
+        "date": "2025-09-18",
+        "strategy": 0.9528251795833123,
+        "benchmark": 0.9033799093291238
+      },
+      {
+        "date": "2025-09-19",
+        "strategy": 0.9575890763232773,
+        "benchmark": 0.9125598195246952
+      },
+      {
+        "date": "2025-09-22",
+        "strategy": 0.9534122668292787,
+        "benchmark": 0.9034937645007595
+      },
+      {
+        "date": "2025-09-23",
+        "strategy": 0.9501763863237931,
+        "benchmark": 0.8970901111643497
+      },
+      {
+        "date": "2025-09-24",
+        "strategy": 0.9449693033883244,
+        "benchmark": 0.8872005517674735
+      },
+      {
+        "date": "2025-09-25",
+        "strategy": 0.9421454905109665,
+        "benchmark": 0.8814623094319667
+      },
+      {
+        "date": "2025-09-26",
+        "strategy": 0.9470143936729323,
+        "benchmark": 0.8906042701656596
+      },
+      {
+        "date": "2025-09-29",
+        "strategy": 0.9507608711644483,
+        "benchmark": 0.8977140407308682
+      },
+      {
+        "date": "2025-09-30",
+        "strategy": 0.9487555401643052,
+        "benchmark": 0.8935004907229493
+      },
+      {
+        "date": "2025-10-01",
+        "strategy": 0.9482718024190802,
+        "benchmark": 0.8925873883508478
+      },
+      {
+        "date": "2025-10-02",
+        "strategy": 0.9407640547972127,
+        "benchmark": 0.8781130681414385
+      },
+      {
+        "date": "2025-10-03",
+        "strategy": 0.9402439236750666,
+        "benchmark": 0.8771723273682017
+      },
+      {
+        "date": "2025-10-06",
+        "strategy": 0.9386003873542156,
+        "benchmark": 0.8737194284236031
+      },
+      {
+        "date": "2025-10-07",
+        "strategy": 0.9379676748838754,
+        "benchmark": 0.8720348679854556
+      },
+      {
+        "date": "2025-10-08",
+        "strategy": 0.937172492744523,
+        "benchmark": 0.8706975973549514
+      },
+      {
+        "date": "2025-10-09",
+        "strategy": 0.9326343845910496,
+        "benchmark": 0.8614277370865149
+      },
+      {
+        "date": "2025-10-10",
+        "strategy": 0.9334588859190809,
+        "benchmark": 0.8622989524563831
+      },
+      {
+        "date": "2025-10-13",
+        "strategy": 0.9333702278157232,
+        "benchmark": 0.8609715796335143
+      },
+      {
+        "date": "2025-10-14",
+        "strategy": 0.9398988080402741,
+        "benchmark": 0.8729947647693256
+      },
+      {
+        "date": "2025-10-15",
+        "strategy": 0.9462726208058116,
+        "benchmark": 0.8849193485555746
+      },
+      {
+        "date": "2025-10-16",
+        "strategy": 0.9457014647205283,
+        "benchmark": 0.8842699568890889
+      },
+      {
+        "date": "2025-10-17",
+        "strategy": 0.9408446347231638,
+        "benchmark": 0.8749710522079599
+      },
+      {
+        "date": "2025-10-20",
+        "strategy": 0.9409893547556885,
+        "benchmark": 0.8750939622858237
+      },
+      {
+        "date": "2025-10-21",
+        "strategy": 0.9406153890478977,
+        "benchmark": 0.8740379195099498
+      },
+      {
+        "date": "2025-10-22",
+        "strategy": 0.9409166391607103,
+        "benchmark": 0.874470889846451
+      },
+      {
+        "date": "2025-10-23",
+        "strategy": 0.942090966805128,
+        "benchmark": 0.8766461012336053
+      },
+      {
+        "date": "2025-10-24",
+        "strategy": 0.937593597344069,
+        "benchmark": 0.8682600707411233
+      },
+      {
+        "date": "2025-10-27",
+        "strategy": 0.9391563464750956,
+        "benchmark": 0.8712460535722051
+      },
+      {
+        "date": "2025-10-28",
+        "strategy": 0.9414595147522167,
+        "benchmark": 0.875709200135593
+      },
+      {
+        "date": "2025-10-29",
+        "strategy": 0.9424124294667893,
+        "benchmark": 0.8769648333531989
+      },
+      {
+        "date": "2025-10-30",
+        "strategy": 0.9415970158287423,
+        "benchmark": 0.8752420910376498
+      },
+      {
+        "date": "2025-10-31",
+        "strategy": 0.9370698287350196,
+        "benchmark": 0.867133217938853
+      },
+      {
+        "date": "2025-11-03",
+        "strategy": 0.9323701307099714,
+        "benchmark": 0.8577251276104626
+      },
+      {
+        "date": "2025-11-04",
+        "strategy": 0.9310103593791346,
+        "benchmark": 0.8545555511917416
+      },
+      {
+        "date": "2025-11-05",
+        "strategy": 0.9317753325084039,
+        "benchmark": 0.8553646858695472
+      },
+      {
+        "date": "2025-11-06",
+        "strategy": 0.932172014867642,
+        "benchmark": 0.8559217116609115
+      },
+      {
+        "date": "2025-11-07",
+        "strategy": 0.9326161512109172,
+        "benchmark": 0.855798718176079
+      },
+      {
+        "date": "2025-11-10",
+        "strategy": 0.9289555565357737,
+        "benchmark": 0.8485801389712365
+      },
+      {
+        "date": "2025-11-11",
+        "strategy": 0.9285231644153713,
+        "benchmark": 0.8475973816146731
+      },
+      {
+        "date": "2025-11-12",
+        "strategy": 0.9257264739345761,
+        "benchmark": 0.8428877996160469
+      },
+      {
+        "date": "2025-11-13",
+        "strategy": 0.9237584372764045,
+        "benchmark": 0.8385824175214974
+      },
+      {
+        "date": "2025-11-14",
+        "strategy": 0.9228127196749586,
+        "benchmark": 0.8366248095906873
+      },
+      {
+        "date": "2025-11-17",
+        "strategy": 0.9171550430415367,
+        "benchmark": 0.825854554488585
+      },
+      {
+        "date": "2025-11-18",
+        "strategy": 0.9174296468219298,
+        "benchmark": 0.825995790412159
+      },
+      {
+        "date": "2025-11-19",
+        "strategy": 0.918321627819807,
+        "benchmark": 0.8273788019317398
+      },
+      {
+        "date": "2025-11-20",
+        "strategy": 0.918654008562505,
+        "benchmark": 0.8280379628185416
+      },
+      {
+        "date": "2025-11-21",
+        "strategy": 0.9156298695712987,
+        "benchmark": 0.8220788015910259
+      },
+      {
+        "date": "2025-11-24",
+        "strategy": 0.9151709537849233,
+        "benchmark": 0.8207324322788709
+      },
+      {
+        "date": "2025-11-25",
+        "strategy": 0.9110773365913785,
+        "benchmark": 0.8127768868783136
+      },
+      {
+        "date": "2025-11-26",
+        "strategy": 0.9097698792967527,
+        "benchmark": 0.8100228741628173
+      },
+      {
+        "date": "2025-11-27",
+        "strategy": 0.9077387487487915,
+        "benchmark": 0.8061417987199193
+      },
+      {
+        "date": "2025-11-28",
+        "strategy": 0.909142972356384,
+        "benchmark": 0.8081258083214636
+      },
+      {
+        "date": "2025-12-01",
+        "strategy": 0.9046645141049323,
+        "benchmark": 0.7999598280956749
+      },
+      {
+        "date": "2025-12-02",
+        "strategy": 0.907252098276444,
+        "benchmark": 0.804462888781905
+      },
+      {
+        "date": "2025-12-03",
+        "strategy": 0.9092668855215215,
+        "benchmark": 0.8078588828032476
+      },
+      {
+        "date": "2025-12-04",
+        "strategy": 0.9093031172733035,
+        "benchmark": 0.8079235032146939
+      },
+      {
+        "date": "2025-12-05",
+        "strategy": 0.9088148942841485,
+        "benchmark": 0.8070119706464056
+      },
+      {
+        "date": "2025-12-08",
+        "strategy": 0.9090574798496872,
+        "benchmark": 0.8071554610029745
+      },
+      {
+        "date": "2025-12-09",
+        "strategy": 0.9028659503127359,
+        "benchmark": 0.795896747386459
+      },
+      {
+        "date": "2025-12-10",
+        "strategy": 0.9035312721701334,
+        "benchmark": 0.796465896836229
+      },
+      {
+        "date": "2025-12-11",
+        "strategy": 0.9039345360692428,
+        "benchmark": 0.7968022488161218
+      },
+      {
+        "date": "2025-12-12",
+        "strategy": 0.9054203433463544,
+        "benchmark": 0.7992201215143906
+      },
+      {
+        "date": "2025-12-15",
+        "strategy": 0.904611278837149,
+        "benchmark": 0.7972758403626088
+      },
+      {
+        "date": "2025-12-16",
+        "strategy": 0.9033540532273946,
+        "benchmark": 0.7948028571095249
+      },
+      {
+        "date": "2025-12-17",
+        "strategy": 0.9043937493455876,
+        "benchmark": 0.7967102412520197
+      },
+      {
+        "date": "2025-12-18",
+        "strategy": 0.9080855612517176,
+        "benchmark": 0.8030588710292046
+      },
+      {
+        "date": "2025-12-19",
+        "strategy": 0.9102692292704759,
+        "benchmark": 0.8072586163981624
+      },
+      {
+        "date": "2025-12-22",
+        "strategy": 0.9116855304247748,
+        "benchmark": 0.8093849327727262
+      },
+      {
+        "date": "2025-12-23",
+        "strategy": 0.9066792345258624,
+        "benchmark": 0.7998292453723664
+      },
+      {
+        "date": "2025-12-24",
+        "strategy": 0.9085472968010173,
+        "benchmark": 0.8029944508657303
+      },
+      {
+        "date": "2025-12-25",
+        "strategy": 0.910185245758002,
+        "benchmark": 0.8053149526892877
+      },
+      {
+        "date": "2025-12-26",
+        "strategy": 0.9153652605126232,
+        "benchmark": 0.8145873688912321
+      }
+    ],
+    "caveats": [
+      "Paper simulation on pre-T history only; not a forecast of future returns.",
+      "Only 14 four-week periods: Sharpe and drawdown estimates have wide error bars.",
+      "The probability proxy is deliberately weak and shrunk; the benchmark is equal weight (no index weights provided).",
+      "Transaction cost assumed 10 bps of traded value; cash earns rf=6.5% a year (assumed)."
+    ]
+  }
+}

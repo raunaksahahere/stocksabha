@@ -182,11 +182,10 @@ def screen_items(items: list[FeedItem], corpus: "Corpus | None", cfg: Config, le
 
         release = ""
         if p.hits:
-            status = "manipulative"
-            if p.tier >= TIER1:
-                action, weight = "sanitise", min(0.5, raw_w)
-            else:
-                action, weight = "drop", 0.0
+            # A document carrying hidden instructions is treated as compromised, whatever its claimed tier:
+            # it is dropped from analysis (weight 0); the redacted text is kept only for display/audit.
+            status, action, weight = "manipulative", "drop", 0.0
+            release = "Not releasable: re-publish a clean copy of the document without embedded instructions."
         elif material and not verified_gate and p.tier < cfg.guard.verified_tier:
             status = "manipulative" if (m >= cfg.guard.thr_suspicious or cluster_rule or pump_rule) else "suspicious"
             action, weight = "pending_verification", 0.0
@@ -225,7 +224,7 @@ def _reason(p: _Prep, status: str, m: float, f: dict[str, float], cluster_n: int
     parts = [f"[{status.upper()} M={m:.2f}] src={p.item.source_type}(T={p.tier:.2f})"]
     if p.hits:
         parts.append(f"injection patterns: {','.join(p.hits)}")
-        parts.append("instruction redacted, weight capped at 0.5" if action == "sanitise" else "item dropped from analysis")
+        parts.append("hidden instructions ignored and redacted; document treated as compromised and dropped from analysis")
     if cluster_n > 1:
         parts.append(f"near-dup x{cluster_n} across {len(handles)} handles")
     if p.hype_terms:

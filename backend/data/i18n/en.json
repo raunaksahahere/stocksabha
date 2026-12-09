@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "lean": {
+    "outperform": "a mild positive lean",
+    "underperform": "a mild negative lean",
+    "neutral": "no clear lean"
+  },
+  "headline": "{company}: {lean} over the next {weeks} weeks, compared with the index.",
+  "frequency": "Our model puts the chance that {company} beats the index at about {p} in 100. In about {q} of 100 similar situations it would not.",
+  "coin_flip": "This is only a small edge over a coin toss; you can lose even when the odds favour you.",
+  "insufficient": "There is not enough verified evidence, so treat this as close to unknown.",
+  "evidence": "The view rests on {n} verified facts from the dataset, each linked to its exact source passage.",
+  "excluded": "{k} unreliable feed items were held out of the analysis.",
+  "change_mind": "What would change this view: {item}",
+  "disclaimer": "Educational research, not investment advice. Paper trading only."
+}

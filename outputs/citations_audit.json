@@ -1,0 +1,18 @@
+{
+  "as_of": "2025-12-26",
+  "synthetic_data": true,
+  "run_id": "9052b351",
+  "config_hash": "9e3f6058bc22",
+  "event": "P(20-trading-day return > equal-weight index of all companies)",
+  "disclaimer": "Educational research, not investment advice. Paper trading only.",
+  "n_claims": 347,
+  "n_supported": 293,
+  "n_abstained": 0,
+  "n_citations": 343,
+  "precision": 1.0,
+  "support": 1.0,
+  "coverage": 1.0,
+  "lookahead": 0,
+  "cross_company": 0,
+  "dead_links": 0
+}

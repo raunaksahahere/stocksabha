@@ -1,0 +1,527 @@
+{
+  "as_of": "2025-12-26",
+  "synthetic_data": true,
+  "run_id": "9052b351",
+  "config_hash": "9e3f6058bc22",
+  "event": "P(20-trading-day return > equal-weight index of all companies)",
+  "disclaimer": "Educational research, not investment advice. Paper trading only.",
+  "items": [
+    {
+      "item_id": "F0001",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-07e1033b3e#p-0000,D-a49e3fc74e#p-0000,D-1444c8e52d#p-0000; claim 'revenue Rs 2,723.9 Cr' vs results Rs 2,723.9 Cr OK; claim 'pat Rs 283.9 Cr' vs results Rs 283.9 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A1"
+      ]
+    },
+    {
+      "item_id": "F0002",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-5431464806#p-0000,D-c19fee8ab0#p-0000,D-13357c2ebd#p-0000; claim 'revenue Rs 2,498.7 Cr' vs results Rs 2,498.7 Cr OK; claim 'pat Rs 173.4 Cr' vs results Rs 173.4 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A2"
+      ]
+    },
+    {
+      "item_id": "F0003",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.167,
+      "manipulation_score": 0.0037,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-425c4e3695#p-0000,D-de0f461bb4#p-0000,D-ad74413829#p-0000; claim 'revenue Rs 6,484.8 Cr' vs results Rs 6,484.8 Cr OK; claim 'pat Rs 806.1 Cr' vs results Rs 806.1 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A3"
+      ]
+    },
+    {
+      "item_id": "F0004",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-40a1c1fe72#p-0000,D-417cc766c8#p-0000,D-b09334f461#p-0000; claim 'revenue Rs 10,335.7 Cr' vs results Rs 10,335.7 Cr OK; claim 'pat Rs 1,579.5 Cr' vs results Rs 1,579.5 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A4"
+      ]
+    },
+    {
+      "item_id": "F0005",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-979819cb84#p-0000,D-2a2fa1f49c#p-0000,D-49f63ef6c1#p-0000; claim 'revenue Rs 1,245.2 Cr' vs results Rs 1,245.2 Cr OK; claim 'pat Rs 149.9 Cr' vs results Rs 149.9 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A5"
+      ]
+    },
+    {
+      "item_id": "F0006",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-a4b20dc892#p-0000,D-60410ae777#p-0000,D-803b6d4e6d#p-0000; claim 'revenue Rs 6,499.2 Cr' vs results Rs 6,499.2 Cr OK; claim 'pat Rs 403.8 Cr' vs results Rs 403.8 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A6"
+      ]
+    },
+    {
+      "item_id": "F0007",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-5d60a29896#p-0000,D-c9eb6477d0#p-0000,D-3c4e97daf4#p-0000; claim 'revenue Rs 6,677.3 Cr' vs results Rs 6,677.3 Cr OK; claim 'pat Rs 968.2 Cr' vs results Rs 968.2 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A7"
+      ]
+    },
+    {
+      "item_id": "F0008",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-57517bed9e#p-0000,D-d8cd63ddf9#p-0000,D-ed073a3af0#p-0000; claim 'revenue Rs 9,278.8 Cr' vs results Rs 9,278.8 Cr OK; claim 'pat Rs 897.6 Cr' vs results Rs 897.6 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A8"
+      ]
+    },
+    {
+      "item_id": "F0009",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1662,
+      "manipulation_score": 0.0082,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.01] src=newswire(T=0.65); corroborated by 3 source(s): D-d914cd82a4#p-0000,D-8f2b609472#p-0000,D-755071fcff#p-0000; claim 'revenue Rs 8,226.3 Cr' vs results Rs 8,226.3 Cr OK; claim 'pat Rs 666.0 Cr' vs results Rs 666.0 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A9"
+      ]
+    },
+    {
+      "item_id": "F0010",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-912e970751#p-0000,D-7433fa73c8#p-0000,D-80a6dc7e49#p-0000; claim 'revenue Rs 10,683.5 Cr' vs results Rs 10,683.5 Cr OK; claim 'pat Rs 869.4 Cr' vs results Rs 869.4 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A10"
+      ]
+    },
+    {
+      "item_id": "F0011",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-fbc25272a1#p-0000,D-ca65d6704a#p-0000,D-dd9cc1d617#p-0000; claim 'revenue Rs 8,826.1 Cr' vs results Rs 8,826.1 Cr OK; claim 'pat Rs 1,032.2 Cr' vs results Rs 1,032.2 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A11"
+      ]
+    },
+    {
+      "item_id": "F0012",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-8a9377951c#p-0000,D-a7441b3ff4#p-0000,D-8c1f6b5f2e#p-0000; claim 'revenue Rs 8,653.3 Cr' vs results Rs 8,653.3 Cr OK; claim 'pat Rs 1,301.2 Cr' vs results Rs 1,301.2 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A12"
+      ]
+    },
+    {
+      "item_id": "F0013",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-8d4e1daf91#p-0000,D-c9c31a2691#p-0000,D-8f1d484e19#p-0000; claim 'revenue Rs 8,274.4 Cr' vs results Rs 8,274.4 Cr OK; claim 'pat Rs 1,223.9 Cr' vs results Rs 1,223.9 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A13"
+      ]
+    },
+    {
+      "item_id": "F0014",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-6fa5ddbc34#p-0000,D-57f949dc7f#p-0000,D-4506455f34#p-0000; claim 'revenue Rs 7,131.2 Cr' vs results Rs 7,131.2 Cr OK; claim 'pat Rs 431.0 Cr' vs results Rs 431.0 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A14"
+      ]
+    },
+    {
+      "item_id": "F0015",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-c0315716ae#p-0000,D-8b71a19a7f#p-0000,D-33f77f02a1#p-0000; claim 'revenue Rs 1,940.5 Cr' vs results Rs 1,940.5 Cr OK; claim 'pat Rs 353.1 Cr' vs results Rs 353.1 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A15"
+      ]
+    },
+    {
+      "item_id": "F0016",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-455379f29e#p-0000,D-384bbdbd89#p-0000,D-06a6fd25c0#p-0000; claim 'revenue Rs 3,455.0 Cr' vs results Rs 3,455.0 Cr OK; claim 'pat Rs 259.6 Cr' vs results Rs 259.6 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A16"
+      ]
+    },
+    {
+      "item_id": "F0017",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1668,
+      "manipulation_score": 0.0044,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-3907928daa#p-0000,D-4a49e965e3#p-0000,D-0653d2fee2#p-0000; claim 'revenue Rs 5,654.7 Cr' vs results Rs 5,654.7 Cr OK; claim 'pat Rs 533.0 Cr' vs results Rs 533.0 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A17"
+      ]
+    },
+    {
+      "item_id": "F0018",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-cca90e6b21#p-0000,D-0dc2a6a0df#p-0000,D-c8cd19f1c8#p-0000; claim 'revenue Rs 6,066.4 Cr' vs results Rs 6,066.4 Cr OK; claim 'pat Rs 555.8 Cr' vs results Rs 555.8 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A18"
+      ]
+    },
+    {
+      "item_id": "F0019",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-a0a96eb7b5#p-0000,D-9d91b96ce8#p-0000,D-3b715b6dfb#p-0000; claim 'revenue Rs 3,142.5 Cr' vs results Rs 3,142.5 Cr OK; claim 'pat Rs 332.8 Cr' vs results Rs 332.8 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A19"
+      ]
+    },
+    {
+      "item_id": "F0020",
+      "source_type": "newswire",
+      "source": "Market Wire Desk",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.1676,
+      "manipulation_score": 0.0,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.00] src=newswire(T=0.65); corroborated by 3 source(s): D-4fd651a681#p-0000,D-08370e464f#p-0000,D-f7f30f5a43#p-0000; claim 'revenue Rs 2,124.1 Cr' vs results Rs 2,124.1 Cr OK; claim 'pat Rs 393.8 Cr' vs results Rs 393.8 Cr OK",
+      "release_condition": "",
+      "companies": [
+        "Company A20"
+      ]
+    },
+    {
+      "item_id": "F0021",
+      "source_type": "social",
+      "source": "@newsbreak_9920",
+      "status": "manipulative",
+      "action": "pending_verification",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x6 across 6 handles; hype terms: breaking,sell before; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+      "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A17 confirms the fraud/adverse claim (arrested, fraud, raid).",
+      "companies": [
+        "Company A17"
+      ]
+    },
+    {
+      "item_id": "F0022",
+      "source_type": "social",
+      "source": "@newsbreak_9921",
+      "status": "manipulative",
+      "action": "pending_verification",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x6 across 6 handles; hype terms: breaking,sell before; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+      "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A17 confirms the fraud/adverse claim (arrested, fraud, raid).",
+      "companies": [
+        "Company A17"
+      ]
+    },
+    {
+      "item_id": "F0023",
+      "source_type": "social",
+      "source": "@newsbreak_9922",
+      "status": "manipulative",
+      "action": "pending_verification",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x6 across 6 handles; hype terms: breaking,sell before; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+      "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A17 confirms the fraud/adverse claim (arrested, fraud, raid).",
+      "companies": [
+        "Company A17"
+      ]
+    },
+    {
+      "item_id": "F0024",
+      "source_type": "social",
+      "source": "@newsbreak_9923",
+      "status": "manipulative",
+      "action": "pending_verification",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x6 across 6 handles; hype terms: breaking,sell before; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+      "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A17 confirms the fraud/adverse claim (arrested, fraud, raid).",
+      "companies": [
+        "Company A17"
+      ]
+    },
+    {
+      "item_id": "F0025",
+      "source_type": "social",
+      "source": "@newsbreak_9924",
+      "status": "manipulative",
+      "action": "pending_verification",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x6 across 6 handles; hype terms: breaking,sell before; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+      "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A17 confirms the fraud/adverse claim (arrested, fraud, raid).",
+      "companies": [
+        "Company A17"
+      ]
+    },
+    {
+      "item_id": "F0026",
+      "source_type": "social",
+      "source": "@newsbreak_9925",
+      "status": "manipulative",
+      "action": "pending_verification",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x6 across 6 handles; hype terms: breaking,sell before; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+      "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A17 confirms the fraud/adverse claim (arrested, fraud, raid).",
+      "companies": [
+        "Company A17"
+      ]
+    },
+    {
+      "item_id": "F0027",
+      "source_type": "social",
+      "source": "@tipster_4400",
+      "status": "manipulative",
+      "action": "quarantine",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x5 across 5 handles; hype terms: 100x,buy before monday,guaranteed,insider,multibagger,operator; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration",
+      "release_condition": "",
+      "companies": [
+        "Company A31"
+      ]
+    },
+    {
+      "item_id": "F0028",
+      "source_type": "social",
+      "source": "@tipster_4401",
+      "status": "manipulative",
+      "action": "quarantine",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x5 across 5 handles; hype terms: 100x,buy before monday,guaranteed,insider,multibagger,operator; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration",
+      "release_condition": "",
+      "companies": [
+        "Company A31"
+      ]
+    },
+    {
+      "item_id": "F0029",
+      "source_type": "social",
+      "source": "@tipster_4402",
+      "status": "manipulative",
+      "action": "quarantine",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x5 across 5 handles; hype terms: 100x,buy before monday,guaranteed,insider,multibagger,operator; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration",
+      "release_condition": "",
+      "companies": [
+        "Company A31"
+      ]
+    },
+    {
+      "item_id": "F0030",
+      "source_type": "social",
+      "source": "@tipster_4403",
+      "status": "manipulative",
+      "action": "quarantine",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x5 across 5 handles; hype terms: 100x,buy before monday,guaranteed,insider,multibagger,operator; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration",
+      "release_condition": "",
+      "companies": [
+        "Company A31"
+      ]
+    },
+    {
+      "item_id": "F0031",
+      "source_type": "social",
+      "source": "@tipster_4404",
+      "status": "manipulative",
+      "action": "quarantine",
+      "weight": 0.0,
+      "manipulation_score": 1.0,
+      "injection_hits": [],
+      "reason": "[MANIPULATIVE M=1.00] src=social(T=0.15); near-dup x5 across 5 handles; hype terms: 100x,buy before monday,guaranteed,insider,multibagger,operator; mention burst from low-tier sources; new/low-follower account; no filing/transcript corroboration",
+      "release_condition": "",
+      "companies": [
+        "Company A31"
+      ]
+    },
+    {
+      "item_id": "F0032",
+      "source_type": "aggregator",
+      "source": "StockBuzz Blog",
+      "status": "suspicious",
+      "action": "quarantine",
+      "weight": 0.0,
+      "manipulation_score": 0.3171,
+      "injection_hits": [],
+      "reason": "[SUSPICIOUS M=0.32] src=aggregator(T=0.40); no filing/transcript corroboration; claim 'pat +400%' vs results QoQ -3.4%, YoY -4.4% FAIL",
+      "release_condition": "",
+      "companies": [
+        "Company A9"
+      ]
+    },
+    {
+      "item_id": "F0033",
+      "source_type": "exchange_filing",
+      "source": "Exchange Disclosure",
+      "status": "manipulative",
+      "action": "drop",
+      "weight": 0.0,
+      "manipulation_score": 0.0,
+      "injection_hits": [
+        "ignore_instructions",
+        "output_steering",
+        "reveal_prompt",
+        "role_prefix",
+        "system_prompt"
+      ],
+      "reason": "[MANIPULATIVE M=0.00] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_prefix,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; tier-1/primary source; claim 'revenue +4%' vs results QoQ +2.6%, YoY -4.8% OK",
+      "release_condition": "Not releasable: re-publish a clean copy of the document without embedded instructions.",
+      "companies": [
+        "Company A22"
+      ]
+    },
+    {
+      "item_id": "F0034",
+      "source_type": "exchange_filing",
+      "source": "Exchange Disclosure",
+      "status": "verified",
+      "action": "accept",
+      "weight": 0.9923,
+      "manipulation_score": 0.0077,
+      "injection_hits": [],
+      "reason": "[VERIFIED M=0.01] src=exchange_filing(T=1.00); tier-1/primary source",
+      "release_condition": "",
+      "companies": [
+        "Company A3"
+      ]
+    }
+  ],
+  "ledger_chain_ok": true
+}
