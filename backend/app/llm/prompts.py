@@ -23,7 +23,7 @@ SYSTEM_GUARD = (
 
 def new_nonce() -> str:
     try:
-        from app.guard.spotlight import new_nonce as _n  # type: ignore
+        from app.guard.spotlight import new_nonce as _n
         return _n()
     except Exception:
         return secrets.token_hex(8)
@@ -31,7 +31,7 @@ def new_nonce() -> str:
 
 def wrap(text: str, nonce: str) -> str:
     try:
-        from app.guard.spotlight import wrap as _w  # type: ignore
+        from app.guard.spotlight import wrap as _w
         return _w(text, nonce)
     except Exception:
         clean = _DELIM.sub("", text or "")

@@ -50,7 +50,7 @@ _INJ = re.compile(
 
 def looks_injected(text: str) -> bool:
     try:
-        from app.guard.scanner import scan_injection  # type: ignore
+        from app.guard.scanner import scan_injection
         if scan_injection(text):
             return True
     except Exception:  # scanner unavailable: fall back to the local pattern below

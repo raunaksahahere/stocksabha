@@ -67,7 +67,7 @@ def _fallback_tilt(evidence: list[Evidence], cfg: Config) -> float:
 
 def final_probability(base: BaseForecast, tilt: float, cfg: Config) -> float:
     try:
-        from app.forecast.engine import final_probability as fp  # type: ignore
+        from app.forecast.engine import final_probability as fp
         p = float(fp(base, tilt, cfg))
     except Exception:
         p = _fallback_final(base, tilt, cfg)
@@ -76,7 +76,7 @@ def final_probability(base: BaseForecast, tilt: float, cfg: Config) -> float:
 
 def evidence_tilt(evidence: list[Evidence], cfg: Config) -> float:
     try:
-        from app.forecast.tilt import evidence_tilt as et  # type: ignore
+        from app.forecast.tilt import evidence_tilt as et
         t = float(et(evidence, cfg))
     except Exception:
         t = _fallback_tilt(evidence, cfg)
