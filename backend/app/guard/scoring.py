@@ -277,3 +277,86 @@ def burst_flags(dates: Iterable[str | None], companies: Iterable[str | None], ti
         z = (len(members) - mean) / max(std, 1.0)
         out.append(1.0 if co and len(members) >= 5 and z > 3 and sum(members) / len(members) < 0.4 else 0.0)
     return out
+
+
+# ───────────────────────── trust from the link, not the label ─────────────────────────
+OFFICIAL_DOMAINS = {
+    "regulator": ("rbi.org.in", "sebi.gov.in", "pib.gov.in", "mospi.gov.in", "finmin.nic.in", "irdai.gov.in"),
+    "exchange_filing": ("nseindia.com", "bseindia.com"),
+}
+NEWSWIRE_DOMAINS = ("economictimes.indiatimes.com", "livemint.com", "business-standard.com", "moneycontrol.com",
+                    "reuters.com", "bloomberg.com", "thehindu.com", "thehindubusinessline.com", "financialexpress.com",
+                    "ndtvprofit.com", "cnbctv18.com", "ptinews.com", "hindustantimes.com", "indianexpress.com",
+                    "businesstoday.in", "timesofindia.indiatimes.com", "ft.com", "wsj.com", "zeebiz.com")
+
+
+def domain_of(url: str | None) -> str:
+    from urllib.parse import urlparse
+
+    if not url:
+        return ""
+    try:
+        host = (urlparse(url if "://" in url else "https://" + url).hostname or "").lower()
+    except ValueError:
+        return ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def _matches(host: str, domains: tuple[str, ...]) -> bool:
+    return any(host == d or host.endswith("." + d) for d in domains)
+
+
+def effective_source(item, cfg: Config) -> tuple[str, str]:
+    """(source_type used for the tier, note). External (judge) items only earn an official or newswire tier
+    when the link's domain backs the claim; a label alone is never trusted. Dataset items keep their
+    curated source_type."""
+    st = item.source_type
+    if getattr(item, "added_by", "dataset") != "judge":
+        return st, ""
+    host = domain_of(getattr(item, "url", None))
+    if st in OFFICIAL_DOMAINS:
+        if host and _matches(host, OFFICIAL_DOMAINS[st]):
+            return st, f"official link verified ({host})"
+        return "unknown", (f"claims to be a {st.replace('_', ' ')} but " +
+                           (f"the link ({host}) is not an official domain" if host else "has no official link") +
+                           "; treated as an unknown source")
+    if st == "company_transcript":
+        return ("company_transcript", f"link {host}") if host else ("aggregator", "transcript claimed without a link")
+    if st == "newswire":
+        if host and _matches(host, NEWSWIRE_DOMAINS):
+            return "newswire", f"newswire link verified ({host})"
+        return "aggregator", ("newswire claimed but " + (f"{host} is not a recognised outlet" if host else "no link given") +
+                              "; treated as an aggregator")
+    return st, ""
+
+
+# ───────────────────────── price claims vs the tape ─────────────────────────
+_DOWN = r"crash\w*|plung\w*|plummet\w*|tank\w*|slump\w*|fell|falls?|drop\w*|sinks?|sank|down|lost|loses|crater\w*"
+_UP = r"surg\w*|soar\w*|jump\w*|rall\w*|ris(?:e|es|en)|rose|skyrocket\w*|zoom\w*|up|gain\w*"
+PRICE_CLAIM_RX = re.compile(rf"\b(?P<dir>{_DOWN}|{_UP})\b[^.%\d]{{0,30}}?(?P<pct>\d{{1,3}}(?:\.\d+)?)\s*(?:%|per ?cent)", re.I)
+
+
+def price_claim_check(text: str, company: str | None, corpus) -> tuple[bool, str]:
+    """A claimed move of >= 5% that the latest 5 sessions of real closes do not show is contradicted."""
+    if not company or corpus is None:
+        return False, ""
+    m = PRICE_CLAIM_RX.search(text or "")
+    if not m:
+        return False, ""
+    claimed = float(m.group("pct"))
+    if claimed < 5:
+        return False, ""
+    down = re.fullmatch(_DOWN, m.group("dir"), re.I) is not None
+    try:
+        px = corpus.raw.prices
+        s = px[(px["company"] == company) & (px["date"].astype(str) <= str(corpus.as_of))].sort_values("date")["close"].tail(6)
+    except Exception:
+        return False, ""
+    if len(s) < 2:
+        return False, ""
+    rets = (s.iloc[-1] / s.iloc[:-1] - 1) * 100  # move from each of the last 5 sessions to the latest close
+    actual = float(rets.min() if down else rets.max())
+    if (down and actual > -claimed / 3) or (not down and actual < claimed / 3):
+        return True, (f"price data contradicts the claim: it says {'down' if down else 'up'} {claimed:g}%, the real closes "
+                      f"show {actual:+.1f}% over the last 5 sessions")
+    return False, f"price move consistent with closes ({actual:+.1f}%)"

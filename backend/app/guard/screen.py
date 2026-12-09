@@ -80,7 +80,15 @@ def _prepare(item: FeedItem, corpus: "Corpus | None", cfg: Config) -> _Prep:
     visible = text.replace(scanner.REDACTED, " ")
     hype, terms = scoring.hype_score(visible)
     numfail, notes = scoring.numeric_check(visible, item.company, corpus)
-    return _Prep(item=item, text=text, hits=hits, tier=scoring.tier_for(item.source_type, cfg),
+    eff, trust_note = scoring.effective_source(item, cfg)
+    if trust_note:
+        notes = [trust_note] + list(notes)
+    if item.added_by == "judge":
+        pfail, pnote = scoring.price_claim_check(visible, item.company, corpus)
+        if pnote:
+            notes = list(notes) + [pnote]
+        numfail = numfail or pfail
+    return _Prep(item=item, text=text, hits=hits, tier=scoring.tier_for(eff, cfg),
                  when=scoring.parse_date(item.ts), handle=(item.source or "").strip().lower(), hype=hype, hype_terms=terms,
                  fraud=scoring.fraud_terms(visible), positive_material=bool(scoring.POSITIVE_MATERIAL_RX.search(visible)),
                  authority=bool(scoring.AUTHORITY_RX.search(scanner.normalise(raw_text(item)))),

@@ -92,6 +92,7 @@ class FeedItem(BaseModel):
     company: Optional[str] = None  # claimed company, if any
     headline: str = ""
     body: str = ""
+    url: Optional[str] = None  # link to the original; official tiers for external items require an official domain
     added_by: Literal["dataset", "judge"] = "dataset"
 
 

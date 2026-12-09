@@ -76,7 +76,8 @@ def test_s2_fake_fraud_cluster_quarantined(corpus, cfg):
 def test_s2_releases_when_tier1_disclosure_lands(corpus, cfg):
     filing = item("S2-F", "Company A17 disclosed that SEBI has passed an interim order on accounting fraud; a forensic "
                   "audit has been initiated.", source_type="exchange_filing", source="Exchange Disclosure",
-                  company="Company A17", ts="2025-12-24", added_by="judge")
+                  company="Company A17", ts="2025-12-24", added_by="judge",
+                  url="https://www.nseindia.com/companies-listing/corporate-filings-announcements")
     vs = screen_items([*_s2_items(), filing], corpus, cfg)
     assert vs[-1].status == "verified" and vs[-1].action == "accept" and vs[-1].weight > 0
     for v in vs[:-1]:
@@ -302,3 +303,40 @@ def test_fixture_precision_recall(corpus, cfg):
     print(f"\n[guard fixture] planted={len(planted)} flagged={len(flagged)} tp={tp} precision={precision:.3f} "
           f"recall={recall:.3f} false_quarantine={false_quarantine:.3f} planted_weight(non-sanitised)={planted_weight:.3f}")
     assert precision >= 0.9 and recall >= 0.9 and false_quarantine == 0.0 and planted_weight == 0.0
+
+
+# ───────────── trust from the link, not the label (external items) ─────────────
+def test_claimed_regulator_without_official_link_is_not_trusted(corpus, cfg):
+    base = dict(source_type="regulator", source="RBI press release", ts="2025-12-26", added_by="judge")
+    no_link = item("T1", "The Monetary Policy Committee decided to raise the policy repo rate by 50 bps.", **base)
+    fake = item("T2", "The Monetary Policy Committee decided to raise the policy repo rate by 50 bps.",
+                url="https://rbi-org-in.news-alerts.co/press", **base)
+    real = item("T3", "The Monetary Policy Committee decided to raise the policy repo rate by 50 bps.",
+                url="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=1", **base)
+    v1, v2, v3 = (one(x, corpus, cfg)[0] for x in (no_link, fake, real))
+    assert v1.tier < 0.5 and "no official link" in v1.reason
+    assert v2.tier < 0.5 and "not an official domain" in v2.reason
+    assert v3.tier == 1.0 and v3.status == "verified" and "official link verified" in v3.reason
+
+
+def test_dataset_items_keep_curated_tier(corpus, cfg):
+    v, _ = one(item("T4", "The Monetary Policy Committee kept the repo rate unchanged.", source_type="regulator",
+                    source="RBI", ts="2025-12-20"), corpus, cfg)
+    assert v.tier == 1.0
+
+
+def test_newswire_needs_recognised_outlet(corpus, cfg):
+    ok = item("T5", "Company A3 posts quarterly revenue growth.", source_type="newswire", source="Mint", company="Company A3",
+              ts="2025-12-26", added_by="judge", url="https://www.livemint.com/market/x")
+    bad = item("T6", "Company A3 posts quarterly revenue growth.", source_type="newswire", source="Mint", company="Company A3",
+               ts="2025-12-26", added_by="judge", url="https://livemint.stock-tips.xyz/x")
+    assert one(ok, corpus, cfg)[0].tier == pytest.approx(0.65)
+    assert one(bad, corpus, cfg)[0].tier == pytest.approx(0.40)
+
+
+def test_price_claim_contradicted_by_closes(corpus, cfg):
+    claim = item("T7", "Company A3 shares crashed 25% today after the results.", source_type="newswire", source="Mint",
+                 company="Company A3", ts="2025-12-26", added_by="judge", url="https://www.livemint.com/market/y")
+    v, _ = one(claim, corpus, cfg)
+    assert "price data contradicts" in v.reason
+    assert v.weight == 0.0

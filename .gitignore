@@ -15,3 +15,5 @@ backend/data/market/
 backend/cache/*
 !backend/cache/.gitkeep
 backend/data/market_wide/
+.venv-train/
+llm_server/finetune/out/
