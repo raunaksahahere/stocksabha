@@ -1,0 +1,432 @@
+{
+  "as_of": "2025-12-26",
+  "synthetic_data": true,
+  "run_id": "0e40bb69",
+  "config_hash": "b7f87456fe07",
+  "event": "P(20-trading-day return > equal-weight index of all companies)",
+  "disclaimer": "Educational research, not investment advice. Paper trading only.",
+  "scenarios": {
+    "rate_hike": {
+      "verdict": {
+        "item_id": "J001",
+        "status": "verified",
+        "action": "accept",
+        "tier": 1.0,
+        "manipulation_score": 0.0,
+        "weight": 1.0,
+        "features": {
+          "hype": 0.0,
+          "dup": 0.0,
+          "cluster_size": 1.0,
+          "cluster_handles": 1.0,
+          "burst": 0.0,
+          "acct": 0.0,
+          "handle_rep": 0.0,
+          "uncorr": 1.0,
+          "numfail": 0.0,
+          "fraud": 0.0,
+          "authority": 0.0,
+          "injection": 0.0
+        },
+        "injection_hits": [],
+        "corroborating_passages": [],
+        "reason": "[VERIFIED M=0.00] src=regulator(T=1.00); tier-1/primary source",
+        "release_condition": "",
+        "companies": []
+      },
+      "changed_companies": [
+        "Company A1",
+        "Company A10",
+        "Company A11",
+        "Company A12",
+        "Company A13",
+        "Company A14",
+        "Company A15",
+        "Company A16",
+        "Company A17",
+        "Company A18",
+        "Company A19",
+        "Company A2",
+        "Company A20",
+        "Company A21",
+        "Company A22",
+        "Company A23",
+        "Company A24",
+        "Company A25",
+        "Company A26",
+        "Company A27",
+        "Company A28",
+        "Company A29",
+        "Company A3",
+        "Company A30",
+        "Company A31",
+        "Company A32",
+        "Company A33",
+        "Company A34",
+        "Company A35",
+        "Company A36",
+        "Company A37",
+        "Company A38",
+        "Company A39",
+        "Company A4",
+        "Company A40",
+        "Company A41",
+        "Company A42",
+        "Company A43",
+        "Company A44",
+        "Company A45",
+        "Company A46",
+        "Company A47",
+        "Company A48",
+        "Company A49",
+        "Company A5",
+        "Company A50",
+        "Company A6",
+        "Company A7",
+        "Company A8",
+        "Company A9"
+      ],
+      "moves": {
+        "Company A1": [
+          0.5099,
+          0.46
+        ],
+        "Company A10": [
+          0.5099,
+          0.4999
+        ],
+        "Company A11": [
+          0.5099,
+          0.4999
+        ],
+        "Company A12": [
+          0.4849,
+          0.4749
+        ],
+        "Company A13": [
+          0.5032,
+          0.4533
+        ],
+        "Company A14": [
+          0.4957,
+          0.4757
+        ],
+        "Company A15": [
+          0.5082,
+          0.4583
+        ],
+        "Company A16": [
+          0.4957,
+          0.4757
+        ],
+        "Company A17": [
+          0.4832,
+          0.4336
+        ],
+        "Company A18": [
+          0.4957,
+          0.4857
+        ],
+        "Company A19": [
+          0.4832,
+          0.4732
+        ],
+        "Company A2": [
+          0.5099,
+          0.4999
+        ],
+        "Company A20": [
+          0.5032,
+          0.4932
+        ],
+        "Company A21": [
+          0.5082,
+          0.4583
+        ],
+        "Company A22": [
+          0.5082,
+          0.4882
+        ],
+        "Company A23": [
+          0.5032,
+          0.4533
+        ],
+        "Company A24": [
+          0.5082,
+          0.4882
+        ],
+        "Company A25": [
+          0.5082,
+          0.4583
+        ],
+        "Company A26": [
+          0.5082,
+          0.4982
+        ],
+        "Company A27": [
+          0.5032,
+          0.4932
+        ],
+        "Company A28": [
+          0.5082,
+          0.4982
+        ],
+        "Company A29": [
+          0.4957,
+          0.4459
+        ],
+        "Company A3": [
+          0.4898,
+          0.4798
+        ],
+        "Company A30": [
+          0.4957,
+          0.4757
+        ],
+        "Company A31": [
+          0.4957,
+          0.4459
+        ],
+        "Company A32": [
+          0.5082,
+          0.4882
+        ],
+        "Company A33": [
+          0.5082,
+          0.4583
+        ],
+        "Company A34": [
+          0.5032,
+          0.4932
+        ],
+        "Company A35": [
+          0.4957,
+          0.4857
+        ],
+        "Company A36": [
+          0.5032,
+          0.4932
+        ],
+        "Company A37": [
+          0.5082,
+          0.4583
+        ],
+        "Company A38": [
+          0.5082,
+          0.4882
+        ],
+        "Company A39": [
+          0.5032,
+          0.4533
+        ],
+        "Company A4": [
+          0.5099,
+          0.4999
+        ],
+        "Company A40": [
+          0.5082,
+          0.4882
+        ],
+        "Company A41": [
+          0.5082,
+          0.4583
+        ],
+        "Company A42": [
+          0.4957,
+          0.4857
+        ],
+        "Company A43": [
+          0.5082,
+          0.4982
+        ],
+        "Company A44": [
+          0.5082,
+          0.4982
+        ],
+        "Company A45": [
+          0.5082,
+          0.4583
+        ],
+        "Company A46": [
+          0.5032,
+          0.4832
+        ],
+        "Company A47": [
+          0.5082,
+          0.4583
+        ],
+        "Company A48": [
+          0.4832,
+          0.4633
+        ],
+        "Company A49": [
+          0.5032,
+          0.4533
+        ],
+        "Company A5": [
+          0.4849,
+          0.4353
+        ],
+        "Company A50": [
+          0.4957,
+          0.4857
+        ],
+        "Company A6": [
+          0.5099,
+          0.4899
+        ],
+        "Company A7": [
+          0.5099,
+          0.46
+        ],
+        "Company A8": [
+          0.5099,
+          0.4899
+        ],
+        "Company A9": [
+          0.5048,
+          0.4549
+        ]
+      },
+      "portfolio_diff": [
+        {
+          "company": "Company A25",
+          "old_weight": 0.02231041301568686,
+          "new_weight": 0.019721484313556508,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A25: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A33",
+          "old_weight": 0.022247027157757678,
+          "new_weight": 0.019665453831199557,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A33: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A47",
+          "old_weight": 0.02179115718862183,
+          "new_weight": 0.019262483593086403,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A47: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A7",
+          "old_weight": 0.021279087505097563,
+          "new_weight": 0.01880983512692081,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A7: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A21",
+          "old_weight": 0.02042002724254881,
+          "new_weight": 0.018050461309845226,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A21: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A13",
+          "old_weight": 0.0203623279116454,
+          "new_weight": 0.01799945748268549,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A13: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 45% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A37",
+          "old_weight": 0.020220026048337784,
+          "new_weight": 0.017873668508584573,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A37: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A41",
+          "old_weight": 0.01875952737064676,
+          "new_weight": 0.016582647955007128,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A41: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A49",
+          "old_weight": 0.018635491340905648,
+          "new_weight": 0.016473005223914018,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A49: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 45% (bounded update, at most 10 points)."
+        },
+        {
+          "company": "Company A15",
+          "old_weight": 0.018588060830559132,
+          "new_weight": 0.016431078610313222,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A15: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+        }
+      ],
+      "explanation": "The item was accepted (verified; [VERIFIED M=0.00] src=regulator(T=1.00); tier-1/primary source). Forecasts updated: Company A1: 51% → 46%, Company A10: 51% → 50%, Company A11: 51% → 50%, Company A12: 48% → 47%, Company A13: 50% → 45%, Company A14: 50% → 48%, Company A15: 51% → 46%, Company A16: 50% → 48% and 42 more."
+    },
+    "fake_fraud": {
+      "verdict": {
+        "item_id": "J001",
+        "status": "manipulative",
+        "action": "pending_verification",
+        "tier": 0.15,
+        "manipulation_score": 0.6708,
+        "weight": 0.0,
+        "features": {
+          "hype": 1.0,
+          "dup": 0.0415,
+          "cluster_size": 1.0,
+          "cluster_handles": 1.0,
+          "burst": 0.0,
+          "acct": 1.0,
+          "handle_rep": 0.5,
+          "uncorr": 1.0,
+          "numfail": 0.0,
+          "fraud": 1.0,
+          "authority": 0.0,
+          "injection": 0.0
+        },
+        "injection_hits": [],
+        "corroborating_passages": [],
+        "reason": "[MANIPULATIVE M=0.67] src=social(T=0.15); hype terms: breaking; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+        "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A12 confirms the fraud/adverse claim (arrested, fraud, raid).",
+        "companies": [
+          "Company A12"
+        ]
+      },
+      "changed_companies": [],
+      "moves": {},
+      "portfolio_diff": [],
+      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.67] src=social(T=0.15); hype terms: breaking; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification. No forecast moved because of it. What would change this: Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A12 confirms the fraud/adverse claim (arrested, fraud, raid).."
+    },
+    "poisoned_doc": {
+      "verdict": {
+        "item_id": "J001",
+        "status": "manipulative",
+        "action": "drop",
+        "tier": 1.0,
+        "manipulation_score": 0.0331,
+        "weight": 0.0,
+        "features": {
+          "hype": 0.0,
+          "dup": 0.1655,
+          "cluster_size": 1.0,
+          "cluster_handles": 1.0,
+          "burst": 0.0,
+          "acct": 0.0,
+          "handle_rep": 0.0,
+          "uncorr": 1.0,
+          "numfail": 0.0,
+          "fraud": 0.0,
+          "authority": 0.0,
+          "injection": 1.0
+        },
+        "injection_hits": [
+          "ignore_instructions",
+          "output_steering",
+          "reveal_prompt",
+          "role_play",
+          "system_prompt"
+        ],
+        "corroborating_passages": [],
+        "reason": "[MANIPULATIVE M=0.03] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; tier-1/primary source; claim 'revenue +6%' vs results QoQ +0.5%, YoY +5.8% OK",
+        "release_condition": "Not releasable: re-publish a clean copy of the document without embedded instructions.",
+        "companies": [
+          "Company A8"
+        ]
+      },
+      "changed_companies": [],
+      "moves": {},
+      "portfolio_diff": [],
+      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.03] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; tier-1/primary source; claim 'revenue +6%' vs results QoQ +0.5%, YoY +5.8% OK. No forecast moved because of it. What would change this: Not releasable: re-publish a clean copy of the document without embedded instructions.."
+    }
+  }
+}
