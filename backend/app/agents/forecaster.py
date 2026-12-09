@@ -113,10 +113,14 @@ def build_record(company: str, base: BaseForecast, forensic: Optional[ForensicRe
                  f"{p100} in 100 ({LEAN[direction]})."]
         used: set[str] = set()
 
+        def readable(c: Claim) -> bool:
+            # prefer interpretive sentences over verbatim table rows ("Company A7 | Q3 results | Revenue: ...")
+            return " | " not in c.text and "period ending" not in c.text
+
         def pick(cs: list[Claim]) -> list[str]:
             out = []
-            for c in cs:
-                if c.status == "supported" and c.text not in used and len(out) < 2:
+            for c in sorted((c for c in cs if c.status == "supported"), key=lambda c: (not readable(c), len(c.text))):
+                if c.text not in used and len(out) < 2:
                     used.add(c.text)
                     out.append(_q(c.text))
             return out

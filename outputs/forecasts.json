@@ -1,7 +1,7 @@
 {
   "as_of": "2025-12-26",
   "synthetic_data": true,
-  "run_id": "f382f8d2",
+  "run_id": "be13adec",
   "config_hash": "9e3f6058bc22",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
@@ -13,7 +13,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A1 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 329.3 Cr) was above PAT (Rs 283.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 2,468.9 Cr to Rs 2,723.9 Cr year on year and PAT rose from Rs 243.6 Cr to Rs 283.9 Cr.\". Verified points against: \"Company A1 20-day return versus equal-weight index -5.2 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A1 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 2,468.9 Cr to Rs 2,723.9 Cr year on year and PAT rose from Rs 243.6 Cr to Rs 283.9 Cr.\"; \"Cash flow from operations (Rs 329.3 Cr) was above PAT (Rs 283.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A1 20-day return versus equal-weight index -5.2 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -166,7 +166,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A2 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 162.4 Cr) was broadly in line with PAT (Rs 173.4 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 2,132.0 Cr to Rs 2,498.7 Cr year on year and PAT rose from Rs 123.6 Cr to Rs 173.4 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A2 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A2 20-day return versus equal-weight index 4.9 percentage points\"; \"Revenue grew from Rs 2,132.0 Cr to Rs 2,498.7 Cr year on year and PAT rose from Rs 123.6 Cr to Rs 173.4 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -332,7 +332,7 @@
       "direction": "neutral",
       "probability": 0.4881,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A3 beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 5,349.8 Cr to Rs 6,484.8 Cr year on year and PAT rose from Rs 680.5 Cr to Rs 806.1 Cr.\"; \"Company A3 20-day return versus equal-weight index 6.1 percentage points\". Verified points against: \"Company A3 Q3 results (period ending 2024-09-19): Revenue: Rs 5,349.8 Cr; Receivables: Rs 2,448.9 Cr.\"; \"Cash flow from operations (Rs 382.6 Cr) was well below PAT (Rs 806.1 Cr) in the latest quarter, and trailing four-quarter cash conversion is weak.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A3 beats the index at about 49 in 100 (lean: neutral). Verified points for: \"Company A3 20-day return versus equal-weight index 6.1 percentage points\"; \"The company upgraded its core banking system and system controls; instruction manuals were updated.\". Verified points against: \"The filing says the auditors have drawn attention to an Emphasis of Matter.\"; \"Promoter pledge stood at 26.6% in the latest results, a governance and forced-selling risk.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -676,7 +676,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A4 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,554.2 Cr) was broadly in line with PAT (Rs 1,579.5 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 9,110.3 Cr to Rs 10,335.7 Cr year on year and PAT rose from Rs 1,233.0 Cr to Rs 1,579.5 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A4 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A4 20-day return versus equal-weight index 5.8 percentage points\"; \"Revenue grew from Rs 9,110.3 Cr to Rs 10,335.7 Cr year on year and PAT rose from Rs 1,233.0 Cr to Rs 1,579.5 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -827,7 +827,7 @@
       "direction": "neutral",
       "probability": 0.4832,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A5 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 1,126.6 Cr to Rs 1,245.2 Cr year on year and PAT rose from Rs 133.3 Cr to Rs 149.9 Cr.\"; \"Total debt of Rs 235.6 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A5 Q3 results (period ending 2024-09-19): Revenue: Rs 1,126.6 Cr; Receivables: Rs 802.7 Cr.\"; \"Cash flow from operations (Rs 31.9 Cr) was well below PAT (Rs 149.9 Cr) in the latest quarter, and trailing four-quarter cash conversion is weak.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A5 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 235.6 Cr is modest relative to the company's net worth.\"; \"Company A5 20-day return versus equal-weight index 9.6 percentage points\". Verified points against: \"The filing says the auditors have drawn attention to an Emphasis of Matter.\"; \"Promoter pledge stood at 30.5% in the latest results, a governance and forced-selling risk.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -1127,7 +1127,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A6 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 366.7 Cr) was broadly in line with PAT (Rs 403.8 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 5,863.6 Cr to Rs 6,499.2 Cr year on year and PAT rose from Rs 273.5 Cr to Rs 403.8 Cr.\". Verified points against: \"Company A6 20-day return versus equal-weight index -2.8 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A6 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 5,863.6 Cr to Rs 6,499.2 Cr year on year and PAT rose from Rs 273.5 Cr to Rs 403.8 Cr.\"; \"Cash flow from operations (Rs 366.7 Cr) was broadly in line with PAT (Rs 403.8 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A6 20-day return versus equal-weight index -2.8 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -1295,7 +1295,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A7 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 854.2 Cr) was broadly in line with PAT (Rs 968.2 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Total debt of Rs 872.5 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A7 20-day return versus equal-weight index -0.3 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A7 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 872.5 Cr is modest relative to the company's net worth.\"; \"Cash flow from operations (Rs 854.2 Cr) was broadly in line with PAT (Rs 968.2 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A7 20-day return versus equal-weight index -0.3 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -1412,7 +1412,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A8 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 974.5 Cr) was above PAT (Rs 897.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Total debt of Rs 2,523.2 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A8 Q3 results (period ending 2024-09-19): Revenue: Rs 8,772.4 Cr; EBITDA: Rs 1,836.0 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A8 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Company A8 20-day return versus equal-weight index 3.0 percentage points\"; \"Total debt of Rs 2,523.2 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A8 Q3 results (period ending 2024-09-19): Revenue: Rs 8,772.4 Cr; EBITDA: Rs 1,836.0 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -1676,7 +1676,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A10 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,038.8 Cr) was above PAT (Rs 869.4 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 8,890.6 Cr to Rs 10,683.5 Cr year on year and PAT rose from Rs 654.4 Cr to Rs 869.4 Cr.\". Verified points against: \"Company A10 20-day return versus equal-weight index -6.4 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A10 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 8,890.6 Cr to Rs 10,683.5 Cr year on year and PAT rose from Rs 654.4 Cr to Rs 869.4 Cr.\"; \"Cash flow from operations (Rs 1,038.8 Cr) was above PAT (Rs 869.4 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A10 20-day return versus equal-weight index -6.4 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -1822,7 +1822,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A11 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 986.2 Cr) was broadly in line with PAT (Rs 1,032.2 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 8,178.5 Cr to Rs 8,826.1 Cr year on year and PAT rose from Rs 889.2 Cr to Rs 1,032.2 Cr.\". Verified points against: \"Company A11 20-day return versus equal-weight index -5.4 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A11 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 2,673.2 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 8,178.5 Cr to Rs 8,826.1 Cr year on year and PAT rose from Rs 889.2 Cr to Rs 1,032.2 Cr.\". Verified points against: \"Company A11 20-day return versus equal-weight index -5.4 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -1968,7 +1968,7 @@
       "direction": "neutral",
       "probability": 0.4832,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A12 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 7,888.8 Cr to Rs 8,653.3 Cr year on year and PAT rose from Rs 1,081.1 Cr to Rs 1,301.2 Cr.\"; \"Total debt of Rs 2,412.1 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A12 Q3 results (period ending 2024-09-19): Revenue: Rs 7,888.8 Cr; Receivables: Rs 4,133.1 Cr.\"; \"Cash flow from operations (Rs 359.5 Cr) was well below PAT (Rs 1,301.2 Cr) in the latest quarter, and trailing four-quarter cash conversion is weak.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A12 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Company A12 20-day return versus equal-weight index 5.9 percentage points\"; \"Total debt of Rs 2,412.1 Cr is modest relative to the company's net worth.\". Verified points against: \"The filing says the auditors have drawn attention to an Emphasis of Matter.\"; \"Promoter pledge stood at 39.4% in the latest results, a governance and forced-selling risk.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -2305,7 +2305,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A13 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,500.7 Cr) was above PAT (Rs 1,223.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Total debt of Rs 2,999.5 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A13 20-day return versus equal-weight index -0.9 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A13 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 2,999.5 Cr is modest relative to the company's net worth.\"; \"Cash flow from operations (Rs 1,500.7 Cr) was above PAT (Rs 1,223.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A13 20-day return versus equal-weight index -0.9 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -2422,7 +2422,7 @@
       "direction": "neutral",
       "probability": 0.4957,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A14 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 452.8 Cr) was above PAT (Rs 431.0 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A14 Q3 results (period ending 2024-09-19): Revenue: Rs 6,544.5 Cr; EBITDA: Rs 996.5 Cr.\"; \"Company A14 20-day return versus equal-weight index -5.9 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A14 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 452.8 Cr) was above PAT (Rs 431.0 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A14 20-day return versus equal-weight index -5.9 percentage points\"; \"Company A14 Q3 results (period ending 2024-09-19): Revenue: Rs 6,544.5 Cr; EBITDA: Rs 996.5 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -2582,7 +2582,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A15 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 352.4 Cr) was broadly in line with PAT (Rs 353.1 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 1,817.7 Cr to Rs 1,940.5 Cr year on year and PAT rose from Rs 297.2 Cr to Rs 353.1 Cr.\". Verified points against: \"Company A15 20-day return versus equal-weight index -13.7 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A15 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 397.3 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 1,817.7 Cr to Rs 1,940.5 Cr year on year and PAT rose from Rs 297.2 Cr to Rs 353.1 Cr.\". Verified points against: \"Company A15 20-day return versus equal-weight index -13.7 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -2765,7 +2765,7 @@
       "direction": "neutral",
       "probability": 0.4957,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A16 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 309.3 Cr) was above PAT (Rs 259.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A16 Q3 results (period ending 2024-09-19): Revenue: Rs 3,041.4 Cr; EBITDA: Rs 527.4 Cr.\"; \"Company A16 20-day return versus equal-weight index -1.1 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A16 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 309.3 Cr) was above PAT (Rs 259.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A16 20-day return versus equal-weight index -1.1 percentage points\"; \"Company A16 Q3 results (period ending 2024-09-19): Revenue: Rs 3,041.4 Cr; EBITDA: Rs 527.4 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -2903,7 +2903,7 @@
       "direction": "neutral",
       "probability": 0.4832,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A17 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 5,062.0 Cr to Rs 5,654.7 Cr year on year and PAT rose from Rs 475.4 Cr to Rs 533.0 Cr.\". Verified points against: \"Company A17 Q3 results (period ending 2024-09-19): Revenue: Rs 5,062.0 Cr; Receivables: Rs 2,211.5 Cr.\"; \"Cash flow from operations (Rs 152.0 Cr) was well below PAT (Rs 533.0 Cr) in the latest quarter, and trailing four-quarter cash conversion is weak.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A17 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 5,062.0 Cr to Rs 5,654.7 Cr year on year and PAT rose from Rs 475.4 Cr to Rs 533.0 Cr.\". Verified points against: \"Company A17 20-day return versus equal-weight index -6.0 percentage points\"; \"The filing says the auditors have drawn attention to an Emphasis of Matter.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -3355,7 +3355,7 @@
       "direction": "neutral",
       "probability": 0.4832,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A19 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 2,943.0 Cr to Rs 3,142.5 Cr year on year and PAT rose from Rs 328.1 Cr to Rs 332.8 Cr.\"; \"Total debt of Rs 578.7 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A19 Q3 results (period ending 2024-09-19): Revenue: Rs 2,943.0 Cr; Receivables: Rs 1,851.5 Cr.\"; \"Cash flow from operations (Rs 144.3 Cr) was well below PAT (Rs 332.8 Cr) in the latest quarter, and trailing four-quarter cash conversion is weak.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A19 beats the index at about 48 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 578.7 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 2,943.0 Cr to Rs 3,142.5 Cr year on year and PAT rose from Rs 328.1 Cr to Rs 332.8 Cr.\". Verified points against: \"Company A19 20-day return versus equal-weight index -5.0 percentage points\"; \"The filing says the auditors have drawn attention to an Emphasis of Matter.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:GROWTH",
@@ -3670,7 +3670,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A20 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 455.7 Cr) was above PAT (Rs 393.8 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 1,895.1 Cr to Rs 2,124.1 Cr year on year and PAT rose from Rs 345.2 Cr to Rs 393.8 Cr.\". Verified points against: \"Company A20 20-day return versus equal-weight index -11.8 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A20 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 1,895.1 Cr to Rs 2,124.1 Cr year on year and PAT rose from Rs 345.2 Cr to Rs 393.8 Cr.\"; \"Cash flow from operations (Rs 455.7 Cr) was above PAT (Rs 393.8 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A20 20-day return versus equal-weight index -11.8 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -3838,7 +3838,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A21 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 100.1 Cr) was above PAT (Rs 85.5 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 949.4 Cr to Rs 1,009.8 Cr year on year and PAT rose from Rs 78.4 Cr to Rs 85.5 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A21 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A21 20-day return versus equal-weight index 7.3 percentage points\"; \"Revenue grew from Rs 949.4 Cr to Rs 1,009.8 Cr year on year and PAT rose from Rs 78.4 Cr to Rs 85.5 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -3982,7 +3982,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A22 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 233.3 Cr) was broadly in line with PAT (Rs 248.4 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Total debt of Rs 346.3 Cr is modest relative to the company's net worth.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A22 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 346.3 Cr is modest relative to the company's net worth.\"; \"Company A22 20-day return versus equal-weight index 9.7 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -4106,7 +4106,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A23 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 450.9 Cr) was above PAT (Rs 446.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Company A23 20-day return versus equal-weight index 0.3 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A23 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Company A23 20-day return versus equal-weight index 0.3 percentage points\"; \"Cash flow from operations (Rs 450.9 Cr) was above PAT (Rs 446.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -4228,7 +4228,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A24 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,027.1 Cr) was above PAT (Rs 878.4 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 7,518.4 Cr to Rs 8,696.4 Cr year on year and PAT rose from Rs 770.5 Cr to Rs 878.4 Cr.\". Verified points against: \"Company A24 20-day return versus equal-weight index -7.5 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A24 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 3,197.4 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 7,518.4 Cr to Rs 8,696.4 Cr year on year and PAT rose from Rs 770.5 Cr to Rs 878.4 Cr.\". Verified points against: \"Company A24 20-day return versus equal-weight index -7.5 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -4374,7 +4374,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A25 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 852.3 Cr) was above PAT (Rs 834.1 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 6,210.5 Cr to Rs 7,417.3 Cr year on year and PAT rose from Rs 752.4 Cr to Rs 834.1 Cr.\". Verified points against: \"Company A25 20-day return versus equal-weight index -7.9 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A25 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 2,885.7 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 6,210.5 Cr to Rs 7,417.3 Cr year on year and PAT rose from Rs 752.4 Cr to Rs 834.1 Cr.\". Verified points against: \"Company A25 20-day return versus equal-weight index -7.9 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -4535,7 +4535,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A26 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 400.5 Cr) was above PAT (Rs 340.7 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 2,877.3 Cr to Rs 3,288.7 Cr year on year and PAT rose from Rs 256.4 Cr to Rs 340.7 Cr.\". Verified points against: \"Company A26 20-day return versus equal-weight index -3.2 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A26 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 2,877.3 Cr to Rs 3,288.7 Cr year on year and PAT rose from Rs 256.4 Cr to Rs 340.7 Cr.\"; \"Cash flow from operations (Rs 400.5 Cr) was above PAT (Rs 340.7 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A26 20-day return versus equal-weight index -3.2 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -4688,7 +4688,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A27 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 378.1 Cr) was broadly in line with PAT (Rs 393.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 2,286.0 Cr to Rs 2,426.2 Cr year on year and PAT rose from Rs 357.2 Cr to Rs 393.6 Cr.\". Verified points against: \"Company A27 20-day return versus equal-weight index -7.2 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A27 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 2,286.0 Cr to Rs 2,426.2 Cr year on year and PAT rose from Rs 357.2 Cr to Rs 393.6 Cr.\"; \"Cash flow from operations (Rs 378.1 Cr) was broadly in line with PAT (Rs 393.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A27 20-day return versus equal-weight index -7.2 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -4819,7 +4819,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A28 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 480.6 Cr) was broadly in line with PAT (Rs 553.8 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 3,246.0 Cr to Rs 3,641.8 Cr year on year and PAT rose from Rs 476.4 Cr to Rs 553.8 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A28 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 615.4 Cr is modest relative to the company's net worth.\"; \"Company A28 20-day return versus equal-weight index 21.7 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -4985,7 +4985,7 @@
       "direction": "neutral",
       "probability": 0.4957,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A29 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 306.2 Cr) was broadly in line with PAT (Rs 354.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A29 Q3 results (period ending 2024-09-19): Revenue: Rs 4,603.3 Cr; EBITDA: Rs 738.6 Cr.\"; \"Company A29 20-day return versus equal-weight index -6.4 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A29 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 306.2 Cr) was broadly in line with PAT (Rs 354.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A29 20-day return versus equal-weight index -6.4 percentage points\"; \"Company A29 Q3 results (period ending 2024-09-19): Revenue: Rs 4,603.3 Cr; EBITDA: Rs 738.6 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -5123,7 +5123,7 @@
       "direction": "neutral",
       "probability": 0.4957,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A30 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 663.5 Cr) was broadly in line with PAT (Rs 699.5 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Total debt of Rs 2,009.0 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A30 Q3 results (period ending 2024-09-19): Revenue: Rs 7,554.2 Cr; EBITDA: Rs 1,496.7 Cr.\"; \"Company A30 20-day return versus equal-weight index -1.4 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A30 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 2,009.0 Cr is modest relative to the company's net worth.\"; \"Cash flow from operations (Rs 663.5 Cr) was broadly in line with PAT (Rs 699.5 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A30 20-day return versus equal-weight index -1.4 percentage points\"; \"Company A30 Q3 results (period ending 2024-09-19): Revenue: Rs 7,554.2 Cr; EBITDA: Rs 1,496.7 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -5276,7 +5276,7 @@
       "direction": "neutral",
       "probability": 0.4957,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A31 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 210.1 Cr) was broadly in line with PAT (Rs 237.1 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Total debt of Rs 200.1 Cr is modest relative to the company's net worth.\". Verified points against: \"Revenue fell from Rs 1,586.5 Cr to Rs 1,450.8 Cr year on year.\"; \"Company A31 20-day return versus equal-weight index -1.9 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A31 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 200.1 Cr is modest relative to the company's net worth.\"; \"Cash flow from operations (Rs 210.1 Cr) was broadly in line with PAT (Rs 237.1 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Revenue fell from Rs 1,586.5 Cr to Rs 1,450.8 Cr year on year.\"; \"Company A31 20-day return versus equal-weight index -1.9 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -5449,7 +5449,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A32 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,211.0 Cr) was above PAT (Rs 1,162.3 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 6,209.1 Cr to Rs 7,307.3 Cr year on year and PAT rose from Rs 965.4 Cr to Rs 1,162.3 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A32 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A32 20-day return versus equal-weight index 0.9 percentage points\"; \"Revenue grew from Rs 6,209.1 Cr to Rs 7,307.3 Cr year on year and PAT rose from Rs 965.4 Cr to Rs 1,162.3 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -5593,7 +5593,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A33 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,376.6 Cr) was above PAT (Rs 1,370.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 8,855.9 Cr to Rs 10,026.5 Cr year on year and PAT rose from Rs 1,160.0 Cr to Rs 1,370.9 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A33 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A33 20-day return versus equal-weight index 2.8 percentage points\"; \"Revenue grew from Rs 8,855.9 Cr to Rs 10,026.5 Cr year on year and PAT rose from Rs 1,160.0 Cr to Rs 1,370.9 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -5722,7 +5722,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A34 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,048.3 Cr) was broadly in line with PAT (Rs 1,081.0 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Company A34 20-day return versus equal-weight index 8.8 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A34 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Company A34 20-day return versus equal-weight index 8.8 percentage points\"; \"Cash flow from operations (Rs 1,048.3 Cr) was broadly in line with PAT (Rs 1,081.0 Cr) in the latest quarter, a sign that reported profit is backed by cash.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -5938,7 +5938,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A36 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 328.7 Cr) was above PAT (Rs 271.4 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Company A36 20-day return versus equal-weight index 7.1 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A36 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Company A36 20-day return versus equal-weight index 7.1 percentage points\"; \"Cash flow from operations (Rs 328.7 Cr) was above PAT (Rs 271.4 Cr) in the latest quarter, a sign that reported profit is backed by cash.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -6038,7 +6038,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A37 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,461.2 Cr) was above PAT (Rs 1,242.7 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 8,667.4 Cr to Rs 9,276.5 Cr year on year and PAT rose from Rs 1,165.6 Cr to Rs 1,242.7 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A37 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A37 20-day return versus equal-weight index 6.2 percentage points\"; \"Revenue grew from Rs 8,667.4 Cr to Rs 9,276.5 Cr year on year and PAT rose from Rs 1,165.6 Cr to Rs 1,242.7 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -6167,7 +6167,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A38 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,469.3 Cr) was broadly in line with PAT (Rs 1,651.0 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 9,283.6 Cr to Rs 10,209.8 Cr year on year and PAT rose from Rs 1,382.3 Cr to Rs 1,651.0 Cr.\". Verified points against: \"Company A38 20-day return versus equal-weight index -0.9 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A38 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Revenue grew from Rs 9,283.6 Cr to Rs 10,209.8 Cr year on year and PAT rose from Rs 1,382.3 Cr to Rs 1,651.0 Cr.\"; \"Cash flow from operations (Rs 1,469.3 Cr) was broadly in line with PAT (Rs 1,651.0 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A38 20-day return versus equal-weight index -0.9 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -6335,7 +6335,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A39 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,481.6 Cr) was above PAT (Rs 1,243.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Company A39 20-day return versus equal-weight index 15.0 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A39 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Company A39 20-day return versus equal-weight index 15.0 percentage points\"; \"Cash flow from operations (Rs 1,481.6 Cr) was above PAT (Rs 1,243.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -6457,7 +6457,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A40 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 529.1 Cr) was broadly in line with PAT (Rs 591.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 3,425.2 Cr to Rs 4,288.6 Cr year on year and PAT rose from Rs 450.8 Cr to Rs 591.9 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A40 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A40 20-day return versus equal-weight index 2.4 percentage points\"; \"Total debt of Rs 1,102.2 Cr is modest relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -6616,7 +6616,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A41 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,674.0 Cr) was above PAT (Rs 1,545.3 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 9,071.1 Cr to Rs 9,755.8 Cr year on year and PAT rose from Rs 1,319.2 Cr to Rs 1,545.3 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A41 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A41 20-day return versus equal-weight index 1.2 percentage points\"; \"Total debt of Rs 1,573.8 Cr is modest relative to the company's net worth.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -6804,7 +6804,7 @@
       "direction": "neutral",
       "probability": 0.4957,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A42 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 273.4 Cr) was broadly in line with PAT (Rs 273.7 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Other income (Rs 120.4 Cr) was a large share of profit (PAT Rs 273.7 Cr) in the latest quarter, so part of earnings is non-core.\"; \"Company A42 20-day return versus equal-weight index -9.7 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A42 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 273.4 Cr) was broadly in line with PAT (Rs 273.7 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A42 20-day return versus equal-weight index -9.7 percentage points\"; \"Other income (Rs 120.4 Cr) was a large share of profit (PAT Rs 273.7 Cr) in the latest quarter, so part of earnings is non-core.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -6935,7 +6935,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A43 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 634.4 Cr) was above PAT (Rs 608.7 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 3,409.4 Cr to Rs 3,912.4 Cr year on year and PAT rose from Rs 541.2 Cr to Rs 608.7 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A43 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A43 20-day return versus equal-weight index 8.1 percentage points\"; \"Revenue grew from Rs 3,409.4 Cr to Rs 3,912.4 Cr year on year and PAT rose from Rs 541.2 Cr to Rs 608.7 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -7064,7 +7064,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A44 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,265.6 Cr) was broadly in line with PAT (Rs 1,450.2 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 6,587.0 Cr to Rs 8,322.3 Cr year on year and PAT rose from Rs 1,190.0 Cr to Rs 1,450.2 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A44 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A44 20-day return versus equal-weight index 10.7 percentage points\"; \"Revenue grew from Rs 6,587.0 Cr to Rs 8,322.3 Cr year on year and PAT rose from Rs 1,190.0 Cr to Rs 1,450.2 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -7230,7 +7230,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A45 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 597.1 Cr) was above PAT (Rs 518.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 4,407.6 Cr to Rs 5,055.9 Cr year on year and PAT rose from Rs 430.6 Cr to Rs 518.6 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A45 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Company A45 20-day return versus equal-weight index 5.4 percentage points\"; \"Revenue grew from Rs 4,407.6 Cr to Rs 5,055.9 Cr year on year and PAT rose from Rs 430.6 Cr to Rs 518.6 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -7359,7 +7359,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A46 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 464.0 Cr) was above PAT (Rs 443.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Company A46 20-day return versus equal-weight index 18.1 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A46 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Company A46 20-day return versus equal-weight index 18.1 percentage points\"; \"Cash flow from operations (Rs 464.0 Cr) was above PAT (Rs 443.9 Cr) in the latest quarter, a sign that reported profit is backed by cash.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -7459,7 +7459,7 @@
       "direction": "neutral",
       "probability": 0.5082,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A47 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 742.5 Cr) was broadly in line with PAT (Rs 802.6 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Revenue grew from Rs 7,781.9 Cr to Rs 9,055.4 Cr year on year and PAT rose from Rs 685.9 Cr to Rs 802.6 Cr.\". Verified points against: \"Company A47 20-day return versus equal-weight index -3.8 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A47 beats the index at about 51 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 2,351.3 Cr is modest relative to the company's net worth.\"; \"Revenue grew from Rs 7,781.9 Cr to Rs 9,055.4 Cr year on year and PAT rose from Rs 685.9 Cr to Rs 802.6 Cr.\". Verified points against: \"Company A47 20-day return versus equal-weight index -3.8 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -7605,7 +7605,7 @@
       "direction": "neutral",
       "probability": 0.4832,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A48 beats the index at about 48 in 100 (lean: neutral). Verified points against: \"Company A48 Q3 results (period ending 2024-09-19): Revenue: Rs 4,457.8 Cr; Receivables: Rs 3,722.7 Cr.\"; \"Cash flow from operations (Rs 156.7 Cr) was well below PAT (Rs 735.3 Cr) in the latest quarter, and trailing four-quarter cash conversion is weak.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A48 beats the index at about 48 in 100 (lean: neutral). Verified points against: \"Company A48 20-day return versus equal-weight index -9.8 percentage points\"; \"The filing says the auditors have drawn attention to an Emphasis of Matter.\".",
       "bull_case": [],
       "bear_case": [
         {
@@ -7866,7 +7866,7 @@
       "direction": "neutral",
       "probability": 0.5032,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A49 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 760.2 Cr) was above PAT (Rs 741.3 Cr) in the latest quarter, a sign that reported profit is backed by cash.\"; \"Total debt of Rs 2,731.2 Cr is modest relative to the company's net worth.\". Verified points against: \"Company A49 20-day return versus equal-weight index -4.2 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A49 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Total debt of Rs 2,731.2 Cr is modest relative to the company's net worth.\"; \"Cash flow from operations (Rs 760.2 Cr) was above PAT (Rs 741.3 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A49 20-day return versus equal-weight index -4.2 percentage points\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
@@ -8020,7 +8020,7 @@
       "direction": "neutral",
       "probability": 0.4957,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A50 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,072.1 Cr) was above PAT (Rs 952.8 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A50 Q3 results (period ending 2024-09-19): Revenue: Rs 8,365.6 Cr; EBITDA: Rs 2,034.4 Cr.\"; \"Company A50 20-day return versus equal-weight index -1.2 percentage points\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that Company A50 beats the index at about 50 in 100 (lean: neutral). Verified points for: \"Cash flow from operations (Rs 1,072.1 Cr) was above PAT (Rs 952.8 Cr) in the latest quarter, a sign that reported profit is backed by cash.\". Verified points against: \"Company A50 20-day return versus equal-weight index -1.2 percentage points\"; \"Company A50 Q3 results (period ending 2024-09-19): Revenue: Rs 8,365.6 Cr; EBITDA: Rs 2,034.4 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",

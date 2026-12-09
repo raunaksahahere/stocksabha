@@ -15,3 +15,5 @@ promptwaves-research/
 # real dataset (when provided) is not redistributed here
 backend/data/real/
 backend/data/market/
+backend/cache/*
+!backend/cache/.gitkeep

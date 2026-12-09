@@ -1,1 +1,0 @@
-{"purpose": "test", "model": "qwen3:4b", "content": "{\n  \"polarity\": \"positive\",\n  \"magnitude\": \"high\"\n}"}
