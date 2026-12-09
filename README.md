@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="StockSabha: an AI research desk that shows its evidence" width="100%">
+  <img src="docs/assets/banner.svg?v=2" alt="StockSabha: an AI research desk that shows its evidence" width="100%">
 </p>
 
 <p align="center">
