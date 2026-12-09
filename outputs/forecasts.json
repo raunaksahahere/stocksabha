@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-09",
   "synthetic_data": false,
-  "run_id": "22cd90e2",
+  "run_id": "ed883b99",
   "config_hash": "21dc3776b57e",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
@@ -190,13 +190,6 @@
           "char_end": 212
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -209,6 +202,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -219,11 +219,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"ADANIPORTS Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 9,126.1 Cr; EBITDA: Rs 5,017.5 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ADANIPORTS: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". ADANIPORTS: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 68.0,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.5353639555355729,
+        "signal": 0.5346257094076129,
         "text_tilt": 0.0235,
         "evidence_tilt": 0.0235,
         "judge_tilt": 0.0,
@@ -378,13 +378,6 @@
           "char_end": 107
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -397,6 +390,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -404,11 +404,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ASIANPAINT: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". ASIANPAINT: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
       "quality_score": 72.3,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.14410596058280814,
+        "signal": 0.142757457902459,
         "text_tilt": -0.004,
         "evidence_tilt": -0.004,
         "judge_tilt": 0.0,
@@ -556,13 +556,6 @@
           "char_end": 76
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -575,6 +568,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -583,11 +583,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"India's Axis Bank slides after quarterly profit falls short of expectations.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". AXISBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". AXISBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.6857430304588135,
+        "signal": 0.6854480571581139,
         "text_tilt": 0.0223,
         "evidence_tilt": 0.0223,
         "judge_tilt": 0.0,
@@ -786,13 +786,6 @@
           "char_end": 215
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -805,6 +798,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -813,11 +813,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"BAJAJ-AUTO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 24,003.2 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJ-AUTO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". BAJAJ-AUTO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 67.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.3972641414618999,
+        "signal": -0.39857097165934235,
         "text_tilt": 0.0341,
         "evidence_tilt": 0.0341,
         "judge_tilt": 0.0,
@@ -1009,13 +1009,6 @@
           "char_end": 330
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -1028,6 +1021,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -1036,11 +1036,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 426,378.5 Cr is high relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJFINSV: Financials is a rate-sensitive sector, and its latest reported debt is 5.1x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". BAJAJFINSV: Financials is a rate-sensitive sector, and its latest reported debt is 5.1x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 63.2,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.3300756166469132,
+        "signal": -0.331889375791452,
         "text_tilt": 0.0196,
         "evidence_tilt": 0.0496,
         "judge_tilt": -0.03,
@@ -1188,13 +1188,6 @@
           "char_end": 326
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -1207,6 +1200,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -1215,11 +1215,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Key facts: Bajaj Finance Raises ₹175 Billion; Targets Market Share Growth; ICICI Securities Lifts Target.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJFINANCE: Financials is a rate-sensitive sector, and its latest reported debt is 3.5x its net worth, so the desk lowered its probability of beating the index from 48% to 45% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". BAJFINANCE: Financials is a rate-sensitive sector, and its latest reported debt is 3.5x its net worth, so the desk lowered its probability of beating the index from 48% to 45% (bounded update, at most 10 points).",
       "quality_score": 56.4,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.4007297543572332,
+        "signal": -0.4025609238360882,
         "text_tilt": -0.026,
         "evidence_tilt": 0.004,
         "judge_tilt": -0.03,
@@ -1431,13 +1431,6 @@
           "char_end": 213
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -1450,6 +1443,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -1461,11 +1461,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"BHARTIARTL 20-day return versus equal-weight index -4.7 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BHARTIARTL: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". BHARTIARTL: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 1.4911243504874883,
+        "signal": 1.4926249711745125,
         "text_tilt": 0.0315,
         "evidence_tilt": 0.0315,
         "judge_tilt": 0.0,
@@ -1701,13 +1701,6 @@
           "char_end": 324
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -1720,6 +1713,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -1727,11 +1727,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BPCL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". BPCL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
       "quality_score": 67.2,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.3939638747503036,
+        "signal": -1.3981647934922878,
         "text_tilt": 0.012,
         "evidence_tilt": 0.012,
         "judge_tilt": 0.0,
@@ -1855,13 +1855,6 @@
           "char_end": 211
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -1874,6 +1867,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -1886,11 +1886,11 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 4,534.9 Cr to Rs 5,541.6 Cr year on year and PAT rose from Rs 520.7 Cr to Rs 721.0 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.6670401918024051,
+        "signal": -0.6691129230339944,
         "text_tilt": 0.03,
         "evidence_tilt": 0.0,
         "judge_tilt": 0.03,
@@ -2079,13 +2079,6 @@
           "char_end": 93
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -2098,6 +2091,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -2106,11 +2106,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"CIPLA Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,837.0 Cr; EBITDA: Rs 2,036.7 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 69.1,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.4824292353369755,
+        "signal": 0.48096490199563574,
         "text_tilt": 0.0183,
         "evidence_tilt": -0.0117,
         "judge_tilt": 0.03,
@@ -2301,13 +2301,6 @@
           "char_end": 213
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -2320,6 +2313,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -2328,11 +2328,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Other income (Rs 2,654.0 Cr) was a large share of profit (PAT Rs 6,516.1 Cr) in the latest quarter, so part of…\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". COALINDIA: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". COALINDIA: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 64.3,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.8224883690254636,
+        "signal": 0.8228569398347467,
         "text_tilt": 0.016,
         "evidence_tilt": 0.016,
         "judge_tilt": 0.0,
@@ -2480,13 +2480,6 @@
           "char_end": 67
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -2499,6 +2492,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -2511,11 +2511,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Other income (Rs 171.9 Cr) was a large share of profit (PAT Rs 505.5 Cr) in the latest quarter, so part of earnings is…\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DABUR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". DABUR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 63.5,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.2631260000548996,
+        "signal": -0.2652213492298465,
         "text_tilt": 0.038,
         "evidence_tilt": 0.008,
         "judge_tilt": 0.03,
@@ -2786,13 +2786,6 @@
           "char_end": 34
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -2805,6 +2798,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -2816,11 +2816,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Divi's Laboratories Share Price falls 2.46%: valuation check.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DIVISLAB: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". DIVISLAB: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 1.3691527272753579,
+        "signal": 1.3711704021495985,
         "text_tilt": 0.0465,
         "evidence_tilt": 0.0165,
         "judge_tilt": 0.03,
@@ -3027,13 +3027,6 @@
           "char_end": 321
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -3046,6 +3039,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -3056,11 +3056,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DLF: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". DLF: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 1.5177146702775288,
+        "signal": 1.519391042746441,
         "text_tilt": -0.0113,
         "evidence_tilt": -0.0113,
         "judge_tilt": 0.0,
@@ -3194,13 +3194,6 @@
           "char_end": 251
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -3213,6 +3206,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -3222,11 +3222,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.3,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.04931165120728036,
+        "signal": -0.05114371395788431,
         "text_tilt": 0.0,
         "evidence_tilt": 0.0,
         "judge_tilt": 0.0,
@@ -3402,13 +3402,6 @@
           "char_end": 94
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -3421,6 +3414,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -3428,11 +3428,11 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 6,071.2 Cr to Rs 7,262.1 Cr year on year and PAT rose from Rs 1,369.5 Cr to Rs 1,573.4 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". EICHERMOT: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". EICHERMOT: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 47% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.2876688342050349,
+        "signal": 0.28664951476950523,
         "text_tilt": 0.05,
         "evidence_tilt": 0.02,
         "judge_tilt": 0.03,
@@ -3695,13 +3695,6 @@
           "char_end": 48
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -3714,6 +3707,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -3721,11 +3721,11 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 35,310.7 Cr to Rs 47,139.1 Cr year on year and PAT rose from Rs 2,369.2 Cr to Rs 4,719.7 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GAIL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". GAIL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 1.1081212713387472,
+        "signal": 1.109632919240227,
         "text_tilt": 0.1014,
         "evidence_tilt": 0.0514,
         "judge_tilt": 0.05,
@@ -3965,13 +3965,6 @@
           "char_end": 330
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -3984,6 +3977,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -3994,11 +3994,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Godrej Properties shares up 1.93% as Nomura upgrades stock to 'Buy', cuts target to Rs 1,900.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GODREJPROP: Realty is a rate-sensitive sector, and its latest reported debt is 1.0x its net worth, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". GODREJPROP: Realty is a rate-sensitive sector, and its latest reported debt is 1.0x its net worth, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points).",
       "quality_score": 48.9,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.8406806056666776,
+        "signal": -1.8462518235039744,
         "text_tilt": -0.0607,
         "evidence_tilt": -0.0107,
         "judge_tilt": -0.05,
@@ -4176,13 +4176,6 @@
           "char_end": 325
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -4195,6 +4188,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -4205,11 +4205,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". GRASIM: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". GRASIM: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 53.4,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.15080770966649856,
+        "signal": 0.15122733525839951,
         "text_tilt": 0.0186,
         "evidence_tilt": 0.0186,
         "judge_tilt": 0.0,
@@ -4460,13 +4460,6 @@
           "char_end": 57
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -4479,6 +4472,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -4488,11 +4488,11 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 30,349.0 Cr to Rs 35,620.0 Cr year on year and PAT rose from Rs 3,843.0 Cr to Rs 5,132.0 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HCLTECH: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". HCLTECH: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.4687356851001194,
+        "signal": -1.472077336926032,
         "text_tilt": 0.0804,
         "evidence_tilt": 0.0304,
         "judge_tilt": 0.05,
@@ -4614,13 +4614,6 @@
           "char_end": 63
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -4633,6 +4626,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -4640,11 +4640,11 @@
         "This view weakens if a newer verified filing contradicts: \"HDFCBANK 20-day return versus equal-weight index 5.8 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HDFCBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". HDFCBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 1.0921376726596554,
+        "signal": 1.0939573253780623,
         "text_tilt": 0.012,
         "evidence_tilt": 0.012,
         "judge_tilt": 0.0,
@@ -4849,13 +4849,6 @@
           "char_end": 78
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -4868,6 +4861,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -4878,11 +4878,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"HEROMOTOCO 20-day return versus equal-weight index -2.3 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HEROMOTOCO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". HEROMOTOCO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.4537588546392798,
+        "signal": -0.4554563034029084,
         "text_tilt": 0.014,
         "evidence_tilt": 0.014,
         "judge_tilt": 0.0,
@@ -5051,13 +5051,6 @@
           "char_end": 76
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -5070,6 +5063,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -5079,11 +5079,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HINDALCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". HINDALCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.3644256255113077,
+        "signal": -0.3657311494723833,
         "text_tilt": 0.004,
         "evidence_tilt": 0.004,
         "judge_tilt": 0.0,
@@ -5208,13 +5208,6 @@
           "char_end": 328
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -5227,6 +5220,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -5234,11 +5234,11 @@
         "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 1,672.0 Cr is modest relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 59.0,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.27092923906419003,
+        "signal": 0.27152751975711353,
         "text_tilt": 0.03,
         "evidence_tilt": 0.0,
         "judge_tilt": 0.03,
@@ -5404,13 +5404,6 @@
           "char_end": 77
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -5423,6 +5416,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -5430,11 +5430,11 @@
         "This view weakens if a newer verified filing contradicts: \"ICICIBANK 20-day return versus equal-weight index 2.0 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ICICIBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". ICICIBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.8715561842616951,
+        "signal": 0.8715201812955679,
         "text_tilt": 0.032,
         "evidence_tilt": 0.032,
         "judge_tilt": 0.0,
@@ -5631,13 +5631,6 @@
           "char_end": 327
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -5650,6 +5643,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -5659,11 +5659,11 @@
         "This view weakens if a newer verified filing contradicts: \"INDUSINDBK 20-day return versus equal-weight index 6.5 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". INDUSINDBK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". INDUSINDBK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.8020097524742125,
+        "signal": -0.8032402904489487,
         "text_tilt": 0.0239,
         "evidence_tilt": 0.0239,
         "judge_tilt": 0.0,
@@ -5690,36 +5690,58 @@
       "horizon_days": 20,
       "event": "outperform_index",
       "direction": "outperform",
-      "probability": 0.5129,
+      "probability": 0.5179,
       "confidence_label": "low",
-      "thesis": "Over the next 4 weeks, the desk puts the chance that INFY beats the index at about 51 in 100 (lean: mild positive). Verified points for: \"INFY 20-day return versus equal-weight index 5.8 percentage points\"; \"Total debt of Rs 51.6 Cr is modest relative to the company's net worth.\". Verified points against: \"Infosys shares drop 4% on Q2, guidance miss; here's what analysts recommend.\"; \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.\".",
+      "thesis": "Over the next 4 weeks, the desk puts the chance that INFY beats the index at about 52 in 100 (lean: mild positive). Verified points for: \"INFY 20-day return versus equal-weight index 5.8 percentage points\"; \"Total debt of Rs 4,956.2 Cr is modest relative to the company's net worth.\". Verified points against: \"Infosys shares drop 4% on Q2, guidance miss; here's what analysts recommend.\"; \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 45,024.1 Cr; EBITDA: Rs 11,406.8 Cr.\".",
       "bull_case": [
         {
           "claim_id": "fund:pos:CFO_PAT",
-          "text": "Cash flow from operations (Rs 101.4 Cr) was above PAT (Rs 81.7 Cr) in the latest quarter, a sign that reported profit is backed by cash.",
+          "text": "Cash flow from operations (Rs 9,739.5 Cr) was above PAT (Rs 7,847.3 Cr) in the latest quarter, a sign that reported profit is backed by cash.",
           "kind": "inference",
           "citations": [
             {
-              "doc_id": "D-90c433ec45",
-              "passage_id": "D-90c433ec45#p-0000",
-              "quote": "INFY | Q2 FY27 results (period ending 2026-09-30) | Revenue: Rs 514.5 Cr | EBITDA: Rs 115.2 Cr | PAT: Rs 81.7 Cr | Cash flow from operations: Rs 101.4 Cr | Receivables: Rs 363.4 Cr | Total debt: Rs 51.6 Cr | Other income: Rs 0.7 Cr.",
+              "doc_id": "D-85564305be",
+              "passage_id": "D-85564305be#p-0000",
+              "quote": "INFY | Q2 FY27 results (period ending 2026-09-30) | Revenue: Rs 49,417.7 Cr | EBITDA: Rs 11,065.0 Cr | PAT: Rs 7,847.3 Cr | Cash flow from operations: Rs 9,739.5 Cr | Receivables: Rs 34,904.6 Cr | Total debt: Rs 4,956.2 Cr | Other income: Rs 67.2 Cr.",
               "char_start": 0,
-              "char_end": 232
+              "char_end": 250
+            }
+          ],
+          "status": "supported"
+        },
+        {
+          "claim_id": "fund:pos:GROWTH",
+          "text": "Revenue grew from Rs 45,024.1 Cr to Rs 49,417.7 Cr year on year and PAT rose from Rs 7,441.9 Cr to Rs 7,847.3 Cr.",
+          "kind": "inference",
+          "citations": [
+            {
+              "doc_id": "D-ba1c090039",
+              "passage_id": "D-ba1c090039#p-0000",
+              "quote": "INFY | Q2 FY26 results (period ending 2025-09-30) | Revenue: Rs 45,024.1 Cr | EBITDA: Rs 11,406.8 Cr | PAT: Rs 7,441.9 Cr | Cash flow from operations: Rs 10,262.6 Cr | Receivables: Rs 33,936.6 Cr | Total debt: Rs 8,745.8 Cr | Other income: Rs 17.7 Cr.",
+              "char_start": 0,
+              "char_end": 251
+            },
+            {
+              "doc_id": "D-85564305be",
+              "passage_id": "D-85564305be#p-0000",
+              "quote": "INFY | Q2 FY27 results (period ending 2026-09-30) | Revenue: Rs 49,417.7 Cr | EBITDA: Rs 11,065.0 Cr | PAT: Rs 7,847.3 Cr | Cash flow from operations: Rs 9,739.5 Cr | Receivables: Rs 34,904.6 Cr | Total debt: Rs 4,956.2 Cr | Other income: Rs 67.2 Cr.",
+              "char_start": 0,
+              "char_end": 250
             }
           ],
           "status": "supported"
         },
         {
           "claim_id": "fund:pos:LEVERAGE",
-          "text": "Total debt of Rs 51.6 Cr is modest relative to the company's net worth.",
+          "text": "Total debt of Rs 4,956.2 Cr is modest relative to the company's net worth.",
           "kind": "inference",
           "citations": [
             {
-              "doc_id": "D-90c433ec45",
-              "passage_id": "D-90c433ec45#p-0000",
-              "quote": "INFY | Q2 FY27 results (period ending 2026-09-30) | Revenue: Rs 514.5 Cr | EBITDA: Rs 115.2 Cr | PAT: Rs 81.7 Cr | Cash flow from operations: Rs 101.4 Cr | Receivables: Rs 363.4 Cr | Total debt: Rs 51.6 Cr | Other income: Rs 0.7 Cr.",
+              "doc_id": "D-85564305be",
+              "passage_id": "D-85564305be#p-0000",
+              "quote": "INFY | Q2 FY27 results (period ending 2026-09-30) | Revenue: Rs 49,417.7 Cr | EBITDA: Rs 11,065.0 Cr | PAT: Rs 7,847.3 Cr | Cash flow from operations: Rs 9,739.5 Cr | Receivables: Rs 34,904.6 Cr | Total debt: Rs 4,956.2 Cr | Other income: Rs 67.2 Cr.",
               "char_start": 0,
-              "char_end": 232
+              "char_end": 250
             }
           ],
           "status": "supported"
@@ -5803,15 +5825,15 @@
       "bear_case": [
         {
           "claim_id": "fund:neg:MARGIN",
-          "text": "INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.",
+          "text": "INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 45,024.1 Cr; EBITDA: Rs 11,406.8 Cr.",
           "kind": "numeric",
           "citations": [
             {
-              "doc_id": "D-9ddd0a653f",
-              "passage_id": "D-9ddd0a653f#p-0000",
-              "quote": "INFY | Q2 FY26 results (period ending 2025-09-30) | Revenue: Rs 507.6 Cr | EBITDA: Rs 128.6 Cr | PAT: Rs 83.9 Cr | Cash flow from operations: Rs 115.7 Cr | Receivables: Rs 382.6 Cr | Total debt: Rs 98.6 Cr | Other income: Rs 0.2 Cr.",
+              "doc_id": "D-ba1c090039",
+              "passage_id": "D-ba1c090039#p-0000",
+              "quote": "INFY | Q2 FY26 results (period ending 2025-09-30) | Revenue: Rs 45,024.1 Cr | EBITDA: Rs 11,406.8 Cr | PAT: Rs 7,441.9 Cr | Cash flow from operations: Rs 10,262.6 Cr | Receivables: Rs 33,936.6 Cr | Total debt: Rs 8,745.8 Cr | Other income: Rs 17.7 Cr.",
               "char_start": 0,
-              "char_end": 232
+              "char_end": 251
             }
           ],
           "status": "supported"
@@ -5858,11 +5880,18 @@
       ],
       "citations": [
         {
-          "doc_id": "D-90c433ec45",
-          "passage_id": "D-90c433ec45#p-0000",
-          "quote": "INFY | Q2 FY27 results (period ending 2026-09-30) | Revenue: Rs 514.5 Cr | EBITDA: Rs 115.2 Cr | PAT: Rs 81.7 Cr | Cash flow from operations: Rs 101.4 Cr | Receivables: Rs 363.4 Cr | Total debt: Rs 51.6 Cr | Other income: Rs 0.7 Cr.",
+          "doc_id": "D-85564305be",
+          "passage_id": "D-85564305be#p-0000",
+          "quote": "INFY | Q2 FY27 results (period ending 2026-09-30) | Revenue: Rs 49,417.7 Cr | EBITDA: Rs 11,065.0 Cr | PAT: Rs 7,847.3 Cr | Cash flow from operations: Rs 9,739.5 Cr | Receivables: Rs 34,904.6 Cr | Total debt: Rs 4,956.2 Cr | Other income: Rs 67.2 Cr.",
           "char_start": 0,
-          "char_end": 232
+          "char_end": 250
+        },
+        {
+          "doc_id": "D-ba1c090039",
+          "passage_id": "D-ba1c090039#p-0000",
+          "quote": "INFY | Q2 FY26 results (period ending 2025-09-30) | Revenue: Rs 45,024.1 Cr | EBITDA: Rs 11,406.8 Cr | PAT: Rs 7,441.9 Cr | Cash flow from operations: Rs 10,262.6 Cr | Receivables: Rs 33,936.6 Cr | Total debt: Rs 8,745.8 Cr | Other income: Rs 17.7 Cr.",
+          "char_start": 0,
+          "char_end": 251
         },
         {
           "doc_id": "D-6c769f01a7",
@@ -5900,25 +5929,11 @@
           "char_end": 238
         },
         {
-          "doc_id": "D-9ddd0a653f",
-          "passage_id": "D-9ddd0a653f#p-0000",
-          "quote": "INFY | Q2 FY26 results (period ending 2025-09-30) | Revenue: Rs 507.6 Cr | EBITDA: Rs 128.6 Cr | PAT: Rs 83.9 Cr | Cash flow from operations: Rs 115.7 Cr | Receivables: Rs 382.6 Cr | Total debt: Rs 98.6 Cr | Other income: Rs 0.2 Cr.",
-          "char_start": 0,
-          "char_end": 232
-        },
-        {
           "doc_id": "D-f4a9750ddc",
           "passage_id": "D-f4a9750ddc#p-0000",
           "quote": "Infosys shares drop 4% on Q2, guidance miss; here's what analysts recommend.",
           "char_start": 0,
           "char_end": 76
-        },
-        {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
         },
         {
           "doc_id": "D-a31a6d1c2e",
@@ -5933,24 +5948,31 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
       "what_would_change_my_mind": [
-        "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 101.4 Cr) was above PAT (Rs 81.7 Cr) in the latest quarter, a sign that reported profit…\"",
-        "It moves towards neutral if more verified evidence like this appears: \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.\"",
+        "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 9,739.5 Cr) was above PAT (Rs 7,847.3 Cr) in the latest quarter, a sign that reported…\"",
+        "It moves towards neutral if more verified evidence like this appears: \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 45,024.1 Cr; EBITDA: Rs 11,406.8 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". INFY: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 51% (bounded update, at most 10 points).",
-      "quality_score": 73.1,
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". INFY: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "quality_score": 73.5,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.7980521346547846,
-        "text_tilt": 0.0472,
+        "signal": -1.7502891393655633,
+        "text_tilt": 0.0672,
         "evidence_tilt": 0.0172,
-        "judge_tilt": 0.03,
+        "judge_tilt": 0.05,
         "p_model": 0.4833,
-        "pre_shock": 0.4951
+        "pre_shock": 0.5001
       },
       "insufficient_evidence": false,
       "risk_level": 3,
@@ -5959,10 +5981,10 @@
         "price swings are among the largest 20% of covered stocks (33% a year)"
       ],
       "why_not": [
-        "INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.",
+        "INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 45,024.1 Cr; EBITDA: Rs 11,406.8 Cr.",
         "Infosys shares drop 4% on Q2, guidance miss; here's what analysts recommend.",
-        "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 101.4 Cr) was above PAT (Rs 81.7 Cr) in the latest quarter, a sign that reported profit…\"",
-        "It moves towards neutral if more verified evidence like this appears: \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.\""
+        "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 9,739.5 Cr) was above PAT (Rs 7,847.3 Cr) in the latest quarter, a sign that reported…\"",
+        "It moves towards neutral if more verified evidence like this appears: \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 45,024.1 Cr; EBITDA: Rs 11,406.8 Cr.\""
       ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
@@ -6157,13 +6179,6 @@
           "char_end": 320
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -6176,6 +6191,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -6187,11 +6209,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"IOC 20-day return versus equal-weight index -1.5 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". IOC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". IOC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.7026797711693037,
+        "signal": 0.7039201884993194,
         "text_tilt": 0.0288,
         "evidence_tilt": 0.0288,
         "judge_tilt": 0.0,
@@ -6428,13 +6450,6 @@
           "char_end": 148
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -6447,6 +6462,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -6455,11 +6477,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Revenue fell from Rs 21,372.9 Cr to Rs 20,121.2 Cr year on year.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 67.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.050649256195607076,
+        "signal": 0.04872711325254418,
         "text_tilt": 0.038,
         "evidence_tilt": 0.038,
         "judge_tilt": 0.0,
@@ -6649,13 +6671,6 @@
           "char_end": 119
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -6668,6 +6683,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -6678,11 +6700,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"JSWSTEEL 20-day return versus equal-weight index -1.9 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". JSWSTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". JSWSTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 49% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.8870654314175785,
+        "signal": 0.8889089620884195,
         "text_tilt": 0.012,
         "evidence_tilt": 0.012,
         "judge_tilt": 0.0,
@@ -6837,13 +6859,6 @@
           "char_end": 275
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -6856,6 +6871,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -6866,11 +6888,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Target, stop loss.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". KOTAKBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". KOTAKBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 2.0941650796100015,
+        "signal": 2.097475033929743,
         "text_tilt": 0.0074,
         "evidence_tilt": 0.0074,
         "judge_tilt": 0.0,
@@ -7032,13 +7054,6 @@
           "char_end": 204
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -7051,6 +7066,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -7060,11 +7082,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". LT: most stocks move somewhat with interest rates, and its latest reported debt is 1.2x its net worth, so the desk lowered its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". LT: most stocks move somewhat with interest rates, and its latest reported debt is 1.2x its net worth, so the desk lowered its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
       "quality_score": 62.5,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.9255075539395228,
+        "signal": 0.9258865308062973,
         "text_tilt": 0.004,
         "evidence_tilt": 0.004,
         "judge_tilt": 0.0,
@@ -7219,13 +7241,6 @@
           "char_end": 80
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -7238,6 +7253,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -7250,11 +7272,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Lupin Q2 Results: Net Profit Falls 22% to ₹1,155 Crore; EBITDA Margin Contracts.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 71.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.18444201889109726,
+        "signal": 0.18295651167818716,
         "text_tilt": 0.0315,
         "evidence_tilt": 0.0015,
         "judge_tilt": 0.03,
@@ -7473,13 +7495,6 @@
           "char_end": 321
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -7492,6 +7507,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -7499,11 +7521,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". M&M: Autos is a rate-sensitive sector, and its latest reported debt is 1.6x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". M&M: Autos is a rate-sensitive sector, and its latest reported debt is 1.6x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points).",
       "quality_score": 65.9,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.14761639629824264,
+        "signal": 0.14634943650200938,
         "text_tilt": 0.012,
         "evidence_tilt": 0.012,
         "judge_tilt": 0.0,
@@ -7791,13 +7813,6 @@
           "char_end": 87
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -7810,6 +7825,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -7820,11 +7842,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"MARICO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 3,897.0 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points).",
       "quality_score": 70.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.6234672713432257,
+        "signal": 0.6231970783717384,
         "text_tilt": 0.0894,
         "evidence_tilt": 0.0594,
         "judge_tilt": 0.03,
@@ -8020,13 +8042,6 @@
           "char_end": 63
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -8039,6 +8054,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -8048,11 +8070,11 @@
         "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 83.0 Cr is modest relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARUTI: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". MARUTI: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 48% (bounded update, at most 10 points).",
       "quality_score": 59.0,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.28647598096068944,
+        "signal": -0.2867067213965627,
         "text_tilt": 0.0711,
         "evidence_tilt": 0.0411,
         "judge_tilt": 0.03,
@@ -8257,13 +8279,6 @@
           "char_end": 94
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -8276,6 +8291,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -8286,11 +8308,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"NESTLEIND 20-day return versus equal-weight index -2.8 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NESTLEIND: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". NESTLEIND: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.0346617505401061,
+        "signal": -1.037636992053672,
         "text_tilt": 0.0025,
         "evidence_tilt": 0.0025,
         "judge_tilt": 0.0,
@@ -8445,13 +8467,6 @@
           "char_end": 103
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -8464,6 +8479,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -8474,11 +8496,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 7,291.1 Cr is modest relative to the company's net worth.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NMDC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 47% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". NMDC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 47% to 48% (bounded update, at most 10 points).",
       "quality_score": 69.1,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.245343677818339,
+        "signal": -1.2491108164820761,
         "text_tilt": -0.0472,
         "evidence_tilt": -0.0172,
         "judge_tilt": -0.03,
@@ -8611,13 +8633,6 @@
           "char_end": 208
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -8630,6 +8645,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -8640,11 +8662,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"NTPC 20-day return versus equal-weight index -6.1 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". NTPC: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". NTPC: most stocks move somewhat with interest rates, and its latest reported debt is 1.3x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 58.1,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.5760671929128839,
+        "signal": 0.5771193010940522,
         "text_tilt": 0.0193,
         "evidence_tilt": 0.0193,
         "judge_tilt": 0.0,
@@ -8849,13 +8871,6 @@
           "char_end": 326
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -8868,6 +8883,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -8877,11 +8899,11 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 987.5 Cr to Rs 1,671.0 Cr year on year and PAT rose from Rs 421.2 Cr to Rs 761.6 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". OBEROIRLTY: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". OBEROIRLTY: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 1.068112159556221,
+        "signal": 1.0692783824335297,
         "text_tilt": 0.0443,
         "evidence_tilt": 0.0143,
         "judge_tilt": 0.03,
@@ -9094,13 +9116,6 @@
           "char_end": 208
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -9113,6 +9128,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -9124,11 +9146,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"ONGC 20-day return versus equal-weight index -4.5 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ONGC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". ONGC: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.5,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.5003213390077831,
+        "signal": 0.5002456717976776,
         "text_tilt": 0.0354,
         "evidence_tilt": 0.0354,
         "judge_tilt": 0.0,
@@ -9355,13 +9377,6 @@
           "char_end": 75
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -9374,6 +9389,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -9381,11 +9403,11 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 11,196.2 Cr to Rs 11,816.2 Cr year on year and PAT rose from Rs 3,630.6 Cr to Rs 3,866.2 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". POWERGRID: most stocks move somewhat with interest rates, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 50% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". POWERGRID: most stocks move somewhat with interest rates, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 50% to 50% (bounded update, at most 10 points).",
       "quality_score": 70.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.19986561710000655,
+        "signal": -0.20174060123579696,
         "text_tilt": 0.0815,
         "evidence_tilt": 0.0315,
         "judge_tilt": 0.05,
@@ -9605,13 +9627,6 @@
           "char_end": 80
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -9624,6 +9639,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -9633,11 +9655,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". RELIANCE: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". RELIANCE: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 50% (bounded update, at most 10 points).",
       "quality_score": 67.2,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.28426365563270034,
+        "signal": -0.2864483010000662,
         "text_tilt": 0.0236,
         "evidence_tilt": 0.0236,
         "judge_tilt": 0.0,
@@ -9770,13 +9792,6 @@
           "char_end": 108
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -9789,6 +9804,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -9799,11 +9821,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SBIN: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". SBIN: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points).",
       "quality_score": 56.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 1.1946089043926682,
+        "signal": 1.1965809611667757,
         "text_tilt": 0.004,
         "evidence_tilt": 0.004,
         "judge_tilt": 0.0,
@@ -10001,13 +10023,6 @@
           "char_end": 48
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -10020,6 +10035,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -10030,11 +10052,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"SUNPHARMA 20-day return versus equal-weight index -1.0 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 71.8,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.3399239186838883,
+        "signal": 0.3385529841779571,
         "text_tilt": 0.0155,
         "evidence_tilt": 0.0155,
         "judge_tilt": 0.0,
@@ -10253,13 +10275,6 @@
           "char_end": 60
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -10272,6 +10287,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -10279,11 +10301,11 @@
         "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 4,778.9 Cr to Rs 5,661.1 Cr year on year and PAT rose from Rs 334.1 Cr to Rs 469.3 Cr.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.025600962596864354,
+        "signal": -0.026688609761820085,
         "text_tilt": 0.0753,
         "evidence_tilt": 0.0253,
         "judge_tilt": 0.05,
@@ -10471,13 +10493,6 @@
           "char_end": 79
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -10490,6 +10505,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -10499,11 +10521,11 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TATASTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". TATASTEEL: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 49% (bounded update, at most 10 points).",
       "quality_score": 71.6,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.482718548017018,
+        "signal": -1.4863194316245965,
         "text_tilt": -0.0104,
         "evidence_tilt": -0.0104,
         "judge_tilt": 0.0,
@@ -10694,13 +10716,6 @@
           "char_end": 102
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -10713,6 +10728,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -10720,11 +10742,11 @@
         "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 13,630.0 Cr) was broadly in line with PAT (Rs 13,884.0 Cr) in the latest quarter, a sign…\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TCS: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". TCS: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 73.4,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.267419153242341,
+        "signal": -1.270484777126482,
         "text_tilt": 0.062,
         "evidence_tilt": 0.012,
         "judge_tilt": 0.05,
@@ -10942,13 +10964,6 @@
           "char_end": 83
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -10961,6 +10976,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -10969,11 +10991,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Tech Mahindra shares gain, but appear to plunge 50% as stock trades ex-bonus today.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TECHM: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". TECHM: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points).",
       "quality_score": 72.7,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -0.33883151286126395,
+        "signal": -0.3404075995008494,
         "text_tilt": 0.0689,
         "evidence_tilt": 0.0189,
         "judge_tilt": 0.05,
@@ -11177,13 +11199,6 @@
           "char_end": 208
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -11196,6 +11211,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -11207,11 +11229,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 39,916.0 Cr is high relative to the company's net worth.\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TITAN: most stocks move somewhat with interest rates, and its latest reported debt is 2.2x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". TITAN: most stocks move somewhat with interest rates, and its latest reported debt is 2.2x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 65.9,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.045441858442595046,
+        "signal": 0.04568589268401851,
         "text_tilt": 0.012,
         "evidence_tilt": 0.012,
         "judge_tilt": 0.0,
@@ -11388,13 +11410,6 @@
           "char_end": 329
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -11407,6 +11422,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -11419,11 +11441,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"UltraTech Cement: Volume Expansion To Continue.\"",
         "Verified improvement in cash flow from operations relative to profit would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ULTRACEMCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". ULTRACEMCO: most stocks move somewhat with interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 48% (bounded update, at most 10 points).",
       "quality_score": 67.2,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": 0.4279044582020066,
+        "signal": 0.4263510269961607,
         "text_tilt": -0.03,
         "evidence_tilt": 0.0,
         "judge_tilt": -0.03,
@@ -11631,13 +11653,6 @@
           "char_end": 105
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -11650,6 +11665,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [],
@@ -11657,7 +11679,7 @@
         "Two or more new verified facts pointing the same way would move this off neutral.",
         "A verified filing or exchange disclosure (not social media) is needed to change the lean."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". VEDL: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". VEDL: most stocks move somewhat with interest rates, and its latest reported debt is 2.4x its net worth, so the desk lowered its probability of beating the index from 49% to 48% (bounded update, at most 10 points).",
       "quality_score": 55.7,
       "components": {
         "base_rate": -0.06669137449867203,
@@ -11854,13 +11876,6 @@
           "char_end": 208
         },
         {
-          "doc_id": "D-7bfd4d72b5",
-          "passage_id": "D-7bfd4d72b5#p-0000",
-          "quote": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations (reported by Kotak Neo on 2026-12-03).",
-          "char_start": 0,
-          "char_end": 253
-        },
-        {
           "doc_id": "D-a31a6d1c2e",
           "passage_id": "D-a31a6d1c2e#p-0000",
           "quote": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact. RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact (reported by Livemint on 2026-12-03).",
@@ -11873,6 +11888,13 @@
           "quote": "Loans to turn costlier as RBI raises repo rate to 6%. Loans to turn costlier as RBI raises repo rate to 6% (reported by The Hindu on 2026-12-04).",
           "char_start": 0,
           "char_end": 145
+        },
+        {
+          "doc_id": "D-4e9aa2f835",
+          "passage_id": "D-4e9aa2f835#p-0000",
+          "quote": "RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC. RBI hikes repo rate by 50 basis points to 6% | Monetary Policy Committee | UPSC (reported by Manorama Yearbook on 2026-12-04).",
+          "char_start": 0,
+          "char_end": 207
         }
       ],
       "excluded_evidence": [
@@ -11883,11 +11905,11 @@
         "It moves towards neutral if more verified evidence like this appears: \"WIPRO 20-day return versus equal-weight index -0.1 percentage points\"",
         "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
       ],
-      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
+      "confidence_notes": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points).",
       "quality_score": 73.0,
       "components": {
         "base_rate": -0.06669137449867203,
-        "signal": -1.1248659980411786,
+        "signal": -1.127857656966381,
         "text_tilt": 0.0462,
         "evidence_tilt": 0.0162,
         "judge_tilt": 0.03,

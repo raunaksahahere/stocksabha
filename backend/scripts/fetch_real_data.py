@@ -206,7 +206,32 @@ def _fy_quarter(d: pd.Timestamp) -> str:
     return f"Q{q} FY{fy % 100:02d}"
 
 
-def fundamentals(tk, ticker: str) -> list[dict]:
+MONEY_FIELDS = ("revenue", "ebitda", "pat", "cfo", "receivables", "inventory", "total_debt", "net_worth", "other_income")
+
+
+def fx_to_inr(currency: str | None, macro: pd.DataFrame | None):
+    """Converter for one company's statements: identity for INR, else multiply by USD/INR at the period end.
+
+    Some NSE listings (Infosys, for example) report to Yahoo in US dollars; without this their crore figures
+    would be about 85x too small."""
+    if not currency or currency.upper() == "INR":
+        return lambda value, period_end: value
+    if currency.upper() != "USD" or macro is None or "USDINR=X" not in macro.columns:
+        raise ValueError(f"cannot convert {currency} statements to INR")
+    rate = macro["USDINR=X"].dropna()
+
+    def convert(value, period_end):
+        if value is None:
+            return None
+        prior = rate[rate.index <= str(period_end)]
+        return round(value * float(prior.iloc[-1] if len(prior) else rate.iloc[0]), 1)
+
+    return convert
+
+
+def fundamentals(tk, ticker: str, to_inr=None) -> list[dict]:
+    """Quarterly results in Rs crore from Yahoo's statements (converted to INR when reported in another currency)."""
+    to_inr = to_inr or (lambda value, period_end: value)
     try:
         inc, cf, bs = tk.quarterly_income_stmt, tk.quarterly_cashflow, tk.quarterly_balance_sheet
     except Exception as e:
@@ -235,6 +260,9 @@ def fundamentals(tk, ticker: str) -> list[dict]:
                 promoter_pledge_pct=None,
             )
         )
+    for r in rows:
+        for k in MONEY_FIELDS:
+            r[k] = to_inr(r[k], r["period_end"])
     return rows
 
 
@@ -406,7 +434,7 @@ def fetch_prices(yf, out: Path, start: str, end: str, sector: dict[str, str]) ->
     return prices, str(prices["date"].max()), macro
 
 
-def fetch_companies(yf, out: Path, cos: list[str], sector: dict[str, str], as_of: str):
+def fetch_companies(yf, out: Path, cos: list[str], sector: dict[str, str], as_of: str, macro: pd.DataFrame | None = None):
     """Names, business profiles, quarterly fundamentals and corporate events; writes companies.csv and results.csv."""
     print("profiles + fundamentals …")
     names, docs, results = {}, [], []
@@ -429,7 +457,7 @@ def fetch_companies(yf, out: Path, cos: list[str], sector: dict[str, str], as_of
                     text=summ[:1500],
                 )
             )
-        results += fundamentals(tk, t)
+        results += fundamentals(tk, t, fx_to_inr(info.get("financialCurrency"), macro))
         docs += company_events(tk, t, names[t], as_of)
         time.sleep(0.3)
     pd.DataFrame({"company": cos, "sector": [sector[c] for c in cos], "name": [names[c] for c in cos]}).to_csv(
@@ -569,7 +597,7 @@ def main() -> None:
 
     prices, as_of, macro = fetch_prices(yf, out, a.start, end, sector)
     cos = sorted(prices["company"].unique())
-    names, docs, res = fetch_companies(yf, out, cos, sector, as_of)
+    names, docs, res = fetch_companies(yf, out, cos, sector, as_of, macro)
     print("macro …")
     docs += market_snapshot(macro, as_of) + rbi_press_releases(as_of) + official_docs(as_of, names)
     feed = [] if a.skip_news else fetch_news(cos, names, as_of, a.news_days)

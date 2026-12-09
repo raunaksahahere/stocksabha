@@ -152,3 +152,38 @@ def test_shock_keeps_thesis_and_notes_consistent(cfg):
     for r in moved:
         assert f"at about {round(r.probability * 100)} in 100" in r.thesis
         assert "Shock: Shock:" not in r.confidence_notes
+
+
+def _verified(item_id: str):
+    from app.core.schemas import ItemVerdict
+
+    return ItemVerdict(
+        item_id=item_id, status="verified", action="accept", tier=0.85, manipulation_score=0.0, weight=1.0, reason="t"
+    )
+
+
+def test_previews_of_a_rate_decision_are_not_shocks():
+    from app.pipeline import detect_shock
+
+    preview = FeedItem(
+        item_id="p1",
+        ts="2026-12-03",
+        source_type="newswire",
+        headline="RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations",
+        body="",
+    )
+    decision = FeedItem(
+        item_id="d1", ts="2026-12-04", source_type="newswire", headline="RBI raises repo rate by 50 bps to 6%", body=""
+    )
+    assert detect_shock(preview, _verified("p1"), preview.headline, []) is None
+    s = detect_shock(decision, _verified("d1"), decision.headline, [])
+    assert s is not None and s.kind == "rate_hike" and s.magnitude_bps == 50.0
+    assert s.description == "RBI raises repo rate by 50 bps to 6%"
+
+
+def test_long_shock_labels_end_on_a_word():
+    from app.pipeline import _describe
+
+    item = FeedItem(item_id="x", ts="2026-12-04", headline="RBI raises repo rate " + "word " * 60, body="")
+    label = _describe(item)
+    assert len(label) <= 201 and label.endswith("…") and label[-2] != " " and "wor…" not in label

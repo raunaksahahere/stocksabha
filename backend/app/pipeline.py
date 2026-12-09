@@ -39,12 +39,31 @@ _UP = re.compile(r"\b(rais\w*|hike\w*|increas\w*)\b", re.I)
 _DOWN = re.compile(r"\b(cut\w*|reduc\w*|lower\w*)\b", re.I)
 _THESIS_P = re.compile(r"at about \d+ in 100 \(lean: [a-z ]+\)")
 _BPS = re.compile(r"(\d+(?:\.\d+)?)\s*(?:bps|basis points)", re.I)
+# previews and explainers mention a rate "hike" without reporting a decision
+_ANTICIPATORY = re.compile(
+    r"\b(expect\w*|preview|schedule|date and time|likely|poll|ahead of|what to watch|will (?:the )?rbi|could|may hike|may cut)\b",
+    re.I,
+)
+# a headline that reports the decision itself ("RBI raises repo rate to 6%", "repo rate hiked by 50 bps")
+_DECISION = re.compile(
+    r"\b(rais(?:es|ed)|hik(?:es|ed)|cuts?|lower(?:s|ed)|increas(?:es|ed)|reduc(?:es|ed))\b.{0,30}\b(repo|policy|benchmark) rate"
+    r"|\b(repo|policy|benchmark) rate\b.{0,25}\b(raised|hiked|cut|lowered|to \d)",
+    re.I,
+)
 _CRASH = re.compile(r"\b(market|index|nifty|sensex)\b.{0,40}\b(crash\w*|fell|plunge\w*|slump\w*)\b", re.I)
 
 
+def _describe(item: FeedItem, limit: int = 200) -> str:
+    """Shock label: the headline (bodies of dataset items repeat it), cut at a word boundary."""
+    text = item.headline if item.headline and item.body.startswith(item.headline) else f"{item.headline}. {item.body}".strip(". ")
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def detect_shock(item: FeedItem, verdict: ItemVerdict, text: str, passage_ids: list[str]) -> Optional[ShockEvent]:
-    """A ShockEvent from a verified item that describes a rate move, crash or sector event, if any."""
-    if verdict.status != "verified":
+    """A ShockEvent from a verified item that reports a rate decision, crash or sector event, if any."""
+    if verdict.status != "verified" or _ANTICIPATORY.search(item.headline or text):
         return None
     kind: Optional[ShockKind] = None
     if _RATE.search(text):
@@ -61,7 +80,7 @@ def detect_shock(item: FeedItem, verdict: ItemVerdict, text: str, passage_ids: l
         shock_id=f"S-{item.item_id}",
         kind=kind,
         magnitude_bps=float(m.group(1)) if m else None,
-        description=text[:200],
+        description=_describe(item),
         source_item=item.item_id,
         source_passages=passage_ids,
     )
@@ -297,6 +316,7 @@ class Desk:
 
         cutoff = str((pd.Timestamp(self.corpus.as_of) - pd.Timedelta(days=self.SHOCK_WINDOW_DAYS)).date())
         merged: dict[tuple, ShockEvent] = {}
+        label_rank: dict[tuple, tuple[bool, float]] = {}
         for item in self.items:
             v = self.state.verdicts.get(item.item_id)
             if v is None:
@@ -308,12 +328,15 @@ class Desk:
             if not s:
                 continue
             key = (s.kind, item.item_id if item.added_by == "judge" else "dataset")
+            rank = (bool(_DECISION.search(item.headline or "")), v.tier)
             if key in merged:
                 m = merged[key]
+                if rank > label_rank[key]:  # label the event with a report of the decision, most credible first
+                    m.description, m.source_item, label_rank[key] = s.description, s.source_item, rank
                 m.source_passages = list(dict.fromkeys(m.source_passages + s.source_passages))[:3]
                 m.magnitude_bps = m.magnitude_bps or s.magnitude_bps
             else:
-                merged[key] = s
+                merged[key], label_rank[key] = s, rank
         return list(merged.values())
 
     def add_item(self, item: FeedItem, use_llm: bool = True) -> RerunResult:

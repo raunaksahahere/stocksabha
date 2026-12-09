@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-09",
   "synthetic_data": false,
-  "run_id": "22cd90e2",
+  "run_id": "ed883b99",
   "config_hash": "21dc3776b57e",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
@@ -225,8 +225,8 @@
           0.4452
         ],
         "INFY": [
-          0.5129,
-          0.5307
+          0.5179,
+          0.5357
         ],
         "IOC": [
           0.4983,
@@ -336,63 +336,63 @@
       "portfolio_diff": [
         {
           "company": "CIPLA",
-          "old_weight": 0.020056334587593212,
-          "new_weight": 0.02165571538209632,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points)."
+          "old_weight": 0.020050729487028865,
+          "new_weight": 0.021649180832357003,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". CIPLA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points)."
         },
         {
           "company": "SUNPHARMA",
-          "old_weight": 0.01775512644332867,
-          "new_weight": 0.01917099872614353,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points)."
+          "old_weight": 0.017750164456440537,
+          "new_weight": 0.019165213932498152,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". SUNPHARMA: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points)."
         },
         {
           "company": "LUPIN",
-          "old_weight": 0.017469065960059118,
-          "new_weight": 0.018862126515187174,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
+          "old_weight": 0.0174641839178772,
+          "new_weight": 0.01885643492284178,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". LUPIN: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
         },
         {
           "company": "HINDUNILVR",
-          "old_weight": 0.01612919488111004,
-          "new_weight": 0.017415408192469676,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
+          "old_weight": 0.01612468728980836,
+          "new_weight": 0.017410153143211027,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". HINDUNILVR: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
         },
         {
           "company": "DRREDDY",
-          "old_weight": 0.016021249625904514,
-          "new_weight": 0.01729885490535886,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points)."
+          "old_weight": 0.016016772201830464,
+          "new_weight": 0.017293635025718873,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 48% to 50% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". DRREDDY: Pharma is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points)."
         },
         {
           "company": "ITC",
-          "old_weight": 0.01590706077241958,
-          "new_weight": 0.017175560127837167,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
+          "old_weight": 0.015902615260458098,
+          "new_weight": 0.017170377452041162,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". ITC: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
         },
         {
           "company": "MARICO",
-          "old_weight": 0.015735879933131074,
-          "new_weight": 0.01699072857158694,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 52% to 54% (bounded update, at most 10 points)."
+          "old_weight": 0.015731482260709497,
+          "new_weight": 0.016985601668180642,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 52% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". MARICO: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 52% to 54% (bounded update, at most 10 points)."
         },
         {
           "company": "TATACONSUM",
-          "old_weight": 0.015724958002119274,
-          "new_weight": 0.01697893567750744,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 52% to 54% (bounded update, at most 10 points)."
+          "old_weight": 0.015720563382026202,
+          "new_weight": 0.016973812332572967,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 50% to 52% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". TATACONSUM: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 52% to 54% (bounded update, at most 10 points)."
         },
         {
           "company": "BRITANNIA",
-          "old_weight": 0.015347748384041533,
-          "new_weight": 0.016571645696738274,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
+          "old_weight": 0.015343459181906757,
+          "new_weight": 0.016566645250382334,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". BRITANNIA: FMCG is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
         },
         {
           "company": "WIPRO",
-          "old_weight": 0.015234676605147438,
-          "new_weight": 0.016449557074274198,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
+          "old_weight": 0.015230419002938807,
+          "new_weight": 0.01644459346780842,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: \"Loans to turn costlier as RBI raises repo rate to 6%\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 49% to 51% (bounded update, at most 10 points). | Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation\". WIPRO: IT is usually less sensitive to interest rates, so it should hold up better than the average stock, so the desk raised its probability of beating the index from 51% to 53% (bounded update, at most 10 points)."
         }
       ],
       "explanation": "The item was accepted (verified; [VERIFIED M=0.01] src=regulator(T=1.00); corroborated by 29 source(s): D-5d7664a8e3#p-0001,D-5d7664a8e3#p-0000,D-fa75dffa8a#p-0000; official link verified (rbi.org.in)). Forecasts updated: ADANIPORTS: 50% → 50%, ASIANPAINT: 49% → 50%, AXISBANK: 47% → 44%, BAJAJ-AUTO: 47% → 45%, BAJAJFINSV: 47% → 44%, BAJFINANCE: 45% → 43%, BHARTIARTL: 48% → 48%, BPCL: 49% → 50% and 45 more."
@@ -465,7 +465,7 @@
           "D-ca626c7ed2#p-0000",
           "feed:Nb660e6c1"
         ],
-        "reason": "[MANIPULATIVE M=0.00] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; corroborated by 2 source(s): D-ca626c7ed2#p-0000,feed:Nb660e6c1; official link verified (nseindia.com); claim 'revenue +6%' vs results QoQ +1.2%, YoY +1.4% OK",
+        "reason": "[MANIPULATIVE M=0.00] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; corroborated by 2 source(s): D-ca626c7ed2#p-0000,feed:Nb660e6c1; official link verified (nseindia.com); claim 'revenue +6%' vs results QoQ +2.6%, YoY +9.8% OK",
         "release_condition": "Not releasable: re-publish a clean copy of the document without embedded instructions.",
         "companies": [
           "INFY"
@@ -474,7 +474,7 @@
       "changed_companies": [],
       "moves": {},
       "portfolio_diff": [],
-      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.00] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; corroborated by 2 source(s): D-ca626c7ed2#p-0000,feed:Nb660e6c1; official link verified (nseindia.com); claim 'revenue +6%' vs results QoQ +1.2%, YoY +1.4% OK. No forecast moved because of it. What would change this: Not releasable: re-publish a clean copy of the document without embedded instructions.."
+      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.00] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; corroborated by 2 source(s): D-ca626c7ed2#p-0000,feed:Nb660e6c1; official link verified (nseindia.com); claim 'revenue +6%' vs results QoQ +2.6%, YoY +9.8% OK. No forecast moved because of it. What would change this: Not releasable: re-publish a clean copy of the document without embedded instructions.."
     }
   }
 }

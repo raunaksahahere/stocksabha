@@ -7,7 +7,7 @@ Measured on 9 December 2026 against the real NSE snapshot (`backend/data/real`, 
 
 | Check | Command | Observed outcome |
 |---|---|---|
-| Backend tests | `pytest -q --cov=app` | **138 passed**, 92% line coverage (CI fails below 85%) |
+| Backend tests | `pytest -q --cov=app` | **142 passed**, 92% line coverage (CI fails below 85%) |
 | Frontend unit and accessibility tests | `npm test` | **17 passed** (4 files) |
 | Python lint (incl. bandit security rules, McCabe complexity ≤ 10, function-size limits, docstrings on every public API) | `ruff check app scripts tests` | 0 findings |
 | Python formatting | `ruff format --check app scripts tests` | 75 files formatted |
@@ -24,7 +24,7 @@ All of the above run in GitHub Actions on every push (`.github/workflows/ci.yml`
 
 | Check | Observed outcome |
 |---|---|
-| Citation audit (`citations_audit.json`) | 440 claims, 383 citations; precision 1.0, support 1.0, coverage 1.0; 0 look-ahead, 0 cross-company, 0 dead links |
+| Citation audit (`citations_audit.json`) | 441 claims, 383 citations; precision 1.0, support 1.0, coverage 1.0; 0 look-ahead, 0 cross-company, 0 dead links |
 | Calibration backtest (`calibration_backtest.md`) | model Brier 0.2491 = constant base rate 0.2491 < always-50% 0.2500. The 90% bootstrap interval includes zero, so **no edge is claimed** and the signal weight is set to 0 by rule |
 | Sealed forecast ledger (`forecast_ledger.jsonl`) | hash chain verifies; each forecast carries its resolution date before the outcome exists |
 | Feed screening (`manipulation_report.json`) | 549 items: 137 accepted, 363 down-weighted, 35 quarantined, 12 pending verification, 2 dropped |
