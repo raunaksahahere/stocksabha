@@ -194,10 +194,10 @@ export default function Company() {
           )}
 
           <section className="card">
-            <h2>The debate</h2>
+            <h2>The debate, by side</h2>
             <p className="small muted">
-              Three agents argue from the same verified sources. Claims marked <span className="t-warn">? unverified</span> could not be matched to a
-              source word-for-word and are ignored in the forecast.
+              The verified claims the Sabha argued over, grouped for and against. Claims marked <span className="t-warn">? unverified</span> could not be
+              matched to a source word-for-word and are ignored in the forecast. <Link to={`/sabha/${encodeURIComponent(f.company)}`}>Watch the full session</Link>.
             </p>
             <div className="debate">
               <DebateColumn title="Bull case" tip="Best arguments for the stock." claims={f.bull_case} sign="+" cls="bull" />
