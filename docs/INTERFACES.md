@@ -46,3 +46,17 @@ Never claim returns; every user-facing text carries `DISCLAIMER`.
 ## pipeline + api (owner: INTEGRATOR / API track)
 - `app/pipeline.py`: `Desk(cfg)`: `.run_all()`, `.add_item(FeedItem) -> RerunResult`, `.state` (forecasts, verdicts, portfolio, backtest), `.explain(company, lang)`.
 - API routes (JSON): `GET /health`, `GET /meta` (as_of, synthetic flag, llm status, disclaimer), `GET /companies`, `GET /company/{id}` (ForecastRecord + forensic + evidence), `GET /forecasts`, `GET /passage/{passage_id}` (Passage + doc meta + context), `GET /doc/{doc_id}`, `GET /flagged` (verdicts + ledger rows), `GET /portfolio`, `POST /feed` (FeedItem body w/o id → RerunResult; the judge console), `POST /rerun`, `GET /explain/{company}?lang=en|hi`, `POST /admin/llm` (X-Admin-Key; set base url), `POST /shock/preset/{name}`.
+
+## sabha/ (the StockSabha council)
+- Roster: `app/sabha/members.py` (`ROSTER`, `lens(member_id, claim)`); schemas `SabhaMember`, `Speech`, `Vote`, `SabhaSession` in `core/schemas.py`.
+- `app/sabha/session.py`: `convene(company, desk, llm=None, on_event=None) -> SabhaSession`. Stages: opening (chair) → statements (analyst, ca, technical, macro, news, cro, pm) → rebuttal (strongest bull vs strongest bear seat) → compliance review → votes → resolution (chair). The resolution stance/magnitude replaces the old judge enums; probabilities stay code-computed.
+- API:
+  - `GET /sabha/members` → `SabhaMember[]`
+  - `GET /sabha/{company}` → latest `SabhaSession` (rule-based from the batch run, or the last live one)
+  - `GET /sabha/{company}/stream?live=true|false` → NDJSON (`application/x-ndjson`), one JSON object per line:
+    `{"event":"session_start","session":SabhaSession}` (members + agenda, no speeches yet) →
+    `{"event":"speech","speech":Speech}` (repeated) → `{"event":"vote","vote":Vote}` (repeated) →
+    `{"event":"resolution","session":SabhaSession,"forecast":ForecastRecord}`; on failure `{"event":"error","message":str}`.
+    `live=true` asks the LLM to voice each seat (slow on CPU: ~3 s per seat); `live=false` replays the rule-based session with no LLM.
+  - `GET /companies` → `[{company, sector, name?}]` (`name` present only for the public-market dataset).
+  - `GET /meta` adds `dataset` (`"market"` | `"fixture"`), `data_source` (string), `n_members`.
