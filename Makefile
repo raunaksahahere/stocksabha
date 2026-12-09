@@ -1,4 +1,5 @@
 PY ?= $(CURDIR)/.venv/bin/python
+DATA ?= data/real
 
 .PHONY: setup fixture demo test api web llm-local
 
@@ -10,13 +11,14 @@ fixture:          ## regenerate the SYNTHETIC development dataset
 	cd backend && $(PY) scripts/make_fixture.py
 
 demo:             ## regenerate every file in outputs/ (deterministic, no LLM needed)
-	cd backend && $(PY) scripts/run_desk.py && $(PY) scripts/update_readme.py
+	cd backend && DATA_DIR=$(DATA) $(PY) scripts/run_desk.py && $(PY) scripts/update_readme.py
 
-test:             ## run the full test suite
-	cd backend && $(PY) -m pytest -q
+test:             ## run every check: backend lint + tests, frontend lint + tests
+	cd backend && $(PY) -m ruff check app scripts tests && $(PY) -m pytest -q
+	cd frontend && npm run lint && npm test
 
 api:              ## run the backend locally on :8000
-	cd backend && $(PY) -m uvicorn app.main:app --reload --port 8000
+	cd backend && DATA_DIR=$(DATA) $(PY) -m uvicorn app.main:app --reload --port 8000
 
 web:              ## run the frontend locally on :5173
 	cd frontend && npm run dev

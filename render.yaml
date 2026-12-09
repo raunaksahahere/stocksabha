@@ -1,7 +1,7 @@
 # Render Blueprint: backend only (frontend is on Vercel).
 services:
   - type: web
-    name: promptwaves-desk-api
+    name: stocksabha-api
     runtime: python
     plan: free
     region: singapore
@@ -14,7 +14,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.7
       - key: DATA_DIR
-        value: data/fixture # switch to the official dataset folder once provided
+        value: data/real # public NSE/RBI/SEBI/World Bank snapshot; data/fixture is the synthetic test set
       - key: LLM_BASE_URL # Cloudflare tunnel URL ending in /v1; empty => rule-based mode
         sync: false
       - key: LLM_API_KEY
@@ -23,5 +23,7 @@ services:
         value: qwen3:4b
       - key: ADMIN_KEY # protects POST /admin/llm (hot-swap tunnel URL without redeploy)
         generateValue: true
-      - key: CORS_ORIGINS
+      - key: CORS_ORIGINS # add the Vercel production URL here
         value: http://localhost:5173
+      - key: TRUST_PROXY # rate limits key on the client IP that Render forwards
+        value: "1"
