@@ -17,6 +17,9 @@ import type {
   Portfolio,
   ReliabilityBin,
   RerunResult,
+  SabhaEvent,
+  SabhaMember,
+  SabhaSession,
 } from "./types";
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
@@ -203,7 +206,13 @@ export async function getCompanies(): Promise<CompanyInfo[]> {
   const raw = USE_MOCK ? await (await mock()).mockCompanies() : await request<unknown>("/companies");
   const list = isObj(raw) ? (raw.companies ?? Object.values(raw)) : raw;
   return arr<unknown>(list)
-    .map((c) => (typeof c === "string" ? { company: c, sector: "" } : isObj(c) ? { company: str(c.company ?? c.id), sector: str(c.sector) } : null))
+    .map((c) =>
+      typeof c === "string"
+        ? { company: c, sector: "" }
+        : isObj(c)
+          ? { company: str(c.company ?? c.id), sector: str(c.sector), ...(c.name ? { name: str(c.name) } : {}) }
+          : null,
+    )
     .filter((c): c is CompanyInfo => !!c && !!c.company);
 }
 
@@ -314,4 +323,52 @@ export async function getExplain(company: string, lang: "en" | "hi"): Promise<st
   if (typeof raw === "string") return raw;
   if (isObj(raw)) return str(raw.text ?? raw.explanation ?? raw.explain);
   return "";
+}
+
+// ───────── the StockSabha council ─────────
+export async function getSabhaMembers(): Promise<SabhaMember[]> {
+  return arr<SabhaMember>(await request<unknown>("/sabha/members"));
+}
+
+export async function getSabha(company: string): Promise<SabhaSession> {
+  return await request<SabhaSession>(`/sabha/${encodeURIComponent(company)}`);
+}
+
+/** Streams a council session (NDJSON). Calls onEvent per line; resolves when the stream ends. */
+export async function streamSabha(company: string, live: boolean, onEvent: (e: SabhaEvent) => void, signal?: AbortSignal): Promise<void> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/sabha/${encodeURIComponent(company)}/stream?live=${live}`, { signal, headers: { Accept: "application/x-ndjson" } });
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") return;
+    throw new ApiError("Could not reach the research desk server.", 0);
+  }
+  if (!res.ok || !res.body) throw new ApiError(`Server returned ${res.status}`, res.status);
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i: number;
+    while ((i = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      if (line) {
+        try {
+          onEvent(JSON.parse(line) as SabhaEvent);
+        } catch {
+          /* skip malformed line */
+        }
+      }
+    }
+  }
+  if (buf.trim()) {
+    try {
+      onEvent(JSON.parse(buf) as SabhaEvent);
+    } catch {
+      /* ignore */
+    }
+  }
 }

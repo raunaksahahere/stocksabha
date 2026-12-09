@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { getCompanies, getForecasts } from "../api";
 import { useApp, useResource } from "../context";
 import { DotGrid, ErrorState, Loading, PageHead, Term } from "../components/bits";
+import IsoChamber from "../components/IsoChamber";
 import { fmtDate, leanLabel, of100 } from "../format";
 import type { ForecastRecord } from "../types";
 
@@ -86,8 +87,84 @@ export default function Desk() {
     );
   };
 
+  const spotlight = useMemo(() => {
+    const all = data ?? [];
+    if (!all.length) return null;
+    return [...all].sort((a, b) => Math.abs(b.probability - 0.5) - Math.abs(a.probability - 0.5))[0];
+  }, [data]);
+  const raw = (meta?.raw ?? {}) as Record<string, unknown>;
+  const dataset = raw.dataset === "market" ? "NSE · public market data" : meta?.synthetic ? "Synthetic fixture" : "Dataset";
+
   return (
     <div className="page">
+      <section className="hero">
+        <div className="hero-copy">
+          <div className="mono-label kicker">
+            <span className="sq" /> {dataset}
+            {meta?.as_of ? ` · record closed ${fmtDate(meta.as_of)}` : ""}
+          </div>
+          <h1 className="two-tone hero-title">
+            Nine advisors debate every stock.
+            <span className="tt-grey">Every claim is on the record.</span>
+          </h1>
+          <p className="lede">
+            StockSabha is an AI research assembly for Indian retail investors. An equity analyst, a forensic CA, a risk officer and six more seats
+            argue from verified filings, prices and news. Rumours are quarantined, each sentence links to its source, and the paper portfolio stays
+            inside SEBI-style guardrails.
+          </p>
+          <div className="hero-ctas">
+            <Link className="btn btn-ink btn-lg" to={spotlight ? `/sabha/${encodeURIComponent(spotlight.company)}` : "/sabha"}>
+              Enter the Sabha <span aria-hidden="true">→</span>
+            </Link>
+            <a className="btn btn-lg btn-ghost" href="#desk-table">
+              Browse all {data?.length ?? ""} forecasts <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <dl className="hero-stats">
+            <div>
+              <dt className="mono-label">Companies</dt>
+              <dd>{String(raw.n_companies ?? data?.length ?? "—")}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Feed items screened</dt>
+              <dd>{String(raw.n_feed_items ?? "—")}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Held out by the guard</dt>
+              <dd>{data ? mood.flagged : "—"}</dd>
+            </div>
+            <div>
+              <dt className="mono-label">Council seats</dt>
+              <dd>{String(raw.n_members ?? 9)}</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="hero-art">
+          <IsoChamber />
+          {spotlight && (
+            <Link className="brief-card" to={`/sabha/${encodeURIComponent(spotlight.company)}`}>
+              <div className="brief-top">
+                <span className="mono-label">Latest from the floor</span>
+                <span className="brief-dots" aria-hidden="true">
+                  <i className="on" />
+                  <i />
+                  <i />
+                </span>
+              </div>
+              <div className="brief-tag">
+                <span className="pill">■ {spotlight.sector || spotlight.company}</span>
+                <span className="mono-label muted">{meta?.as_of ? fmtDate(meta.as_of) : ""}</span>
+              </div>
+              <div className="brief-title">
+                {spotlight.company}: {of100(spotlight.probability)} in 100 to beat the index. {leanLabel(spotlight.direction)}.
+              </div>
+              <div className="mono-label brief-link">Watch the council debate ↗</div>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <div id="desk-table" />
       <PageHead kicker={`The desk${meta?.as_of ? ` · as of ${fmtDate(meta.as_of)}` : ""}`} title="Which way is each stock leaning?">
         Every company gets a probability of{" "}
         <Term tip="Did better than the market benchmark over the same period.">beating the index</Term> over the next 4 weeks, with sources you can

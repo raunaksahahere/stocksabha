@@ -186,6 +186,7 @@ export interface RerunResult {
 export interface CompanyInfo {
   company: string;
   sector: string;
+  name?: string;
 }
 
 export interface ReliabilityBin {
@@ -237,3 +238,62 @@ export interface FlaggedData {
   ledger_ok?: boolean;
   total_items?: number;
 }
+
+// ───────── the StockSabha council ─────────
+export type Stance = "lean_outperform" | "neutral" | "lean_underperform" | "abstain";
+
+export interface SabhaMember {
+  member_id: string;
+  title: string;
+  persona: string;
+  mandate: string;
+  avatar: string;
+  seat: number;
+  votes: boolean;
+  vote_weight: number;
+}
+
+export interface Speech {
+  member_id: string;
+  stage: "opening" | "statement" | "rebuttal" | "compliance" | "resolution";
+  text: string;
+  claim_ids: string[];
+  citations: Citation[];
+  stance: Stance;
+  by_llm: boolean;
+}
+
+export interface Vote {
+  member_id: string;
+  stance: Stance;
+  conviction: "low" | "medium";
+  weight: number;
+  reason: string;
+}
+
+export interface SabhaSession {
+  session_id: string;
+  company: string;
+  as_of: string;
+  agenda: string[];
+  members: SabhaMember[];
+  speeches: Speech[];
+  votes: Vote[];
+  tally: Record<string, number>;
+  resolution_stance: Stance;
+  resolution_magnitude: "low" | "medium";
+  resolution: string;
+  compliance_passed: boolean;
+  compliance_notes: string[];
+  probability: number | null;
+  llm_used: boolean;
+  llm_calls: number;
+  disclaimer: string;
+}
+
+export type SabhaEvent =
+  | { event: "session_start"; session: SabhaSession }
+  | { event: "speech"; speech: Speech }
+  | { event: "vote"; vote: Vote }
+  | { event: "resolution"; session: SabhaSession; forecast: ForecastRecord }
+  | { event: "error"; message: string };

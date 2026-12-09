@@ -148,9 +148,16 @@ export default function Company() {
         <Link to="/">← Desk</Link>
       </nav>
       <header className="page-head">
-        <div className="kicker">Company page</div>
-        <h1>{f.company}</h1>
-        {data.sector && <div className="page-sub">Sector: {data.sector}</div>}
+        <div className="kicker mono-label">
+          <span className="sq" /> Evidence file
+        </div>
+        <h1 className="two-tone">
+          {f.company}
+          {data.sector && <span className="tt-grey">{data.sector}</span>}
+        </h1>
+        <Link className="btn btn-ink" to={`/sabha/${encodeURIComponent(f.company)}`}>
+          Convene the Sabha on {f.company} <span aria-hidden="true">→</span>
+        </Link>
       </header>
 
       <div className="co-grid">

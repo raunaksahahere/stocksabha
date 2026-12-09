@@ -10,9 +10,11 @@ import Flagged from "./pages/Flagged";
 import PortfolioPage from "./pages/Portfolio";
 import Judge from "./pages/Judge";
 import Method from "./pages/Method";
+import SabhaPage from "./pages/Sabha";
 
 const NAV = [
   { to: "/", label: "Desk", hi: "डेस्क", end: true },
+  { to: "/sabha", label: "Sabha", hi: "सभा" },
   { to: "/flagged", label: "Flagged", hi: "फ़्लैग" },
   { to: "/portfolio", label: "Portfolio", hi: "पोर्टफोलियो" },
   { to: "/method", label: "Method & trust", hi: "तरीका" },
@@ -23,13 +25,16 @@ function Header() {
   return (
     <header className="masthead">
       <div className="masthead-inner">
-        <Link to="/" className="brand" aria-label="Signal in the Noise, home">
-          <svg viewBox="0 0 40 24" width="34" height="20" aria-hidden="true">
-            <path d="M1 13h7l3-8 4 15 4-19 4 13 3-4h12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="27" cy="12" r="2.6" className="brand-dot" />
+        <Link to="/" className="brand" aria-label="StockSabha, home">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" className="brand-mark">
+            <polygon points="16,3 28,10 16,17 4,10" fill="#c6f135" />
+            <polygon points="4,10 16,17 16,29 4,22" fill="#0a0e0c" />
+            <polygon points="28,10 16,17 16,29 28,22" fill="#2b332e" />
+            <rect x="8" y="19" width="2.4" height="2.4" fill="#c6f135" transform="skewY(30) translate(0,-11)" />
+            <rect x="11.2" y="19" width="2.4" height="2.4" fill="#c6f135" transform="skewY(30) translate(0,-11)" />
           </svg>
           <span className="brand-name">
-            Signal <em>in the</em> Noise
+            Stock<b>Sabha</b>
           </span>
         </Link>
         <nav className="nav" aria-label="Main">
@@ -72,7 +77,7 @@ function BackendBanner() {
       )}
       {meta?.synthetic && (
         <div className="banner banner-synthetic" role="status">
-          <strong>SYNTHETIC DATASET.</strong> The backend is running on a synthetic development fixture, not the real competition data.
+          <strong>SYNTHETIC DATASET.</strong> The backend is running on a synthetic development fixture, not real market data.
         </div>
       )}
       {(backend === "checking" || backend === "waking") && (
@@ -103,23 +108,23 @@ function BackendBanner() {
 }
 
 function FirstVisitModal() {
-  const [open, setOpen] = useState(() => localStorage.getItem("sitn-first-visit") !== "1");
+  const [open, setOpen] = useState(() => localStorage.getItem("stocksabha-first-visit") !== "1");
   const nav = useNavigate();
   if (!open) return null;
   const accept = (learn: boolean) => {
-    localStorage.setItem("sitn-first-visit", "1");
+    localStorage.setItem("stocksabha-first-visit", "1");
     setOpen(false);
     if (learn) nav("/method");
   };
   return (
     <div className="modal-layer">
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="fv-title">
-        <div className="kicker">Read this once</div>
+        <div className="kicker mono-label">Read this once</div>
         <h2 id="fv-title">Before you start</h2>
         <ul className="fv-list">
           <li>This is a learning tool. It is not SEBI-registered investment advice.</li>
           <li>Everything is paper trading with virtual money.</li>
-          <li>Companies are anonymised (e.g. “Company A17”).</li>
+          <li>A council of nine AI advisors debates each stock; every claim links to its source.</li>
           <li>Forecasts can be wrong; we show how often they have been.</li>
           <li>Don’t make real investment decisions from this.</li>
         </ul>
@@ -151,7 +156,8 @@ function Footer() {
       </div>
       {more && (
         <div className="footer-more small">
-          Not SEBI-registered advice. Companies are anonymised dataset codes. Probabilities describe past patterns, not promises.
+          Not SEBI-registered advice. Probabilities describe past patterns, not promises.
+          {typeof meta?.raw?.data_source === "string" && <> Data: {meta.raw.data_source as string}.</>}
           {meta?.as_of && <> Data as of {meta.as_of}.</>} <Link to="/method">How this works</Link>
         </div>
       )}
@@ -182,6 +188,8 @@ export default function App() {
             <Route path="/flagged" element={<Flagged />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/judge" element={<Judge />} />
+            <Route path="/sabha" element={<SabhaPage />} />
+            <Route path="/sabha/:id" element={<SabhaPage />} />
             <Route path="/method" element={<Method />} />
             <Route
               path="*"
