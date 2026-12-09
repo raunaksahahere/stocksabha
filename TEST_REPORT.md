@@ -7,8 +7,9 @@ Measured on 9 December 2026 against the real NSE snapshot (`backend/data/real`, 
 
 | Check | Command | Observed outcome |
 |---|---|---|
-| Backend tests | `pytest -q --cov=app` | **142 passed**, 92% line coverage (CI fails below 85%) |
+| Backend tests | `pytest -q --cov=app` | **143 passed**, 92% line coverage (CI fails below 85%) |
 | Frontend unit and accessibility tests | `npm test` | **17 passed** (4 files) |
+| Browser end-to-end tests (Chromium, real backend) | `npm run e2e` | **10 passed**: first-visit dialog, keyboard skip link, company page with citation drawer and risk meter, full Sabha session, poisoned document and fake fraud rumour leave every forecast unchanged, no horizontal scroll at 320 px on 4 pages; axe WCAG 2.1 AA on each rendered page |
 | Python lint (incl. bandit security rules, McCabe complexity ≤ 10, function-size limits, docstrings on every public API) | `ruff check app scripts tests` | 0 findings |
 | Python formatting | `ruff format --check app scripts tests` | 75 files formatted |
 | Static types | `mypy` | 0 errors in 52 source files |
@@ -45,6 +46,8 @@ All of the above run in GitHub Actions on every push (`.github/workflows/ci.yml`
 - Admin key compared in constant time; CORS limited to listed origins and GET/POST.
 
 ## Accessibility
+
+- Playwright runs axe (WCAG 2 A/AA, 2.1 A/AA) on the live-rendered desk, company, Sabha and Judge pages and the first-visit dialog against the real backend; it caught a 4.47:1 badge contrast that the jsdom tests missed, now fixed.
 
 - axe-core (WCAG 2 A/AA) reports no violations on the desk, company, Sabha, judge and portfolio views, the
   disclaimer dialog and the risk meter (`src/__tests__/a11y.test.tsx`).

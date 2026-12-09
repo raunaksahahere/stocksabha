@@ -14,7 +14,7 @@ from typing import Literal, Optional
 
 from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.core.schemas import DISCLAIMER, FeedItem, SourceType
 from app.pipeline import Desk
@@ -43,7 +43,7 @@ class NewFeedItem(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     headline: str = Field("", max_length=300)
-    body: str = Field(..., min_length=1, max_length=4000)
+    body: str = Field("", max_length=4000)
     source_type: SourceType = "unknown"
     source: str = Field("", max_length=120)
     company: Optional[str] = Field(None, max_length=40)
@@ -51,6 +51,14 @@ class NewFeedItem(BaseModel):
     handle_age_days: Optional[int] = Field(None, ge=0, le=36500)
     followers: Optional[int] = Field(None, ge=0, le=10**10)
     url: Optional[str] = Field(None, max_length=500, pattern=r"^https?://")
+    # accepted for compatibility with clients that label their items; the server always records "judge"
+    added_by: Optional[Literal["judge"]] = None
+
+    @model_validator(mode="after")
+    def _has_text(self) -> NewFeedItem:
+        if not self.headline and not self.body:
+            raise ValueError("a headline or body is required")
+        return self
 
 
 PRESETS: dict[str, dict] = {
@@ -262,7 +270,7 @@ def add_feed_item(body: NewFeedItem):
         raise HTTPException(422, "unknown company code")
     if sum(1 for i in d.items if i.added_by == "judge") >= MAX_JUDGE_ITEMS:
         raise HTTPException(429, "judge feed is full; restart the desk to reset it")
-    item = FeedItem(item_id="", ts=body.ts or d.corpus.as_of, **body.model_dump(exclude={"ts"}))
+    item = FeedItem(item_id="", ts=body.ts or d.corpus.as_of, **body.model_dump(exclude={"ts", "added_by"}))
     with _lock:
         return d.add_item(item).model_dump()
 

@@ -166,7 +166,6 @@ export default function Judge() {
       company: form.company || null,
       headline: form.headline.trim(),
       body: form.body.trim(),
-      added_by: "judge",
     };
     setErr(null);
     setResult(null);

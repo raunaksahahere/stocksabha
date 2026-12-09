@@ -201,7 +201,7 @@ export const mockPostFeed = async (item: NewFeedItem): Promise<RerunResult> => {
     }
   }
   return {
-    added_item: { ...item, item_id: id },
+    added_item: { ...item, item_id: id, added_by: "judge" },
     verdict,
     forecasts_before: before,
     forecasts_after: after,

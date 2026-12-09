@@ -6,7 +6,7 @@
   <a href="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml"><img src="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/tests-159%20passing-3ddc97" alt="159 tests passing">
+  <img src="https://img.shields.io/badge/tests-170%20passing-3ddc97" alt="170 tests passing">
   <img src="https://img.shields.io/badge/coverage-92%25-3ddc97" alt="92% backend test coverage">
   <img src="https://img.shields.io/badge/lint-ruff%20%C2%B7%20mypy%20%C2%B7%20eslint%20clean-3ddc97" alt="ruff, mypy and eslint clean">
   <img src="https://img.shields.io/badge/a11y-axe%20%C2%B7%20WCAG%20AA-3ddc97" alt="axe-core, WCAG AA">
@@ -230,7 +230,7 @@ Measured results for every check below are in [TEST_REPORT.md](TEST_REPORT.md).
 
 | Area | What is in place |
 |---|---|
-| **Tests** | 92% backend line coverage (CI fails below 85%). 142 backend tests (guard, citations, forecast, portfolio, Sabha, risk meter, pipeline/API, security, ledger, LLM provider fallback) and 17 frontend tests (formatters, NDJSON stream parser, axe accessibility audits). All run in CI on every push |
+| **Tests** | 92% backend line coverage (CI fails below 85%). 143 backend tests (guard, citations, forecast, portfolio, Sabha, risk meter, pipeline/API, security, ledger, LLM provider fallback) 17 frontend tests (formatters, NDJSON stream parser, axe accessibility audits) and 10 Playwright browser tests against the real backend (keyboard, axe on rendered pages, 320 px reflow, Sabha, Judge-console shocks). All run in CI on every push |
 | **Static checks** | `mypy` clean on all backend modules; `ruff` with pyflakes, bugbear, bandit (security), pyupgrade, simplify, McCabe complexity ≤ 10, function-size limits and docstrings on every public API: zero findings, and `ruff format` enforced. TypeScript `strict` with no unused locals, no `any` and no lint suppressions; ESLint with `typescript-eslint`, `react-hooks` and `jsx-a11y` strict: zero warnings |
 | **Code structure** | Each forensic, guard and portfolio rule is its own small, documented function (e.g. `forensics.STRUCTURED_CHECKS`, `screen._decide`), so a reviewer can read one rule at a time; styles are split by area under `frontend/src/styles/` |
 | **Dependencies** | `pip-audit` and `npm audit` clean, checked in CI |

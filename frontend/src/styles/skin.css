@@ -40,8 +40,10 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
 .nav a.nav-judge { background: var(--ink); color: var(--bg); font-size: 13px; padding: 7px 12px; }
 .nav a.nav-judge::after { display: none; }
 .nav a.nav-judge:hover { background: var(--signal); color: #0a0e0c; }
-.live { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--signal); }
-.nav a.nav-judge:hover .live { color: #0a0e0c; }
+/* LIVE badge: fixed colours in every theme and state (lime on deep red, 5.6:1) */
+.live, .nav a.nav-judge:hover .live, [data-theme="dark"] .nav a.nav-judge .live {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: #c6f135; background: #a81f15;
+}
 
 /* buttons with a wipe */
 .btn { font-family: var(--f-body); font-size: 14px; font-weight: 500; border-radius: var(--r); border: 1px solid var(--grey-2);
@@ -96,7 +98,7 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
   font-family: var(--f-body); background: var(--surface); color: var(--ink); }
 .mood-strip { border-radius: var(--r); background: var(--ink); color: var(--bg); border: 0; }
 .mood-strip .mood-num { font-family: var(--f-mono); color: var(--signal); }
-[data-theme="dark"] .mood-strip .mood-num, [data-theme="dark"] .nav a.nav-judge .live { color: #3f5200; } /* lime fails AA on the light "ink" of dark mode */
+[data-theme="dark"] .mood-strip .mood-num { color: #3f5200; } /* lime fails AA on the light "ink" of dark mode */
 .mood-strip .mood-guard { color: var(--grey-4); }
 
 /* footer as a lime band */

@@ -71,7 +71,8 @@ export interface FeedItem {
   added_by: "dataset" | "judge";
 }
 
-export type NewFeedItem = Omit<FeedItem, "item_id">;
+/** What the Judge console sends; the server assigns the id and records the item as added by the judge. */
+export type NewFeedItem = Omit<FeedItem, "item_id" | "added_by">;
 
 export type ItemStatus = "verified" | "unverified" | "suspicious" | "manipulative";
 export type ItemAction = "accept" | "downweight" | "quarantine" | "drop" | "sanitise" | "pending_verification";

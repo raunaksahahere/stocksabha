@@ -187,3 +187,11 @@ def test_long_shock_labels_end_on_a_word():
     item = FeedItem(item_id="x", ts="2026-12-04", headline="RBI raises repo rate " + "word " * 60, body="")
     label = _describe(item)
     assert len(label) <= 201 and label.endswith("…") and label[-2] != " " and "wor…" not in label
+
+
+def test_judge_console_payload_is_accepted(client):
+    """The exact shape the Judge page posts, including the legacy added_by label and a headline-only item."""
+    r = client.post("/feed", json={"headline": "Company A3 wins a large order", "source_type": "newswire", "added_by": "judge"})
+    assert r.status_code == 200, r.text
+    assert client.post("/feed", json={"body": "x", "added_by": "dataset"}).status_code == 422
+    assert client.post("/feed", json={"headline": "", "body": ""}).status_code == 422
