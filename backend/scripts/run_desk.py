@@ -16,7 +16,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.api.routes import PRESETS  # noqa: E402
 from app.core.schemas import DISCLAIMER, FeedItem  # noqa: E402
 from app.pipeline import Desk  # noqa: E402
 
@@ -61,7 +60,8 @@ def main() -> None:
 
     # Market Shock dry-run: the three judge scenarios, each on a fresh desk state.
     shock = {}
-    for name, preset in PRESETS.items():
+    from app.api.routes import _presets
+    for name, preset in _presets(desk).items():
         d = Desk()
         d.run_all(use_llm=a.llm, with_backtest=False)
         res = d.add_item(FeedItem(item_id="", ts=d.corpus.as_of, **preset), use_llm=a.llm)
@@ -69,6 +69,12 @@ def main() -> None:
                        "moves": {c: [round(res.forecasts_before[c], 4), round(res.forecasts_after[c], 4)] for c in res.changed_companies},
                        "portfolio_diff": [t.model_dump() for t in res.portfolio_diff[:10]], "explanation": res.explanation}
     dump(out / "shock_demo.json", {**header, "scenarios": shock})
+
+    from app.forecast.ledger import seal, verify
+    ledger_path = out / "forecast_ledger.jsonl"
+    added = seal(st.records, st.base, desk.corpus.as_of, st.run_id, ledger_path, desk.cfg.forecast.horizon_days)
+    ok, n = verify(ledger_path)
+    print(f"forecast ledger: +{added} sealed, {n} total, chain {'OK' if ok else 'BROKEN'}")
 
     dump(out / "run_log.json", {**header, "llm_mode": desk.llm.status() if a.llm else "rule-based",
                                 "llm_model": desk.cfg.llm.model if a.llm else None, "timings_s": st.timings,

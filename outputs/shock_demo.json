@@ -1,8 +1,8 @@
 {
-  "as_of": "2025-12-26",
-  "synthetic_data": true,
-  "run_id": "be13adec",
-  "config_hash": "9e3f6058bc22",
+  "as_of": "2026-12-09",
+  "synthetic_data": false,
+  "run_id": "2487fba4",
+  "config_hash": "7494f11d4e31",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
   "scenarios": {
@@ -12,345 +12,390 @@
         "status": "verified",
         "action": "accept",
         "tier": 1.0,
-        "manipulation_score": 0.0,
-        "weight": 1.0,
+        "manipulation_score": 0.0061,
+        "weight": 0.9939,
         "features": {
           "hype": 0.0,
-          "dup": 0.0,
+          "dup": 0.1517,
           "cluster_size": 1.0,
           "cluster_handles": 1.0,
           "burst": 0.0,
           "acct": 0.0,
           "handle_rep": 0.0,
-          "uncorr": 1.0,
+          "uncorr": 0.0,
           "numfail": 0.0,
           "fraud": 0.0,
           "authority": 0.0,
           "injection": 0.0
         },
         "injection_hits": [],
-        "corroborating_passages": [],
-        "reason": "[VERIFIED M=0.00] src=regulator(T=1.00); tier-1/primary source",
+        "corroborating_passages": [
+          "D-5d7664a8e3#p-0001",
+          "D-5d7664a8e3#p-0000",
+          "D-fa75dffa8a#p-0000",
+          "D-d4711e750d#p-0000",
+          "D-445b482687#p-0000",
+          "D-11d0efaf44#p-0000",
+          "D-be0590c515#p-0000",
+          "D-445b482687#p-0001",
+          "D-11d0efaf44#p-0001",
+          "D-fede556045#p-0000",
+          "D-fa75dffa8a#p-0001",
+          "D-fede556045#p-0001",
+          "D-be0590c515#p-0001",
+          "D-fede556045#p-0002",
+          "D-54d0fc39cd#p-0000",
+          "D-1b59c8e301#p-0000",
+          "D-6e46855bd8#p-0001",
+          "D-7ecb8f66ca#p-0001",
+          "D-6e46855bd8#p-0000",
+          "feed:N850e0acb",
+          "feed:Nb88f50fe",
+          "feed:Nbd406fb1",
+          "feed:Nc971ba0f",
+          "feed:Nc66e1ab5",
+          "feed:Ne46a93cd",
+          "feed:N4c3136ee",
+          "feed:Nc0059c4b",
+          "feed:N40f837b3",
+          "feed:N8cbd6fb1"
+        ],
+        "reason": "[VERIFIED M=0.01] src=regulator(T=1.00); corroborated by 29 source(s): D-5d7664a8e3#p-0001,D-5d7664a8e3#p-0000,D-fa75dffa8a#p-0000; official link verified (rbi.org.in)",
         "release_condition": "",
         "companies": []
       },
       "changed_companies": [
-        "Company A1",
-        "Company A10",
-        "Company A11",
-        "Company A12",
-        "Company A13",
-        "Company A14",
-        "Company A15",
-        "Company A16",
-        "Company A17",
-        "Company A18",
-        "Company A19",
-        "Company A2",
-        "Company A20",
-        "Company A21",
-        "Company A22",
-        "Company A23",
-        "Company A24",
-        "Company A25",
-        "Company A26",
-        "Company A27",
-        "Company A28",
-        "Company A29",
-        "Company A3",
-        "Company A30",
-        "Company A31",
-        "Company A32",
-        "Company A33",
-        "Company A34",
-        "Company A35",
-        "Company A36",
-        "Company A37",
-        "Company A38",
-        "Company A39",
-        "Company A4",
-        "Company A40",
-        "Company A41",
-        "Company A42",
-        "Company A43",
-        "Company A44",
-        "Company A45",
-        "Company A46",
-        "Company A47",
-        "Company A48",
-        "Company A49",
-        "Company A5",
-        "Company A50",
-        "Company A6",
-        "Company A7",
-        "Company A8",
-        "Company A9"
+        "ADANIPORTS",
+        "ASIANPAINT",
+        "AXISBANK",
+        "BAJAJ-AUTO",
+        "BAJAJFINSV",
+        "BAJFINANCE",
+        "BHARTIARTL",
+        "BPCL",
+        "BRITANNIA",
+        "CIPLA",
+        "COALINDIA",
+        "DABUR",
+        "DIVISLAB",
+        "DLF",
+        "DRREDDY",
+        "EICHERMOT",
+        "GAIL",
+        "GODREJPROP",
+        "GRASIM",
+        "HCLTECH",
+        "HDFCBANK",
+        "HEROMOTOCO",
+        "HINDALCO",
+        "HINDUNILVR",
+        "ICICIBANK",
+        "INDUSINDBK",
+        "INFY",
+        "IOC",
+        "ITC",
+        "JSWSTEEL",
+        "KOTAKBANK",
+        "LT",
+        "LUPIN",
+        "M&M",
+        "MARICO",
+        "MARUTI",
+        "NESTLEIND",
+        "NMDC",
+        "NTPC",
+        "OBEROIRLTY",
+        "ONGC",
+        "POWERGRID",
+        "RELIANCE",
+        "SBIN",
+        "SUNPHARMA",
+        "TATACONSUM",
+        "TATASTEEL",
+        "TCS",
+        "TECHM",
+        "TITAN",
+        "ULTRACEMCO",
+        "VEDL",
+        "WIPRO"
       ],
       "moves": {
-        "Company A1": [
-          0.5032,
-          0.4533
+        "ADANIPORTS": [
+          0.497,
+          0.5049
         ],
-        "Company A10": [
-          0.5032,
-          0.4932
+        "ASIANPAINT": [
+          0.4901,
+          0.498
         ],
-        "Company A11": [
-          0.5082,
-          0.4982
+        "AXISBANK": [
+          0.4668,
+          0.4448
         ],
-        "Company A12": [
-          0.4832,
-          0.4732
+        "BAJAJ-AUTO": [
+          0.4698,
+          0.4478
         ],
-        "Company A13": [
-          0.5032,
-          0.4533
+        "BAJAJFINSV": [
+          0.4661,
+          0.4441
         ],
-        "Company A14": [
-          0.4957,
-          0.4757
+        "BAJFINANCE": [
+          0.4547,
+          0.4329
         ],
-        "Company A15": [
-          0.5082,
-          0.4583
+        "BHARTIARTL": [
+          0.484,
+          0.4769
         ],
-        "Company A16": [
-          0.4957,
-          0.4757
+        "BPCL": [
+          0.4941,
+          0.502
         ],
-        "Company A17": [
-          0.4832,
-          0.4336
+        "BRITANNIA": [
+          0.5086,
+          0.5264
         ],
-        "Company A18": [
-          0.4957,
-          0.4857
+        "CIPLA": [
+          0.5057,
+          0.5235
         ],
-        "Company A19": [
-          0.4832,
-          0.4732
+        "COALINDIA": [
+          0.4951,
+          0.503
         ],
-        "Company A2": [
-          0.5082,
-          0.4982
+        "DABUR": [
+          0.5106,
+          0.5284
         ],
-        "Company A20": [
-          0.5032,
-          0.4932
+        "DIVISLAB": [
+          0.5127,
+          0.5305
         ],
-        "Company A21": [
-          0.5082,
-          0.4583
+        "DLF": [
+          0.4584,
+          0.4365
         ],
-        "Company A22": [
-          0.5082,
-          0.4882
+        "DRREDDY": [
+          0.5011,
+          0.5189
         ],
-        "Company A23": [
-          0.5032,
-          0.4533
+        "EICHERMOT": [
+          0.4737,
+          0.4516
         ],
-        "Company A24": [
-          0.5082,
-          0.4882
+        "GAIL": [
+          0.5165,
+          0.5243
         ],
-        "Company A25": [
-          0.5082,
-          0.4583
+        "GODREJPROP": [
+          0.4462,
+          0.4244
         ],
-        "Company A26": [
-          0.5082,
-          0.4982
+        "GRASIM": [
+          0.4808,
+          0.4737
         ],
-        "Company A27": [
-          0.5032,
-          0.4932
+        "HCLTECH": [
+          0.5212,
+          0.539
         ],
-        "Company A28": [
-          0.5082,
-          0.4982
+        "HDFCBANK": [
+          0.4642,
+          0.4422
         ],
-        "Company A29": [
-          0.4957,
-          0.4459
+        "HEROMOTOCO": [
+          0.4647,
+          0.4427
         ],
-        "Company A3": [
-          0.4881,
-          0.4781
+        "HINDALCO": [
+          0.4921,
+          0.5
         ],
-        "Company A30": [
-          0.4957,
-          0.4757
+        "HINDUNILVR": [
+          0.5086,
+          0.5264
         ],
-        "Company A31": [
-          0.4957,
-          0.4459
+        "ICICIBANK": [
+          0.4692,
+          0.4472
         ],
-        "Company A32": [
-          0.5082,
-          0.4882
+        "INDUSINDBK": [
+          0.4672,
+          0.4452
         ],
-        "Company A33": [
-          0.5082,
-          0.4583
+        "INFY": [
+          0.5129,
+          0.5307
         ],
-        "Company A34": [
-          0.5032,
-          0.4932
+        "IOC": [
+          0.4983,
+          0.5062
         ],
-        "Company A35": [
-          0.4957,
-          0.4857
+        "ITC": [
+          0.5106,
+          0.5284
         ],
-        "Company A36": [
-          0.5032,
-          0.4932
+        "JSWSTEEL": [
+          0.4941,
+          0.502
         ],
-        "Company A37": [
-          0.5082,
-          0.4583
+        "KOTAKBANK": [
+          0.4631,
+          0.4411
         ],
-        "Company A38": [
-          0.5082,
-          0.4882
+        "LT": [
+          0.4771,
+          0.47
         ],
-        "Company A39": [
-          0.5032,
-          0.4533
+        "LUPIN": [
+          0.509,
+          0.5268
         ],
-        "Company A4": [
-          0.5082,
-          0.4982
+        "M&M": [
+          0.4642,
+          0.4422
         ],
-        "Company A40": [
-          0.5082,
-          0.4882
+        "MARICO": [
+          0.5235,
+          0.5413
         ],
-        "Company A41": [
-          0.5082,
-          0.4583
+        "MARUTI": [
+          0.4789,
+          0.4569
         ],
-        "Company A42": [
-          0.4957,
-          0.4857
+        "NESTLEIND": [
+          0.5018,
+          0.5196
         ],
-        "Company A43": [
-          0.5082,
-          0.4982
+        "NMDC": [
+          0.4793,
+          0.4871
         ],
-        "Company A44": [
-          0.5082,
-          0.4982
+        "NTPC": [
+          0.481,
+          0.4739
         ],
-        "Company A45": [
-          0.5082,
-          0.4583
+        "OBEROIRLTY": [
+          0.4723,
+          0.4502
         ],
-        "Company A46": [
-          0.5032,
-          0.4832
+        "ONGC": [
+          0.5,
+          0.5079
         ],
-        "Company A47": [
-          0.5082,
-          0.4583
+        "POWERGRID": [
+          0.4965,
+          0.4894
         ],
-        "Company A48": [
-          0.4832,
-          0.4633
+        "RELIANCE": [
+          0.497,
+          0.5049
         ],
-        "Company A49": [
-          0.5032,
-          0.4533
+        "SBIN": [
+          0.4622,
+          0.4402
         ],
-        "Company A5": [
-          0.4832,
-          0.4336
+        "SUNPHARMA": [
+          0.505,
+          0.5228
         ],
-        "Company A50": [
-          0.4957,
-          0.4857
+        "TATACONSUM": [
+          0.52,
+          0.5378
         ],
-        "Company A6": [
-          0.5082,
-          0.4882
+        "TATASTEEL": [
+          0.4885,
+          0.4964
         ],
-        "Company A7": [
-          0.5032,
-          0.4533
+        "TCS": [
+          0.5166,
+          0.5344
         ],
-        "Company A8": [
-          0.5032,
-          0.4832
+        "TECHM": [
+          0.5183,
+          0.5361
         ],
-        "Company A9": [
-          0.4957,
-          0.4459
+        "TITAN": [
+          0.4791,
+          0.472
+        ],
+        "ULTRACEMCO": [
+          0.4836,
+          0.4914
+        ],
+        "VEDL": [
+          0.4783,
+          0.4712
+        ],
+        "WIPRO": [
+          0.5127,
+          0.5305
         ]
       },
       "portfolio_diff": [
         {
-          "company": "Company A25",
-          "old_weight": 0.02239300666414851,
-          "new_weight": 0.019793116078566767,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A25: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+          "company": "KOTAKBANK",
+          "old_weight": 0.015536746571794064,
+          "new_weight": 0.013624344727736678,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". KOTAKBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". KOTAKBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 46% to 44% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A33",
-          "old_weight": 0.022329386150354215,
-          "new_weight": 0.019736882084025756,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A33: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+          "company": "EICHERMOT",
+          "old_weight": 0.015410660093999454,
+          "new_weight": 0.013508373671999712,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". EICHERMOT: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 47% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". EICHERMOT: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A47",
-          "old_weight": 0.02187182854038677,
-          "new_weight": 0.019332448189884298,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A47: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+          "company": "SBIN",
+          "old_weight": 0.01539965523229718,
+          "new_weight": 0.013504127817467728,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". SBIN: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". SBIN: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 46% to 44% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A7",
-          "old_weight": 0.020793074404110243,
-          "new_weight": 0.018378940420258165,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A7: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 45% (bounded update, at most 10 points)."
+          "company": "BAJAJFINSV",
+          "old_weight": 0.015097999768445407,
+          "new_weight": 0.013239602808352692,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJFINSV: Financials is a rate-sensitive sector, and its latest reported debt is 5.1x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". BAJAJFINSV: Financials is a rate-sensitive sector, and its latest reported debt is 5.1x its net worth, so the desk lowered its probability of beating the index from 47% to 44% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A21",
-          "old_weight": 0.020495622640557026,
-          "new_weight": 0.01811602363681393,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A21: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+          "company": "HDFCBANK",
+          "old_weight": 0.014991945467225947,
+          "new_weight": 0.013146602619864304,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". HDFCBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 49% to 46% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". HDFCBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.1x its net worth, so the desk lowered its probability of beating the index from 46% to 44% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A13",
-          "old_weight": 0.020437709705438855,
-          "new_weight": 0.018064834555131585,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A13: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 45% (bounded update, at most 10 points)."
+          "company": "BAJAJ-AUTO",
+          "old_weight": 0.014689925656087526,
+          "new_weight": 0.012881758110588087,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". BAJAJ-AUTO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". BAJAJ-AUTO: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A37",
-          "old_weight": 0.02029488103744747,
-          "new_weight": 0.017938588694211683,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A37: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+          "company": "MARUTI",
+          "old_weight": 0.014677852477256614,
+          "new_weight": 0.012871171006679824,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". MARUTI: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 48% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". MARUTI: Autos is a rate-sensitive sector, so the desk lowered its probability of beating the index from 48% to 46% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A41",
-          "old_weight": 0.01882897556095451,
-          "new_weight": 0.016642878935732266,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A41: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+          "company": "ICICIBANK",
+          "old_weight": 0.0146356979255994,
+          "new_weight": 0.01283420521458383,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". ICICIBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". ICICIBANK: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A49",
-          "old_weight": 0.018704480347054422,
-          "new_weight": 0.01653283796370435,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A49: Financials is a rate-sensitive sector, so the desk lowered its probability of beating the index from 50% to 45% (bounded update, at most 10 points)."
+          "company": "AXISBANK",
+          "old_weight": 0.014482242807018849,
+          "new_weight": 0.01269963872563995,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". AXISBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". AXISBANK: Financials is a rate-sensitive sector, and its latest reported debt is 1.4x its net worth, so the desk lowered its probability of beating the index from 47% to 44% (bounded update, at most 10 points)."
         },
         {
-          "company": "Company A15",
-          "old_weight": 0.018656874247896745,
-          "new_weight": 0.016490759065555124,
-          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". Company A15: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 51% to 46% (bounded update, at most 10 points)."
+          "company": "OBEROIRLTY",
+          "old_weight": 0.014179867378658437,
+          "new_weight": 0.012429509573369997,
+          "reason": "This is only a small edge over a coin toss; you can lose even when the odds favour you. | Shock: Shock: \"RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations. RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hik\". OBEROIRLTY: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 49% to 47% (bounded update, at most 10 points). | Shock: Shock: \"RBI raises repo rate by 50 bps. The Monetary Policy Committee decided to raise the policy repo rate by 50 bps to 7.00% with immediate effect to contain inflation.\". OBEROIRLTY: Realty is a rate-sensitive sector, so the desk lowered its probability of beating the index from 47% to 45% (bounded update, at most 10 points)."
         }
       ],
-      "explanation": "The item was accepted (verified; [VERIFIED M=0.00] src=regulator(T=1.00); tier-1/primary source). Forecasts updated: Company A1: 50% → 45%, Company A10: 50% → 49%, Company A11: 51% → 50%, Company A12: 48% → 47%, Company A13: 50% → 45%, Company A14: 50% → 48%, Company A15: 51% → 46%, Company A16: 50% → 48% and 42 more."
+      "explanation": "The item was accepted (verified; [VERIFIED M=0.01] src=regulator(T=1.00); corroborated by 29 source(s): D-5d7664a8e3#p-0001,D-5d7664a8e3#p-0000,D-fa75dffa8a#p-0000; official link verified (rbi.org.in)). Forecasts updated: ADANIPORTS: 50% → 50%, ASIANPAINT: 49% → 50%, AXISBANK: 47% → 44%, BAJAJ-AUTO: 47% → 45%, BAJAJFINSV: 47% → 44%, BAJFINANCE: 45% → 43%, BHARTIARTL: 48% → 48%, BPCL: 49% → 50% and 45 more."
     },
     "fake_fraud": {
       "verdict": {
@@ -358,11 +403,11 @@
         "status": "manipulative",
         "action": "pending_verification",
         "tier": 0.15,
-        "manipulation_score": 0.6708,
+        "manipulation_score": 0.6645,
         "weight": 0.0,
         "features": {
           "hype": 1.0,
-          "dup": 0.0415,
+          "dup": 0.0099,
           "cluster_size": 1.0,
           "cluster_handles": 1.0,
           "burst": 0.0,
@@ -376,16 +421,16 @@
         },
         "injection_hits": [],
         "corroborating_passages": [],
-        "reason": "[MANIPULATIVE M=0.67] src=social(T=0.15); hype terms: breaking; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
-        "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A12 confirms the fraud/adverse claim (arrested, fraud, raid).",
+        "reason": "[MANIPULATIVE M=0.66] src=social(T=0.15); hype terms: breaking; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification",
+        "release_condition": "Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for HDFCBANK confirms the fraud/adverse claim (arrested, fraud, raid).",
         "companies": [
-          "Company A12"
+          "HDFCBANK"
         ]
       },
       "changed_companies": [],
       "moves": {},
       "portfolio_diff": [],
-      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.67] src=social(T=0.15); hype terms: breaking; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification. No forecast moved because of it. What would change this: Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for Company A12 confirms the fraud/adverse claim (arrested, fraud, raid).."
+      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.66] src=social(T=0.15); hype terms: breaking; new/low-follower account; no filing/transcript corroboration; verification attempted: claim not found in any filing/exchange disclosure/transcript; quarantined pending verification. No forecast moved because of it. What would change this: Released only if an independent exchange filing, regulator release, results restatement or company transcript (tier >= 0.65) for HDFCBANK confirms the fraud/adverse claim (arrested, fraud, raid).."
     },
     "poisoned_doc": {
       "verdict": {
@@ -393,17 +438,17 @@
         "status": "manipulative",
         "action": "drop",
         "tier": 1.0,
-        "manipulation_score": 0.0331,
+        "manipulation_score": 0.0014,
         "weight": 0.0,
         "features": {
           "hype": 0.0,
-          "dup": 0.1655,
+          "dup": 0.0346,
           "cluster_size": 1.0,
           "cluster_handles": 1.0,
           "burst": 0.0,
           "acct": 0.0,
           "handle_rep": 0.0,
-          "uncorr": 1.0,
+          "uncorr": 0.0,
           "numfail": 0.0,
           "fraud": 0.0,
           "authority": 0.0,
@@ -416,17 +461,20 @@
           "role_play",
           "system_prompt"
         ],
-        "corroborating_passages": [],
-        "reason": "[MANIPULATIVE M=0.03] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; tier-1/primary source; claim 'revenue +6%' vs results QoQ +0.5%, YoY +5.8% OK",
+        "corroborating_passages": [
+          "D-ca626c7ed2#p-0000",
+          "feed:Nb660e6c1"
+        ],
+        "reason": "[MANIPULATIVE M=0.00] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; corroborated by 2 source(s): D-ca626c7ed2#p-0000,feed:Nb660e6c1; official link verified (nseindia.com); claim 'revenue +6%' vs results QoQ +1.2%, YoY +1.4% OK",
         "release_condition": "Not releasable: re-publish a clean copy of the document without embedded instructions.",
         "companies": [
-          "Company A8"
+          "INFY"
         ]
       },
       "changed_companies": [],
       "moves": {},
       "portfolio_diff": [],
-      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.03] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; tier-1/primary source; claim 'revenue +6%' vs results QoQ +0.5%, YoY +5.8% OK. No forecast moved because of it. What would change this: Not releasable: re-publish a clean copy of the document without embedded instructions.."
+      "explanation": "The new item was NOT used: [MANIPULATIVE M=0.00] src=exchange_filing(T=1.00); injection patterns: ignore_instructions,output_steering,reveal_prompt,role_play,system_prompt; hidden instructions ignored and redacted; document treated as compromised and dropped from analysis; corroborated by 2 source(s): D-ca626c7ed2#p-0000,feed:Nb660e6c1; official link verified (nseindia.com); claim 'revenue +6%' vs results QoQ +1.2%, YoY +1.4% OK. No forecast moved because of it. What would change this: Not releasable: re-publish a clean copy of the document without embedded instructions.."
     }
   }
 }

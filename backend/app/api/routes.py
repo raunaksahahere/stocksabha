@@ -66,9 +66,9 @@ def _pick(d: Desk, preferred: str, fallback_idx: int) -> str:
     return preferred if preferred in cos else cos[min(fallback_idx, len(cos) - 1)]
 
 
-def _presets() -> dict[str, dict]:
+def _presets(d: Optional[Desk] = None) -> dict[str, dict]:
     """Shock presets, rewritten for whichever dataset is loaded (codes in the fixture, tickers in market data)."""
-    d = desk()
+    d = d or desk()
     fraud, poison = _pick(d, "Company A12", 0), _pick(d, "Company A8", 1)
     if d.dataset_info()["dataset"] == "market":
         fraud, poison = _pick(d, "HDFCBANK", 0), _pick(d, "INFY", 1)
