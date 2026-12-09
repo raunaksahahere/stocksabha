@@ -6,7 +6,7 @@
   <a href="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml"><img src="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/tests-145%20passing-3ddc97" alt="145 tests passing">
+  <img src="https://img.shields.io/badge/tests-149%20passing-3ddc97" alt="149 tests passing">
   <img src="https://img.shields.io/badge/lint-ruff%20%2B%20eslint%20clean-3ddc97" alt="ruff and eslint clean">
   <img src="https://img.shields.io/badge/a11y-axe%20%C2%B7%20WCAG%20AA-3ddc97" alt="axe-core, WCAG AA">
   <img src="https://img.shields.io/badge/LLM-local%20qwen3%20%C2%B7%20%E2%82%B90-7c3aed" alt="Local qwen3 LLM, zero cost">
@@ -75,7 +75,7 @@ flowchart LR
 | 4 | **Cites everything** | The LLM may only pick claim/passage IDs; code attaches the verbatim quote and offsets and verifies substring, numbers, entity and as-of date. Live LLM speeches that cite unknown IDs or numbers not in their sources are discarded | `backend/app/agents/citations.py`, `backend/app/sabha/session.py`, `outputs/citations_audit.json` |
 | 5 | **Rejects manipulation** | Deterministic guard: domain-verified source tiers, injection scanner on normalised and decoded text, hype lexicon, near-duplicate clusters, bursts, corroboration, numeric and price-move cross-checks. Fraud claims stay *pending* until a filing confirms them. Hash-chained quarantine ledger | `backend/app/guard/`, `outputs/manipulation_report.json` |
 | 6 | **Manages risk** | Equal-weight benchmark tilt, volatility-scaled; 10% per name, 30% per sector, 5–20% cash, turnover cap, drawdown breaker, and a **stress budget** that scales the book into cash until no scenario loses more than 15% | `backend/app/portfolio/`, `outputs/portfolio.json` |
-| 7 | **Explains simply** | Natural-frequency wording ("52 in 100"), dot grid, glossary tooltips, "what would change my mind", English/हिंदी toggle, read-aloud, and the animated council chamber | `backend/app/agents/explainer.py`, `frontend/` |
+| 7 | **Explains simply** | Natural-frequency wording ("52 in 100"), dot grid, a 1–5 risk meter with reasons, a "Why not?" counter-case, glossary tooltips, "what would change my mind", English/हिंदी toggle, read-aloud, and the animated council chamber | `backend/app/agents/explainer.py`, `frontend/` |
 | 8 | **Stays in guardrails** | Disclaimer on every output and screen, Compliance seat redacts advice language, banned-word filter, paper trades only, probabilities never exceed 62% | `backend/app/guard/disclaimers.py`, `backend/app/sabha/session.py` |
 
 ---
@@ -227,8 +227,8 @@ Stress tests (portfolio return): worst_4w_replay: -8.8%, p5_4w_replay: -4.4%, be
 
 | Area | What is in place |
 |---|---|
-| **Tests** | 129 backend tests (guard, citations, forecast, portfolio, Sabha, pipeline/API, security, ledger) and 16 frontend tests (formatters, NDJSON stream parser, axe accessibility audits). All run in CI on every push |
-| **Static checks** | `ruff` with pyflakes, bugbear, bandit (security), pyupgrade and simplify rules: zero findings. TypeScript `strict` with no unused locals; ESLint with `typescript-eslint`, `react-hooks` and `jsx-a11y` strict: zero warnings |
+| **Tests** | 132 backend tests (guard, citations, forecast, portfolio, Sabha, risk meter, pipeline/API, security, ledger) and 17 frontend tests (formatters, NDJSON stream parser, axe accessibility audits). All run in CI on every push |
+| **Static checks** | `mypy` clean on all backend modules; `ruff` with pyflakes, bugbear, bandit (security), pyupgrade and simplify rules: zero findings. TypeScript `strict` with no unused locals; ESLint with `typescript-eslint`, `react-hooks` and `jsx-a11y` strict: zero warnings |
 | **Dependencies** | `pip-audit` and `npm audit` clean, checked in CI |
 | **Typed contracts** | One pydantic v2 schema module is the single source of truth; the API and the TypeScript types mirror it ([`docs/INTERFACES.md`](docs/INTERFACES.md)) |
 | **Reproducibility** | Frozen config with a content hash in every output; deterministic rule-based mode reproduces `outputs/` exactly; seeded fixture |
@@ -253,7 +253,7 @@ Requirements: Python 3.12, Node 20+ (optional, for the UI).
 ```bash
 git clone https://github.com/raunaksahahere/stocksabha && cd stocksabha
 make setup          # venv + backend deps + frontend deps
-make test           # ruff + 129 backend tests, eslint + 16 frontend tests (incl. axe accessibility)
+make test           # ruff + mypy + 132 backend tests, eslint + 17 frontend tests (incl. axe accessibility)
 make demo           # regenerates outputs/ on the real snapshot, deterministically (no LLM needed)
 make api            # backend on http://localhost:8000  (OpenAPI docs at /docs)
 make web            # frontend on http://localhost:5173
