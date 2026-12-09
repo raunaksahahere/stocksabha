@@ -44,7 +44,7 @@ export function ExplainPanel({ company }: { company: string }) {
   const spokeDisclaimer = useRef(false);
   const cache = useRef<Record<string, string>>({});
 
-  useEffect(() => setLang(app.lang), [app.lang]);
+  useEffect(() => { setLang(app.lang); }, [app.lang]);
 
   useEffect(() => {
     const k = `${company}|${lang}`;
