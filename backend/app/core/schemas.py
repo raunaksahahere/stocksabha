@@ -184,3 +184,46 @@ class RerunResult(BaseModel):
     portfolio_diff: list[TradeDiff] = Field(default_factory=list)
     explanation: str
     disclaimer: str = DISCLAIMER
+
+
+# ───────────────────────────── shocks, base forecasts, findings ─────────────────────────────
+class ShockEvent(BaseModel):
+    shock_id: str
+    kind: Literal["rate_hike", "rate_cut", "market_crash", "sector_shock", "company_event"]
+    magnitude_bps: Optional[float] = None  # for rate moves
+    sectors: list[str] = Field(default_factory=list)
+    companies: list[str] = Field(default_factory=list)
+    description: str = ""
+    source_item: Optional[str] = None  # verified feed item / macro passage that justifies the shock
+    source_passages: list[str] = Field(default_factory=list)
+
+
+class BaseForecast(BaseModel):
+    """Numeric-model output for one company BEFORE any text tilt."""
+    company: str
+    base_logit: float  # logit of shrunk base rate b
+    signal: float  # composite z-score S (prior-signed features)
+    signal_confidence: float = Field(ge=0.0, le=1.0, default=0.5)  # c
+    features: dict[str, float] = Field(default_factory=dict)
+    feature_notes: list[str] = Field(default_factory=list)  # plain-language drivers (derived, uncited numbers live in derived passages)
+
+
+class Finding(BaseModel):
+    """A CA/forensic-lens finding. Every number in `text` must appear in the cited passages."""
+    item_id: str  # checklist id e.g. "CFO_PAT"
+    company: str
+    metric: str
+    value: Optional[float] = None
+    severity: int = Field(ge=1, le=5, default=1)
+    direction: Literal["bullish", "bearish", "neutral"] = "neutral"
+    text: str
+    passage_ids: list[str] = Field(default_factory=list)
+    confidence: float = 0.5
+
+
+class ForensicReport(BaseModel):
+    company: str
+    quality_score: Optional[float] = None  # 0-100; None if too little data
+    subscores: dict[str, float] = Field(default_factory=dict)
+    findings: list[Finding] = Field(default_factory=list)
+    data_coverage: float = 0.0
