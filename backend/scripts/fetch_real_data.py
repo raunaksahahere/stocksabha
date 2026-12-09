@@ -1,0 +1,299 @@
+"""Build the desk's REAL dataset from public internet sources, in the layout FixtureAdapter reads.
+
+    python scripts/fetch_real_data.py [--out data/real] [--start 2023-01-01] [--news-days 60]
+
+Sources (all public, no login, no paid feed, nothing confidential):
+  * Daily NSE prices + volumes, quarterly income / cash-flow / balance-sheet lines and company profiles:
+    Yahoo Finance via the open-source `yfinance` library.
+  * Company and market headlines: Google News RSS search (headline, outlet, date only; we do not
+    scrape article bodies).
+  * RBI press releases: the Reserve Bank of India's official RSS feed.
+  * Macro series: Nifty 50, India VIX, USD/INR, Brent crude (Yahoo Finance).
+
+The organisers confirmed that public market data is allowed; only improper access to confidential
+company information is forbidden. The output is a small, dated snapshot (see SOURCE.json); re-run
+this script to refresh it. Outlet → source tier mapping lives in OUTLET_TIERS below.
+"""
+from __future__ import annotations
+
+import argparse
+import email.utils
+import hashlib
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.fetch_market_data import UNIVERSE  # noqa: E402
+
+UA = {"User-Agent": "Mozilla/5.0 (StockSabha research script)"}
+MACRO_TICKERS = {"^NSEI": "Nifty 50", "^INDIAVIX": "India VIX", "USDINR=X": "USD/INR", "BZ=F": "Brent crude (USD/bbl)"}
+
+# outlet substring (lower-case) -> source_type used by the guard's tier table
+OUTLET_TIERS = {
+    "exchange_filing": ["bseindia", "nseindia", "bse ", "nse "],
+    "regulator": ["reserve bank of india", "rbi.org", "sebi.gov", "pib", "press information bureau"],
+    "newswire": ["economic times", "economictimes", "livemint", "mint", "business standard", "moneycontrol", "reuters",
+                 "bloomberg", "the hindu", "businessline", "financial express", "ndtv", "cnbc", "pti", "press trust",
+                 "times of india", "hindustan times", "indian express", "business today", "zee business", "fortune india",
+                 "outlook", "dd news", "et now", "the print", "theprint", "deccan herald", "news18", "forbes india",
+                 "india today", "firstpost", "scroll", "the wire", "financial times", "wall street journal", "nikkei"],
+    "social": ["linkedin", "twitter", "x.com", "reddit", "youtube", "facebook", "instagram", "telegram", "quora", "medium"],
+}
+
+# short search names; the longName from Yahoo is too formal for headline search
+SEARCH_NAME = {
+    "HDFCBANK": "HDFC Bank", "ICICIBANK": "ICICI Bank", "KOTAKBANK": "Kotak Mahindra Bank", "AXISBANK": "Axis Bank",
+    "SBIN": "State Bank of India", "BAJFINANCE": "Bajaj Finance", "INDUSINDBK": "IndusInd Bank", "BAJAJFINSV": "Bajaj Finserv",
+    "TCS": "TCS", "INFY": "Infosys", "WIPRO": "Wipro", "HCLTECH": "HCLTech", "TECHM": "Tech Mahindra",
+    "HINDUNILVR": "Hindustan Unilever", "ITC": "ITC", "NESTLEIND": "Nestle India", "BRITANNIA": "Britannia",
+    "DABUR": "Dabur", "MARICO": "Marico", "TATACONSUM": "Tata Consumer", "SUNPHARMA": "Sun Pharma",
+    "DRREDDY": "Dr Reddy's", "CIPLA": "Cipla", "LUPIN": "Lupin", "DIVISLAB": "Divi's Laboratories", "MARUTI": "Maruti Suzuki",
+    "M&M": "Mahindra & Mahindra", "TATAMOTORS": "Tata Motors", "BAJAJ-AUTO": "Bajaj Auto", "HEROMOTOCO": "Hero MotoCorp",
+    "EICHERMOT": "Eicher Motors", "RELIANCE": "Reliance Industries", "ONGC": "ONGC", "BPCL": "BPCL", "IOC": "Indian Oil",
+    "NTPC": "NTPC", "POWERGRID": "Power Grid", "GAIL": "GAIL", "DLF": "DLF", "GODREJPROP": "Godrej Properties",
+    "OBEROIRLTY": "Oberoi Realty", "TATASTEEL": "Tata Steel", "HINDALCO": "Hindalco", "JSWSTEEL": "JSW Steel",
+    "VEDL": "Vedanta", "COALINDIA": "Coal India", "NMDC": "NMDC", "LT": "Larsen & Toubro", "ULTRACEMCO": "UltraTech Cement",
+    "ASIANPAINT": "Asian Paints", "TITAN": "Titan", "BHARTIARTL": "Bharti Airtel", "ADANIPORTS": "Adani Ports",
+    "GRASIM": "Grasim",
+}
+
+
+def tier_for(outlet: str) -> str:
+    o = (outlet or "").lower()
+    for t, keys in OUTLET_TIERS.items():
+        if any(k in o for k in keys):
+            return t
+    return "aggregator"
+
+
+def _get(url: str, timeout: int = 25) -> bytes:
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (fixed public hosts)
+        return r.read()
+
+
+def gnews(query: str, days: int) -> list[dict]:
+    q = urllib.parse.quote(f"{query} when:{days}d")
+    url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+    try:
+        root = ET.fromstring(_get(url))
+    except Exception as e:  # network hiccup: skip this query
+        print(f"  ! news query failed ({query}): {e}")
+        return []
+    out = []
+    for it in root.iter("item"):
+        title = html.unescape(it.findtext("title") or "")
+        outlet = (it.findtext("source") or "").strip()
+        if outlet and title.endswith(" - " + outlet):
+            title = title[: -len(outlet) - 3]
+        try:
+            ts = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").astimezone(timezone.utc)
+        except Exception:
+            continue
+        out.append({"headline": title.strip(), "source": outlet, "ts": ts.date().isoformat(), "link": it.findtext("link") or ""})
+    return out
+
+
+def _cr(v) -> float | None:
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return None if pd.isna(f) else round(f / 1e7, 1)  # INR -> Rs crore
+
+
+def _row(df: pd.DataFrame, names: list[str], col) -> float | None:
+    for n in names:
+        if n in df.index and col in df.columns:
+            v = _cr(df.at[n, col])
+            if v is not None:
+                return v
+    return None
+
+
+def _fy_quarter(d: pd.Timestamp) -> str:
+    fy = d.year + 1 if d.month > 3 else d.year
+    q = {6: 1, 9: 2, 12: 3, 3: 4}.get(d.month, (d.month - 4) % 12 // 3 + 1)
+    return f"Q{q} FY{fy % 100:02d}"
+
+
+def fundamentals(tk, ticker: str) -> list[dict]:
+    try:
+        inc, cf, bs = tk.quarterly_income_stmt, tk.quarterly_cashflow, tk.quarterly_balance_sheet
+    except Exception as e:
+        print(f"  ! fundamentals failed for {ticker}: {e}")
+        return []
+    rows = []
+    for col in sorted(inc.columns):
+        rev = _row(inc, ["Total Revenue", "Operating Revenue"], col)
+        pat = _row(inc, ["Net Income", "Net Income Common Stockholders"], col)
+        if rev is None or pat is None:
+            continue
+        rows.append(dict(
+            company=ticker, quarter=_fy_quarter(pd.Timestamp(col)), period_end=pd.Timestamp(col).date().isoformat(),
+            revenue=rev, ebitda=_row(inc, ["EBITDA", "Normalized EBITDA"], col), pat=pat,
+            cfo=_row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], col),
+            receivables=_row(bs, ["Accounts Receivable", "Receivables"], col), inventory=_row(bs, ["Inventory"], col),
+            total_debt=_row(bs, ["Total Debt"], col), net_worth=_row(bs, ["Stockholders Equity", "Common Stock Equity"], col),
+            other_income=_row(inc, ["Other Non Operating Income Expenses", "Other Income Expense"], col),
+            promoter_pledge_pct=None))
+    return rows
+
+
+def _did(*parts: str) -> str:
+    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:8]
+
+
+def main() -> None:
+    import yfinance as yf
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data/real")
+    ap.add_argument("--start", default="2023-01-01")
+    ap.add_argument("--news-days", type=int, default=60)
+    ap.add_argument("--skip-news", action="store_true")
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    end = (date.today() + timedelta(days=1)).isoformat()
+    sector = {t: s for s, ts in UNIVERSE.items() for t in ts}
+
+    # 1. prices --------------------------------------------------------------------------------
+    print("prices …")
+    raw = yf.download([t + ".NS" for t in sector] + list(MACRO_TICKERS), start=a.start, end=end, progress=False,
+                      auto_adjust=True, group_by="column", threads=True)
+    close, vol = raw["Close"], raw["Volume"]
+    rows = []
+    for sym in close.columns:
+        if sym in MACRO_TICKERS:
+            continue
+        s = close[sym].dropna()
+        if len(s) < 0.8 * close[sym].shape[0] * 0.9:
+            print(f"  ! dropping {sym}: too few prices")
+            continue
+        v = vol[sym].reindex(s.index).fillna(0)
+        rows += [(d.date().isoformat(), sym.replace(".NS", ""), round(float(p), 2), int(x)) for d, p, x in zip(s.index, s.values, v.values)]
+    prices = pd.DataFrame(rows, columns=["date", "company", "close", "volume"])
+    as_of = prices["date"].max()
+    # keep only dates where most names traded (drops a partial last bar)
+    counts = prices.groupby("date")["company"].count()
+    good = counts[counts >= 0.9 * counts.max()].index
+    prices = prices[prices["date"].isin(good)]
+    as_of = prices["date"].max()
+    prices.to_csv(out / "prices.csv", index=False)
+    cos = sorted(prices["company"].unique())
+    macro = close[[c for c in MACRO_TICKERS if c in close.columns]].dropna(how="all")
+    macro.index = [d.date().isoformat() for d in macro.index]
+    macro.rename(columns=MACRO_TICKERS).round(2).to_csv(out / "macro.csv", index_label="date")
+
+    # 2. profiles + fundamentals ----------------------------------------------------------------
+    print("profiles + fundamentals …")
+    names, docs, results = {}, [], []
+    for t in cos:
+        tk = yf.Ticker(t + ".NS")
+        try:
+            info = tk.info or {}
+        except Exception:
+            info = {}
+        names[t] = info.get("longName") or SEARCH_NAME.get(t, t)
+        summ = (info.get("longBusinessSummary") or "").strip()
+        if summ:
+            docs.append(dict(doc_type="profile", company=t, date=str(as_of), title=f"{names[t]}: business profile",
+                             source="Yahoo Finance company profile", text=summ[:1500]))
+        results += fundamentals(tk, t)
+        time.sleep(0.3)
+    pd.DataFrame({"company": cos, "sector": [sector[c] for c in cos], "name": [names[c] for c in cos]}).to_csv(
+        out / "companies.csv", index=False)
+    res = pd.DataFrame(results)
+    res.to_csv(out / "results.csv", index=False)
+
+    # 3. macro documents --------------------------------------------------------------------------
+    print("macro …")
+    m = macro.rename(columns=MACRO_TICKERS).ffill()
+    m = m[m.index <= as_of]
+    if len(m) > 21:
+        last, prev = m.iloc[-1], m.iloc[-21]
+        bits = []
+        for col in m.columns:
+            if pd.notna(last[col]) and pd.notna(prev[col]) and prev[col]:
+                bits.append(f"{col} at {last[col]:,.2f} ({(last[col] / prev[col] - 1) * 100:+.1f}% over 20 trading days)")
+        docs.append(dict(doc_type="macro", company=None, date=str(as_of), title="Market snapshot",
+                         source="Yahoo Finance market data", text=f"Market snapshot as of {as_of}: " + "; ".join(bits) + "."))
+    try:
+        root = ET.fromstring(_get("https://www.rbi.org.in/pressreleases_rss.xml"))
+        for it in list(root.iter("item"))[:40]:
+            title = html.unescape(it.findtext("title") or "").strip()
+            desc = re.sub(r"<[^>]+>", " ", html.unescape(it.findtext("description") or ""))
+            desc = re.sub(r"\s+", " ", desc).strip()
+            try:
+                d = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").date().isoformat()
+            except Exception:
+                continue
+            if d > str(as_of):
+                continue
+            docs.append(dict(doc_type="macro", company=None, date=d, title=f"RBI: {title}", source="Reserve Bank of India press release",
+                             text=f"{title}. {desc[:900]}"))
+    except Exception as e:
+        print(f"  ! RBI feed failed: {e}")
+
+    # 4. feed: company + macro headlines ------------------------------------------------------------
+    feed = []
+    if not a.skip_news:
+        print("news …")
+        seen = set()
+
+        def add(items, company):
+            for n in items:
+                key = re.sub(r"\W+", " ", n["headline"].lower()).strip()
+                if not n["headline"] or key in seen or n["ts"] > str(as_of):
+                    continue
+                seen.add(key)
+                feed.append(dict(item_id=f"N{_did(n['headline'], n['source'])}", ts=n["ts"], source_type=tier_for(n["source"]),
+                                 source=n["source"] or "unknown outlet", company=company, headline=n["headline"],
+                                 body=f"{n['headline']} (reported by {n['source'] or 'unknown outlet'} on {n['ts']}).",
+                                 added_by="dataset"))
+
+        for q in ["RBI repo rate monetary policy", "India CPI inflation", "Sensex Nifty market today", "FPI flows India equities"]:
+            add(gnews(q, a.news_days)[:12], None)
+            time.sleep(1.0)
+        for t in cos:
+            nm = SEARCH_NAME.get(t, names[t])
+            items = gnews(f'"{nm}" shares', a.news_days)
+            toks = {w.lower() for w in re.findall(r"[A-Za-z&']{3,}", nm)} | {t.lower()}
+            items = [n for n in items if any(w in n["headline"].lower() for w in toks)][:10]
+            add(items, t)
+            time.sleep(1.0)
+    with open(out / "feed.jsonl", "w") as f:
+        for x in sorted(feed, key=lambda x: (x["ts"], x["item_id"])):
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    with open(out / "documents.jsonl", "w") as f:
+        for d in docs:
+            f.write(json.dumps(d, ensure_ascii=False) + "\n")
+
+    src = {
+        "dataset": "market", "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "as_of": str(as_of),
+        "price_start": a.start, "n_companies": len(cos), "n_price_rows": len(prices), "n_result_rows": len(res),
+        "n_documents": len(docs), "n_feed_items": len(feed),
+        "sources": {
+            "prices, fundamentals, profiles, macro series": "Yahoo Finance via yfinance (public)",
+            "headlines": "Google News RSS search (headline, outlet and date only)",
+            "rbi": "Reserve Bank of India press-release RSS (official)",
+        },
+        "notes": "Snapshot of public data for an educational demo. Not investment advice. Prices are adjusted closes.",
+    }
+    (out / "SOURCE.json").write_text(json.dumps(src, indent=2))
+    print(json.dumps(src, indent=2))
+
+
+if __name__ == "__main__":
+    main()

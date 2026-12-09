@@ -242,17 +242,33 @@ class Desk:
         self.state.timings["total"] = time.time() - t0
         return self.state
 
+    SHOCK_WINDOW_DAYS = 14  # older shocks are already in the prices
+
     def _shocks(self) -> list[ShockEvent]:
-        out = []
+        """One shock per event: many headlines about the same RBI decision collapse into one; dataset
+        shocks older than the window are treated as priced in. Judge-console items are always new events."""
+        import pandas as pd
+
+        cutoff = str((pd.Timestamp(self.corpus.as_of) - pd.Timedelta(days=self.SHOCK_WINDOW_DAYS)).date())
+        merged: dict[tuple, ShockEvent] = {}
         for item in self.items:
             v = self.state.verdicts.get(item.item_id)
             if v is None:
                 continue
+            if item.added_by != "judge" and str(item.ts)[:10] < cutoff:
+                continue
             text = f"{item.headline}. {item.body}"
             s = detect_shock(item, v, text, self._indexed.get(item.item_id, []))
-            if s:
-                out.append(s)
-        return out
+            if not s:
+                continue
+            key = (s.kind, item.item_id if item.added_by == "judge" else "dataset")
+            if key in merged:
+                m = merged[key]
+                m.source_passages = list(dict.fromkeys(m.source_passages + s.source_passages))[:3]
+                m.magnitude_bps = m.magnitude_bps or s.magnitude_bps
+            else:
+                merged[key] = s
+        return list(merged.values())
 
     def add_item(self, item: FeedItem, use_llm: bool = True) -> RerunResult:
         """Judge console: add one item to the feed and re-run the affected analysis live."""
