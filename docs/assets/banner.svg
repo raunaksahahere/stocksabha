@@ -1,30 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
-  <title id="t">Signal in the Noise: an AI research desk that shows its evidence</title>
-  <desc id="d">Every forecast is a probability with a verbatim citation. Manipulated feed items are quarantined before any model sees them. Educational research, not investment advice.</desc>
+  <title id="t">StockSabha: an AI research desk that shows its evidence</title>
+  <desc id="d">A friendly AI research desk for Indian retail investors. Every claim is cited, manipulated news is screened out, and forecasts are probabilities, not promises. Educational research, not investment advice.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f1424"/>
-      <stop offset="1" stop-color="#1b1f3b"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff8fab"/>
     </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7c8cff"/>
-      <stop offset="1" stop-color="#3ddc97"/>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#06d6a0"/>
+      <stop offset="1" stop-color="#118ab2"/>
     </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#1b1f3b" flood-opacity="0.35"/>
+    </filter>
   </defs>
-  <rect width="1200" height="320" fill="url(#bg)"/>
-  <!-- signal line: a clean trace that becomes noise -->
-  <path d="M60 210 L200 210 L240 150 L270 250 L300 120 L330 210 L470 210 L520 180 L560 210 L650 210 L690 90 L720 230 L750 150 L790 210 L1140 210"
-        fill="none" stroke="url(#wave)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
-  <path d="M650 210 L670 200 L684 224 L700 196 L716 230 L732 190 L748 226 L766 200 L790 210" fill="none" stroke="#ff7a8a" stroke-width="2.5" stroke-dasharray="3 5" opacity="0.8"/>
-  <text x="60" y="110" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#ffffff">Signal in the Noise</text>
-  <text x="60" y="152" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#c9d1ff">An AI research desk for Indian retail investors that shows its evidence</text>
-  <g font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="600">
-    <rect x="60" y="20" width="150" height="36" rx="18" fill="#3ddc97" opacity="0.18"/>
-    <text x="135" y="44" text-anchor="middle" fill="#3ddc97">cited forecasts</text>
-    <rect x="222" y="20" width="200" height="36" rx="18" fill="#ff7a8a" opacity="0.18"/>
-    <text x="322" y="44" text-anchor="middle" fill="#ff7a8a">manipulation-resistant</text>
-    <rect x="434" y="20" width="176" height="36" rx="18" fill="#7c8cff" opacity="0.2"/>
-    <text x="522" y="44" text-anchor="middle" fill="#9fb0ff">paper portfolio only</text>
+
+  <!-- background -->
+  <rect width="1200" height="320" fill="url(#sky)"/>
+  <circle cx="1080" cy="70" r="46" fill="#fff6c2"/>
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="140" cy="60" rx="46" ry="18"/><ellipse cx="170" cy="50" rx="30" ry="16"/>
+    <ellipse cx="640" cy="40" rx="40" ry="15"/><ellipse cx="664" cy="32" rx="26" ry="14"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 30 0; 0 0" dur="9s" repeatCount="indefinite"/>
   </g>
-  <text x="60" y="290" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#8a93b8">Educational research, not investment advice. Paper trading only.</text>
+
+  <!-- cartoon bar chart that bounces -->
+  <g filter="url(#shadow)">
+    <rect x="860" y="170" width="34" height="90" rx="8" fill="#06d6a0">
+      <animate attributeName="height" values="90;140;70;90" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="170;120;190;170" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="904" y="150" width="34" height="110" rx="8" fill="#118ab2">
+      <animate attributeName="height" values="110;60;130;110" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="150;200;130;150" dur="2.1s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="948" y="120" width="34" height="140" rx="8" fill="#ef476f">
+      <animate attributeName="height" values="140;100;160;140" dur="2.7s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="120;160;100;120" dur="2.7s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- mascot: a cheerful bull-shaped robot head -->
+  <g transform="translate(1050 200)" filter="url(#shadow)">
+    <animateTransform attributeName="transform" type="translate" values="1050 200; 1050 190; 1050 200" dur="1.6s" repeatCount="indefinite" additive="replace"/>
+    <rect x="-70" y="-50" width="140" height="110" rx="32" fill="#ffffff" stroke="#1b1f3b" stroke-width="5"/>
+    <path d="M-68 -30 L-100 -58 L-62 -46 Z" fill="#ffffff" stroke="#1b1f3b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M68 -30 L100 -58 L62 -46 Z" fill="#ffffff" stroke="#1b1f3b" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="-26" cy="-6" r="13" fill="#1b1f3b">
+      <animate attributeName="ry" values="13;13;1;13;13" keyTimes="0;0.9;0.93;0.96;1" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="26" cy="-6" r="13" fill="#1b1f3b">
+      <animate attributeName="ry" values="13;13;1;13;13" keyTimes="0;0.9;0.93;0.96;1" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-22" cy="-10" r="4" fill="#ffffff"/>
+    <circle cx="30" cy="-10" r="4" fill="#ffffff"/>
+    <path d="M-26 26 Q0 46 26 26" fill="none" stroke="#1b1f3b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-44" cy="20" r="7" fill="#ff8fab" opacity="0.8"/>
+    <circle cx="44" cy="20" r="7" fill="#ff8fab" opacity="0.8"/>
+  </g>
+
+  <!-- signal line that wiggles and a ball that rides it -->
+  <path d="M40 255 C 170 205, 230 290, 340 240 S 520 200, 600 235 S 760 280, 860 250"
+        fill="none" stroke="url(#line)" stroke-width="10" stroke-linecap="round">
+    <animate attributeName="d" dur="3s" repeatCount="indefinite" repeatDur="indefinite"
+      values="M40 255 C 170 205, 230 290, 340 240 S 520 200, 600 235 S 760 280, 860 250;
+              M40 240 C 170 290, 230 210, 340 255 S 520 290, 600 225 S 760 200, 860 240;
+              M40 255 C 170 205, 230 290, 340 240 S 520 200, 600 235 S 760 280, 860 250"/>
+  </path>
+  <circle r="14" fill="#ffffff" stroke="#1b1f3b" stroke-width="5">
+    <animateMotion dur="6s" repeatCount="indefinite" path="M40 255 C 170 205, 230 290, 340 240 S 520 200, 600 235 S 760 280, 860 250"/>
+  </circle>
+
+  <!-- coins floating up -->
+  <g fill="#ffd166" stroke="#1b1f3b" stroke-width="4">
+    <circle cx="400" cy="120" r="14"><animate attributeName="cy" values="120;80;120" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="470" cy="150" r="10"><animate attributeName="cy" values="150;110;150" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="560" cy="110" r="12"><animate attributeName="cy" values="110;70;110" dur="3.9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- title block -->
+  <text x="60" y="120" font-family="'Comic Sans MS', 'Trebuchet MS', Helvetica, Arial, sans-serif" font-size="86" font-weight="900" fill="#1b1f3b" stroke="#ffffff" stroke-width="10" paint-order="stroke" stroke-linejoin="round">StockSabha</text>
+  <text x="62" y="165" font-family="'Trebuchet MS', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1b1f3b">Your AI research desk that shows its evidence</text>
+
+  <!-- sticker badges -->
+  <g font-family="'Trebuchet MS', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1b1f3b">
+    <rect x="62" y="186" width="176" height="40" rx="20" fill="#06d6a0" stroke="#1b1f3b" stroke-width="3"/>
+    <text x="150" y="213" text-anchor="middle">Every claim cited</text>
+    <rect x="252" y="186" width="208" height="40" rx="20" fill="#ef476f" stroke="#1b1f3b" stroke-width="3"/>
+    <text x="356" y="213" text-anchor="middle" fill="#ffffff">Fake news screened</text>
+    <rect x="474" y="186" width="176" height="40" rx="20" fill="#118ab2" stroke="#1b1f3b" stroke-width="3"/>
+    <text x="562" y="213" text-anchor="middle" fill="#ffffff">Paper trades only</text>
+  </g>
+  <text x="60" y="300" font-family="'Trebuchet MS', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1f3b" opacity="0.8">Educational research, not investment advice. Paper trading only.</text>
 </svg>
