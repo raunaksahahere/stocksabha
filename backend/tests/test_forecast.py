@@ -157,7 +157,7 @@ def test_backtest_report_and_runtime(corpus, cfg):
     t = time.time()
     compute_base(corpus, cfg)
     r = run_backtest(corpus, cfg)
-    assert time.time() - t < 20
+    assert time.time() - t < 30
     assert r.n_origins >= 5 and r.n >= 200
     assert r.brier_coin == 0.25
     assert 0.2 < r.brier_model < 0.3 and 0.2 < r.brier_const < 0.3
@@ -254,3 +254,13 @@ def test_feature_note_numbers_appear_in_price_passage(cfg, bases):
         for note in b.feature_notes:
             for n in NUM.findall(note):
                 assert n in text, (co, note, n)
+
+
+def test_learned_challenger_is_scored_on_the_same_forecasts_and_only_adopted_with_evidence(corpus, cfg):
+    r = run_backtest(corpus, cfg)
+    ch = r.challenger
+    assert ch is not None and ch.n == r.n  # same origins, same rows as the main model
+    assert 0.2 < ch.brier < 0.3 and len(ch.brier_diff_ci90) == 2
+    assert set(ch.mean_weights) == set(ch.features)
+    assert ch.adopted == (ch.brier_diff_ci90[1] < 0)
+    assert "Learned challenger" in to_markdown(r)

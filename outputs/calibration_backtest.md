@@ -15,6 +15,13 @@
 | 0.52-0.56 | 0 | n/a | n/a |
 | 0.56-1.00 | 0 | n/a | n/a |
 
+**Learned challenger** (same origins, same purge)
+
+- L2 logistic regression on standardised price and fundamentals features (C=0.05), refitted per origin; features: beta, cfo_pat, d52, eg, mom3, rev1w, vol60, voltr
+- Brier: **0.2491** vs constant base rate 0.2491; 90% CI of the difference: [-0.0033, +0.0033]; direction accuracy 0.533 over 2067 forecasts
+- Mean learned weights: beta +0.132, cfo_pat +0.029, d52 +0.080, eg +0.000, mom3 -0.053, rev1w -0.004, vol60 +0.142, voltr +0.018
+- No demonstrated edge over the constant base rate (90% interval includes zero or is above it): reported, not used.
+
 **Caveats**
 
 - Real public price history (about 4 years, 53 large caps): a small sample, so treat every number as noisy.

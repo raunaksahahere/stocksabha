@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 from sklearn.linear_model import LogisticRegression
 
 from app.core.config import Config
+from app.forecast.challenger import ChallengerReport, run_challenger
 from app.forecast.features import Panels, get_panels
 
 STEP_TRAIN = 5
@@ -63,6 +64,7 @@ class BacktestReport(BaseModel):
     ic_t: float | None = None
     ic_by_origin: dict[str, float] = Field(default_factory=dict)
     reliability: list[ReliabilityBin] = Field(default_factory=list)
+    challenger: ChallengerReport | None = None
     synthetic: bool = False
     caveats: list[str] = Field(default_factory=list)
 
@@ -259,6 +261,7 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
     )
     if rep.brier_diff_ci90 and rep.brier_diff_ci90[0] <= 0 <= rep.brier_diff_ci90[1]:
         caveats.append("The 90% bootstrap interval for (model - constant base rate) Brier includes 0: no demonstrated edge.")
+    rep.challenger = run_challenger(P, _origins(len(P.px), H), H, cfg, training_positions, PURGE_EXTRA)
     rep.caveats = caveats
     return rep
 
@@ -300,5 +303,18 @@ def to_markdown(r: BacktestReport) -> str:
     ]
     for b in r.reliability:
         lines.append(f"| {b.lo:.2f}-{b.hi:.2f} | {b.n} | {_f(b.mean_p, 3)} | {_f(b.freq, 3)} |")
+    ch = r.challenger
+    if ch is not None and ch.brier is not None:
+        ci = f"[{ch.brier_diff_ci90[0]:+.4f}, {ch.brier_diff_ci90[1]:+.4f}]" if ch.brier_diff_ci90 else "n/a"
+        lines += [
+            "",
+            "**Learned challenger** (same origins, same purge)",
+            "",
+            f"- {ch.model}; features: {', '.join(ch.features)}",
+            f"- Brier: **{_f(ch.brier)}** vs constant base rate {_f(ch.brier_const)}; 90% CI of the difference: {ci}; "
+            f"direction accuracy {_f(ch.accuracy, 3)} over {ch.n} forecasts",
+            "- Mean learned weights: " + ", ".join(f"{k} {v:+.3f}" for k, v in ch.mean_weights.items()),
+            f"- {ch.verdict}",
+        ]
     lines += ["", "**Caveats**", ""] + [f"- {c}" for c in r.caveats]
     return "\n".join(lines)
