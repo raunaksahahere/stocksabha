@@ -153,3 +153,37 @@ def macro(company: str, sector: str, corpus, as_of: Optional[str] = None, k: int
         if len(out) >= k:
             break
     return out
+
+
+_RESULTS_ON = re.compile(r"report results on (\d{4}-\d{2}-\d{2})")
+
+
+def events(company: str, corpus, as_of: Optional[str] = None, horizon_days: int = 28) -> list[Claim]:
+    """Company calendar documents -> claims: results due inside the forecast window (Risk seat),
+    dividends (Analyst seat), aggregated analyst ratings (News seat, neutral: sell-side views never vote)."""
+    import pandas as pd
+
+    t = _as_of(corpus, as_of)
+    out: list[Claim] = []
+    docs = [d for d in corpus.docs.values() if d.company == company and d.date <= t and
+            d.title.endswith((": results calendar", ": dividends", ": analyst ratings summary"))]
+    for d in docs:
+        ps = [p for p in corpus.passages.values() if p.doc_id == d.doc_id]
+        if not ps:
+            continue
+        p = ps[0]
+        if d.title.endswith("results calendar"):
+            m = _RESULTS_ON.search(p.text)
+            if not m:
+                continue
+            days = (pd.Timestamp(m.group(1)) - pd.Timestamp(t)).days
+            cid = "risk:event:results" if 0 <= days <= horizon_days else "fund:neu:RESULTS_DATE"
+        elif d.title.endswith("dividends"):
+            cid = "fund:neu:DIVIDEND"
+        else:
+            cid = "news:neu:ratings"
+        frag = p.text.split(";")[0].rstrip(".") + "."
+        c = verify_claim(frag, [p.passage_id], corpus, t, company, claim_id=cid)
+        if c.status == "supported":
+            out.append(c)
+    return out

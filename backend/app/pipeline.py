@@ -121,14 +121,14 @@ class Desk:
         return str(r.get("sector", "") or ""), str(r.get("name", "") or "")
 
     def sabha(self, c: str, claims: list, caveats: list, excluded: list[str]):
-        from app.agents.analysts import macro
+        from app.agents.analysts import events, macro
         from app.forecast.engine import final_probability
         from app.sabha.session import Sabha
 
         sector, name = self.company_info(c)
         base = self.state.base[c]
         quarantined = [(i, self.state.verdicts[i].status) for i in excluded if i in self.state.verdicts]
-        return Sabha(c, self.corpus.as_of, claims + macro(c, sector, self.corpus), base,
+        return Sabha(c, self.corpus.as_of, claims + macro(c, sector, self.corpus) + events(c, self.corpus), base,
                      final_probability(base, 0.0, self.cfg), sector, name, quarantined, caveats)
 
     def _record(self, c: str, use_llm: bool) -> ForecastRecord:

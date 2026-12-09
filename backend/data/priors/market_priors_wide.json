@@ -1,0 +1,78 @@
+{
+  "weights": {
+    "mom3": 0.07418295354048392,
+    "rev1w": 0.4567514199809504,
+    "vol60": 0.34755939047579504,
+    "d52": 0.30778190774461134,
+    "beta": -0.020506871075064978,
+    "voltr": 0.7549352722884842
+  },
+  "platt_c": 0.05356550761399806,
+  "n_rows": 86476,
+  "base_rate": 0.46706600675331883,
+  "feature_ic_vs_beat": {
+    "mom3": {
+      "ic_mean": 0.019746221287422323,
+      "ic_t": 1.5193692346644374
+    },
+    "rev1w": {
+      "ic_mean": 0.01860359420470501,
+      "ic_t": 1.8573768607914702
+    },
+    "vol60": {
+      "ic_mean": 0.018108685624647583,
+      "ic_t": 1.3203056962192212
+    },
+    "d52": {
+      "ic_mean": 0.009629921510306902,
+      "ic_t": 0.7593558344964122
+    },
+    "beta": {
+      "ic_mean": -0.00011741238073814534,
+      "ic_t": -0.006968730338425212
+    },
+    "voltr": {
+      "ic_mean": 0.0216355168533295,
+      "ic_t": 2.4457918854543808
+    }
+  },
+  "horizon_days": 20,
+  "lam_prior": 0.0,
+  "train_end": "2021-12-31",
+  "data_source": {
+    "source": "Yahoo Finance via yfinance (public daily prices)",
+    "start": "2012-01-01",
+    "end": "2026-12-10",
+    "n_companies": 127,
+    "n_rows": 467617
+  },
+  "out_of_sample": {
+    "research_signs": {
+      "n": 7604,
+      "origins": 60,
+      "brier_lam0.5": 0.24933308757202566,
+      "brier_lam0.3": 0.24931714917932055,
+      "brier_constant": 0.24929635721188326,
+      "brier_coin": 0.25,
+      "ic_mean": 5.553917870638747e-05
+    },
+    "learned_weights": {
+      "n": 7604,
+      "origins": 60,
+      "brier_lam0.5": 0.24944136519277577,
+      "brier_lam0.3": 0.24937353641154095,
+      "brier_constant": 0.24929635721188326,
+      "brier_coin": 0.25,
+      "ic_mean": -0.02206770491444133
+    }
+  },
+  "train_window_weights": {
+    "mom3": 0.35452262211155616,
+    "rev1w": 0.3188297189180273,
+    "vol60": 0.42948399946655125,
+    "d52": -0.08668477515968423,
+    "beta": -0.6807669328968722,
+    "voltr": 0.34241341646862233
+  },
+  "note": "Coefficients only. Learned from public NSE daily prices; used as priors for generic price features."
+}

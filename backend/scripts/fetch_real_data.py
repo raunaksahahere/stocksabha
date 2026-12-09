@@ -190,6 +190,49 @@ def official_docs(as_of: str, names: dict[str, str]) -> list[dict]:
     return docs
 
 
+def company_events(tk, t: str, name: str, as_of: str) -> list[dict]:
+    """Upcoming results date + consensus, dividends paid in the last year, and analyst rating counts
+    (worded as positive/neutral/negative so no advice language enters the corpus)."""
+    docs: list[dict] = []
+    try:
+        cal = tk.calendar or {}
+        ed = cal.get("Earnings Date")
+        ed = ed[0] if isinstance(ed, list) and ed else ed
+        if ed:
+            bits = [f"{name} is next scheduled to report results on {ed}"]
+            if cal.get("Revenue Average"):
+                bits.append(f"the analyst consensus for quarterly revenue is Rs {cal['Revenue Average'] / 1e7:,.0f} Cr")
+            docs.append(dict(doc_type="filing", company=t, date=as_of, title=f"{t}: results calendar",
+                             source="Yahoo Finance earnings calendar", text="; ".join(bits) + "."))
+    except Exception:
+        pass
+    try:
+        dv = tk.dividends
+        if dv is not None and len(dv):
+            dv.index = dv.index.tz_localize(None)
+            last = dv[dv.index > pd.Timestamp(as_of) - pd.Timedelta(days=365)]
+            if len(last):
+                docs.append(dict(doc_type="filing", company=t, date=as_of, title=f"{t}: dividends",
+                                 source="Yahoo Finance corporate actions",
+                                 text=f"{name} paid dividends totalling Rs {last.sum():,.2f} per share over the last 12 months "
+                                      f"({len(last)} payment(s), latest on {last.index.max().date()})."))
+    except Exception:
+        pass
+    try:
+        rec = tk.recommendations
+        if rec is not None and len(rec):
+            r = rec.iloc[0]
+            pos, neu, neg = int(r.get("strongBuy", 0) + r.get("buy", 0)), int(r.get("hold", 0)), int(r.get("sell", 0) + r.get("strongSell", 0))
+            if pos + neu + neg:
+                docs.append(dict(doc_type="news", company=t, date=as_of, title=f"{t}: analyst ratings summary",
+                                 source="Yahoo Finance analyst ratings (aggregated)",
+                                 text=f"Of {pos + neu + neg} sell-side analysts covering {name}, {pos} have positive ratings, "
+                                      f"{neu} neutral and {neg} negative (current month)."))
+    except Exception:
+        pass
+    return docs
+
+
 def _did(*parts: str) -> str:
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:8]
 
@@ -251,6 +294,7 @@ def main() -> None:
             docs.append(dict(doc_type="profile", company=t, date=str(as_of), title=f"{names[t]}: business profile",
                              source="Yahoo Finance company profile", text=summ[:1500]))
         results += fundamentals(tk, t)
+        docs += company_events(tk, t, names[t], str(as_of))
         time.sleep(0.3)
     pd.DataFrame({"company": cos, "sector": [sector[c] for c in cos], "name": [names[c] for c in cos]}).to_csv(
         out / "companies.csv", index=False)
