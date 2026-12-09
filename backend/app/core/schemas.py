@@ -227,3 +227,57 @@ class ForensicReport(BaseModel):
     subscores: dict[str, float] = Field(default_factory=dict)
     findings: list[Finding] = Field(default_factory=list)
     data_coverage: float = 0.0
+
+
+# ───────────────────────────── the Sabha (advisory council session) ─────────────────────────────
+Stance = Literal["lean_outperform", "neutral", "lean_underperform", "abstain"]
+
+
+class SabhaMember(BaseModel):
+    """An AI persona modelled on a real investment-committee position. Personas are fictional."""
+    member_id: str
+    title: str  # real-life position, e.g. "Chief Risk Officer"
+    persona: str  # fictional display name
+    mandate: str  # what this seat is responsible for
+    avatar: str  # emoji
+    seat: int  # 0 = chair; seats fan out left to right in the chamber
+    votes: bool = True
+    vote_weight: float = 1.0
+
+
+class Speech(BaseModel):
+    member_id: str
+    stage: Literal["opening", "statement", "rebuttal", "compliance", "resolution"]
+    text: str
+    claim_ids: list[str] = Field(default_factory=list)
+    citations: list[Citation] = Field(default_factory=list)
+    stance: Stance = "neutral"
+    by_llm: bool = False
+
+
+class Vote(BaseModel):
+    member_id: str
+    stance: Stance
+    conviction: Literal["low", "medium"] = "low"
+    weight: float = 1.0
+    reason: str = ""
+
+
+class SabhaSession(BaseModel):
+    session_id: str
+    company: str
+    as_of: str
+    agenda: list[str]
+    members: list[SabhaMember]
+    speeches: list[Speech] = Field(default_factory=list)
+    votes: list[Vote] = Field(default_factory=list)
+    tally: dict[str, float] = Field(default_factory=dict)  # stance -> weighted votes
+    resolution_stance: Stance = "neutral"
+    resolution_magnitude: Literal["low", "medium"] = "low"
+    resolution: str = ""
+    compliance_passed: bool = True
+    compliance_notes: list[str] = Field(default_factory=list)
+    probability: Optional[float] = None  # from the code-computed forecast, never from the council
+    llm_used: bool = False
+    llm_calls: int = 0
+    disclaimer: str = DISCLAIMER
