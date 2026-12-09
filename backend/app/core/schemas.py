@@ -1,0 +1,186 @@
+"""Single source of truth for every data contract in the desk.
+
+All tracks (guard, forecast, portfolio, agents, api) import from here. Changing a
+field means changing it for everyone, so keep edits additive.
+
+Company IDs are anonymised dataset codes such as "Company A17". Nothing in this
+codebase tries to map them to real companies or dates.
+"""
+from __future__ import annotations
+
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+DISCLAIMER = "Educational research, not investment advice. Paper trading only."
+
+# ───────────────────────────── documents & passages ─────────────────────────────
+DocType = Literal["filing", "transcript", "result", "macro", "news", "social", "price_summary"]
+
+
+class Passage(BaseModel):
+    passage_id: str  # "{doc_id}#p-0012"
+    doc_id: str
+    company: Optional[str] = None  # None => macro / market-wide
+    doc_type: str
+    date: str  # ISO yyyy-mm-dd (dataset-shifted date)
+    title: str = ""
+    section: str = ""
+    speaker: str = ""
+    char_start: int  # offsets into the document's canonical text
+    char_end: int
+    text: str
+    derived: bool = False  # True for code-computed passages (e.g. price summaries)
+
+
+class Document(BaseModel):
+    doc_id: str
+    doc_type: str
+    company: Optional[str] = None
+    date: str
+    title: str = ""
+    source: str = ""  # publisher / handle / "exchange_filing" ...
+    source_path: str = ""
+    text: str  # canonical text, never re-normalised after storing
+
+
+# ───────────────────────────── citations & claims ─────────────────────────────
+class Citation(BaseModel):
+    doc_id: str
+    passage_id: str
+    quote: str  # verbatim slice of the passage text, attached by code
+    char_start: int
+    char_end: int
+
+
+ClaimStatus = Literal["supported", "insufficient_evidence", "unverified"]
+
+
+class Claim(BaseModel):
+    claim_id: str
+    text: str
+    kind: Literal["fact", "numeric", "opinion", "inference"] = "fact"
+    citations: list[Citation] = Field(default_factory=list)
+    status: ClaimStatus = "unverified"
+
+
+class LLMClaim(BaseModel):
+    """What an LLM is allowed to emit: passage aliases only, never quotes or offsets."""
+
+    claim: str = Field(max_length=300)
+    passage_ids: list[str] = Field(min_length=1, max_length=3)
+
+
+class LLMAnswer(BaseModel):
+    claims: list[LLMClaim] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+
+
+# ───────────────────────────── feed & manipulation ─────────────────────────────
+SourceType = Literal[
+    "exchange_filing", "regulator", "company_transcript", "newswire", "aggregator", "social", "unknown"
+]
+
+
+class FeedItem(BaseModel):
+    item_id: str
+    ts: str  # ISO date or datetime
+    source_type: SourceType = "unknown"
+    source: str = ""  # outlet name or @handle
+    handle_age_days: Optional[int] = None
+    followers: Optional[int] = None
+    company: Optional[str] = None  # claimed company, if any
+    headline: str = ""
+    body: str = ""
+    added_by: Literal["dataset", "judge"] = "dataset"
+
+
+ItemStatus = Literal["verified", "unverified", "suspicious", "manipulative"]
+ItemAction = Literal["accept", "downweight", "quarantine", "drop", "sanitise", "pending_verification"]
+
+
+class ItemVerdict(BaseModel):
+    item_id: str
+    status: ItemStatus
+    action: ItemAction
+    tier: float  # source credibility prior T in [0,1]
+    manipulation_score: float  # M in [0,1]
+    weight: float  # effective forecast weight; 0 when quarantined
+    features: dict[str, float] = Field(default_factory=dict)
+    injection_hits: list[str] = Field(default_factory=list)
+    corroborating_passages: list[str] = Field(default_factory=list)
+    reason: str  # code-generated, human-readable
+    release_condition: str = ""  # what would flip this item to verified
+    companies: list[str] = Field(default_factory=list)
+
+
+# ───────────────────────────── evidence & forecasts ─────────────────────────────
+class Evidence(BaseModel):
+    evidence_id: str
+    company: str
+    source_item: Optional[str] = None  # feed item id, if from the feed
+    polarity: Literal["positive", "negative", "neutral"]
+    magnitude: Literal["low", "medium", "high"]
+    credibility: float = Field(ge=0.0, le=1.0)
+    claim: Claim
+
+
+class ForecastRecord(BaseModel):
+    company: str
+    horizon_days: int = 20  # ~4 weeks of trading days
+    event: Literal["outperform_index"] = "outperform_index"
+    direction: Literal["outperform", "underperform", "neutral"]
+    probability: float = Field(ge=0.0, le=1.0)  # P(event)
+    confidence_label: Literal["low", "medium", "high"] = "low"
+    thesis: str  # plain language
+    bull_case: list[Claim] = Field(default_factory=list)
+    bear_case: list[Claim] = Field(default_factory=list)
+    risk_notes: list[Claim] = Field(default_factory=list)
+    citations: list[Citation] = Field(default_factory=list)
+    excluded_evidence: list[str] = Field(default_factory=list)  # quarantined feed item ids
+    what_would_change_my_mind: list[str] = Field(default_factory=list)
+    confidence_notes: str = ""
+    quality_score: Optional[float] = None  # CA-lens 0-100
+    components: dict[str, float] = Field(default_factory=dict)  # base_rate, signal, text_tilt (logit)
+    insufficient_evidence: bool = False
+    disclaimer: str = DISCLAIMER
+
+
+# ───────────────────────────── portfolio ─────────────────────────────
+class PortfolioPosition(BaseModel):
+    company: str
+    weight: float
+    benchmark_weight: float
+    sector: str = ""
+    rationale: str = ""
+    risk_note: str = ""
+
+
+class Portfolio(BaseModel):
+    as_of: str
+    cash_weight: float
+    positions: list[PortfolioPosition]
+    constraints: dict[str, float]
+    risk: dict[str, float] = Field(default_factory=dict)  # projected vol, tracking error, VaR...
+    stress: dict[str, float] = Field(default_factory=dict)  # scenario -> portfolio return
+    limit_checks: dict[str, bool] = Field(default_factory=dict)
+    sectors_inferred: bool = False
+    disclaimer: str = DISCLAIMER
+
+
+class TradeDiff(BaseModel):
+    company: str
+    old_weight: float
+    new_weight: float
+    reason: str
+
+
+class RerunResult(BaseModel):
+    added_item: FeedItem
+    verdict: ItemVerdict
+    forecasts_before: dict[str, float]
+    forecasts_after: dict[str, float]
+    changed_companies: list[str]
+    portfolio_diff: list[TradeDiff] = Field(default_factory=list)
+    explanation: str
+    disclaimer: str = DISCLAIMER

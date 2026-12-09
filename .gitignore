@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.vercel/
+.pytest_cache/
+*.log
+backend/cache/*.tmp
+# research notes live OUTSIDE this repo (~/promptwaves-research); never commit them
+promptwaves-research/
+# real dataset (when provided) is not redistributed here
+backend/data/real/
