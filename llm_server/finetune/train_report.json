@@ -1,0 +1,14 @@
+{
+  "base": "Qwen/Qwen3-1.7B",
+  "train": 631,
+  "held_out": 71,
+  "loss_before": 2.1235409815546493,
+  "loss_after": 0.08338156510099382,
+  "steps": 158,
+  "epochs": 2.0,
+  "lr": 0.0001,
+  "four_bit": false,
+  "skipped_nonfinite": 18,
+  "cpu_vocab": true,
+  "seconds": 4063
+}

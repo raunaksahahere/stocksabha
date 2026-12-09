@@ -64,7 +64,7 @@ flowchart LR
 | 🛡️ | **Hard to fool** | Trust comes from the link's domain (rbi.org.in, sebi.gov.in, nseindia.com), claimed price crashes are checked against real closes, fraud rumours wait for a filing, and hidden instructions are redacted before indexing. |
 | 🎯 | **Honest calibration** | 127 NSE stocks and 14 years of walk-forward research found no price signal that beats the base rate out of sample, so the desk says so and stays near the base rate (about 47%) instead of inventing an edge. |
 | 📜 | **Sealed forecasts** | Each run's forecasts are hash-chained with a resolution date before outcomes exist; `score_forecasts.py` grades them by Brier once prices arrive. |
-| 💸 | **₹0 and private** | The optional LLM is open-weight `qwen3:4b` on the developer's own machine, with a LoRA fine-tune of Qwen3-1.7B trained on an AMD GPU. No paid API, no quota, no data leaves the machine. |
+| 💸 | **₹0 and private** | The optional LLM is open-weight `qwen3:4b` on the developer's own machine, with a LoRA ([results](llm_server/finetune/RESULTS.md)) fine-tune of Qwen3-1.7B trained on an AMD GPU. No paid API, no quota, no data leaves the machine. |
 
 ## How each requirement is met
 

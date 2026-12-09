@@ -39,6 +39,7 @@ log = logging.getLogger(__name__)
 _THINK = re.compile(r"<think>.*?</think>|^.*?</think>", re.S | re.I)
 BREAKER_FAILS = 2
 BREAKER_SECONDS = 60.0
+MAX_RATE_WAIT_S = 12.0  # wait out a short 429 (Groq free tier: tokens per minute) instead of failing the call
 
 
 def _strip_json(text: str) -> str:
@@ -47,6 +48,14 @@ def _strip_json(text: str) -> str:
         text = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", text).strip()
     i, j = text.find("{"), text.rfind("}")
     return text[i : j + 1] if i >= 0 and j > i else text
+
+
+def _retry_after(r: httpx.Response) -> float | None:
+    """Seconds a rate-limited provider asks us to wait (Retry-After header), if it says."""
+    try:
+        return max(0.0, float(r.headers.get("retry-after", "")))
+    except ValueError:
+        return None
 
 
 @dataclass
@@ -70,6 +79,7 @@ class LLMClient:
         cache_dir: Path | None = None,
         transport: httpx.BaseTransport | None = None,
         now=time.monotonic,
+        sleep=time.sleep,
     ):
         if isinstance(cfg, Config):
             self.cfg: LLMCfg = cfg.llm
@@ -81,6 +91,7 @@ class LLMClient:
         self.cache_dir = Path(cache_dir or BACKEND_DIR / "cache")
         self._transport = transport
         self._now = now
+        self._sleep = sleep
         self._lock = threading.Lock()
         self.calls_this_run = 0
         self.cache_hits = 0
@@ -187,6 +198,10 @@ class LLMClient:
         try:
             with httpx.Client(timeout=timeout, transport=self._transport) as c:
                 r = c.post(f"{p.base_url}/chat/completions", json=body, headers=headers)
+                wait = _retry_after(r)
+                if r.status_code == 429 and wait is not None and wait <= MAX_RATE_WAIT_S:
+                    self._sleep(wait)
+                    r = c.post(f"{p.base_url}/chat/completions", json=body, headers=headers)
             if r.status_code != 200:
                 self._fail(p, f"HTTP {r.status_code}")
                 return None
@@ -255,7 +270,8 @@ class LLMClient:
                         },
                     ]
                     continue
-                self._fail(p, "schema validation failed twice")
+                # the provider answered; the content was unusable. That is not an outage, so no breaker strike.
+                self.last_error = f"{p.name}: schema validation failed twice"
                 return None
             p.fail_streak = 0
             self.live_ok += 1

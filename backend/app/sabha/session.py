@@ -88,7 +88,7 @@ def _score(claims: list[Claim]) -> float:
 class SeatVoice(BaseModel):
     """The ONLY thing a seat's LLM may emit."""
 
-    statement: str = Field(max_length=420)
+    statement: str = Field(max_length=700)
     claim_ids: list[str] = Field(default_factory=list, max_length=3)
 
 
@@ -412,8 +412,31 @@ class Sabha:
 
 
 # ───────────────────────── live LLM voice ─────────────────────────
+def _canon(x: str) -> str:
+    """'63,437.0' and '63437' are the same figure; '33.30' and '33.3' too."""
+    x = x.replace(",", "").rstrip(".")
+    return x.rstrip("0").rstrip(".") if "." in x else x
+
+
 def _nums(t: str) -> set[str]:
-    return {x.replace(",", "").rstrip(".") for x in _NUM.findall(t)}
+    """Every number in a text, in canonical form."""
+    return {_canon(x) for x in _NUM.findall(t)}
+
+
+def _gate(statement: str, usable: list[Claim], sp: Speech, prev: Optional[Speech]) -> list[Claim] | None:
+    """Claims a reworded statement relies on, or None if it states a number no verified source gave this seat.
+
+    Allowed figures: the seat's verified claims, its own templated statement, and the previous speech it was shown
+    (itself built only from cited, verified claims). Advice wording is rejected outright."""
+    allowed = _nums(sp.text).union(*(_nums(c.text) for c in usable))
+    if prev is not None:
+        allowed |= _nums(prev.text)
+    if sp.member_id == "pm":
+        allowed |= {"4", "10", "30", "5", "20"}  # horizon in weeks and the published position/sector/cash limits
+    used = _nums(statement)
+    if not used <= allowed or ADVICE.search(statement):
+        return None
+    return [c for c in usable if _nums(c.text) & used]
 
 
 def make_voice(llm, company: str) -> Callable[[Speech, list[Claim], Optional[Speech]], Speech]:
@@ -433,7 +456,8 @@ def make_voice(llm, company: str) -> Callable[[Speech, list[Claim], Optional[Spe
         system = (
             SYSTEM_GUARD + f" You are {mem.persona}, {mem.title}, speaking in an investment-committee meeting "
             f"(the StockSabha). Your mandate: {mem.mandate} Speak in first person, 2-3 plain sentences a retail "
-            "investor understands. Use ONLY the verified claims given; every number you write must appear in them. "
+            "investor understands, at most 60 words. Use ONLY the verified claims given; every number you write must "
+            "appear in them, copied exactly. "
             "Never say buy, sell, target price or guaranteed; never give a probability."
         )
         task = (
@@ -443,20 +467,20 @@ def make_voice(llm, company: str) -> Callable[[Speech, list[Claim], Optional[Spe
         out = llm.chat_json(system, task, SeatVoice, purpose=f"sabha:{sp.member_id}")
         if not isinstance(out, SeatVoice) or not out.statement.strip():
             return sp
+        relied = _gate(out.statement, usable, sp, prev)
+        if relied is None:
+            return sp  # a number with no verified source, or advice wording: keep the templated statement
         picked = [alias[a] for a in out.claim_ids if a in alias]
-        allowed = (
-            set().union(*[_nums(c.text) for c in (picked or usable)]) | _nums(sp.text) if (picked or usable) else _nums(sp.text)
-        )
-        allowed |= {"4", "10", "30", "5", "20"} if sp.member_id == "pm" else set()
-        if not _nums(out.statement) <= allowed or ADVICE.search(out.statement):
-            return sp  # gate failed: keep the templated statement
-        keep = picked or [c for c in usable if c.claim_id in sp.claim_ids]
+        keep = list({c.claim_id: c for c in picked + relied}.values()) or [c for c in usable if c.claim_id in sp.claim_ids]
+        cites = _cites(keep)
+        if prev is not None and _nums(out.statement) & _nums(prev.text) - set().union(*(_nums(c.text) for c in keep)):
+            cites = list({c.passage_id: c for c in cites + list(prev.citations)}.values())  # figures quoted from prev
         return sp.model_copy(
             update={
                 "text": out.statement.strip(),
                 "by_llm": True,
                 "claim_ids": [c.claim_id for c in keep][:3] or sp.claim_ids,
-                "citations": _cites(keep) or sp.citations,
+                "citations": cites or sp.citations,
             }
         )
 

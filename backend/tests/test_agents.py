@@ -373,3 +373,23 @@ def test_explainer_llm_validated(corpus, cfg, tmp_path):
         ),
     )
     assert explainer.explain(rec, "hi", latin) == explainer.template_text(rec, "hi")
+
+
+def test_client_waits_out_a_short_rate_limit_then_retries(tmp_path):
+    calls, slept = [], []
+    replies = iter([httpx.Response(429, headers={"retry-after": "2"}, json={"error": "rate"}), _ok(GOOD)(None)])
+    c = LLMClient(
+        LLMCfg(base_url="", groq_api_key="gk"),
+        cache_dir=tmp_path,
+        transport=_llm_transport(lambda r: next(replies), calls),
+        sleep=slept.append,
+    )
+    assert isinstance(c.chat_json("s", "u", LLMAnswer, "t"), LLMAnswer)
+    assert slept == [2.0] and len(calls) == 2 and c.fail_streak == 0
+
+
+def test_unusable_content_does_not_take_the_provider_offline(tmp_path):
+    c = LLMClient(LLMCfg(base_url="http://x/v1"), cache_dir=tmp_path, transport=_llm_transport(_ok('{"claims": "bad"}')))
+    for i in range(3):
+        assert c.chat_json("s", f"u{i}", LLMAnswer, "t") is None
+    assert not c.breaker_open() and c.status() == "live"

@@ -161,3 +161,28 @@ def test_meta_reports_dataset_and_companies_have_sectors(client):
     assert m["dataset"] == "fixture" and m["n_members"] == len(ROSTER)
     cos = client.get("/companies").json()
     assert cos and all("sector" in c for c in cos)
+
+
+# ── LLM wording gate ──
+def _verified_claim(cid: str, text: str):
+    from app.core.schemas import Claim
+
+    return Claim(claim_id=cid, text=text, status="supported")
+
+
+def test_gate_accepts_figures_from_any_verified_claim_and_the_previous_speech():
+    from app.core.schemas import Speech
+    from app.sabha.session import _gate
+
+    usable = [
+        _verified_claim("a", "Cash flow from operations (Rs 9,739.5 Cr) was above PAT (Rs 7,847.3 Cr)."),
+        _verified_claim("b", "Revenue grew from Rs 45,024.1 Cr to Rs 49,417.7 Cr year on year."),
+    ]
+    sp = Speech(member_id="ca", stage="statement", text="Cash flow from operations (Rs 9,739.5 Cr) was above PAT.")
+    prev = Speech(member_id="analyst", stage="statement", text="The stock is 5.8 percentage points ahead of the index.")
+    said = "Cash of Rs 9,739.5 crore beat profit of Rs 7,847.3 Cr, and revenue reached Rs 49,417.7 Cr; it is 5.8 points ahead."
+    relied = _gate(said, usable, sp, prev)
+    assert relied is not None and {c.claim_id for c in relied} == {"a", "b"}
+    assert _gate("Cash was Rs 9,739 Cr.", usable, sp, prev) is None  # a figure no source gave
+    assert _gate("Revenue was Rs 49,417.70 Cr.", usable, sp, prev) is not None  # same figure, trailing zero
+    assert _gate("You should buy it; revenue was Rs 49,417.7 Cr.", usable, sp, prev) is None  # advice wording
