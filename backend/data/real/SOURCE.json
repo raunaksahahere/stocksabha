@@ -1,0 +1,20 @@
+{
+  "dataset": "market",
+  "generated_at": "2026-12-09T14:00:32+00:00",
+  "as_of": "2026-12-09",
+  "price_start": "2023-01-01",
+  "n_companies": 53,
+  "n_price_rows": 51463,
+  "n_result_rows": 255,
+  "n_documents": 254,
+  "n_feed_items": 549,
+  "sources": {
+    "prices, fundamentals, profiles, macro series": "Yahoo Finance via yfinance (public)",
+    "headlines": "Google News RSS search (headline, outlet and date only)",
+    "rbi": "Reserve Bank of India press-release RSS (official)",
+    "sebi": "SEBI press releases and orders RSS (official)",
+    "world_bank": "World Bank Open Data API (India CPI, GDP growth, lending rate)",
+    "events": "Yahoo Finance earnings calendar, corporate actions and aggregated analyst ratings"
+  },
+  "notes": "Snapshot of public data for an educational demo. Not investment advice. Prices are adjusted closes."
+}
