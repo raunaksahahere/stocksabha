@@ -4,12 +4,18 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-_CACHE: dict[int, tuple[pd.DataFrame, pd.DataFrame]] = {}
+_CACHE: dict[str, tuple[pd.DataFrame, pd.DataFrame]] = {}
+
+
+def content_key(df: pd.DataFrame) -> str:
+    """Content hash (not id(): ids are reused after garbage collection, which made caches go stale)."""
+    h = pd.util.hash_pandas_object(df.reset_index(drop=True), index=False).values
+    return f"{len(df)}:{int(h.sum() % (2**61))}:{int(h[:: max(1, len(h) // 97)].sum() % (2**61))}"
 
 
 def _full_panels(corpus) -> tuple[pd.DataFrame, pd.DataFrame]:
     prices = corpus.raw.prices
-    key = id(prices)
+    key = content_key(prices)
     hit = _CACHE.get(key)
     if hit is not None:
         return hit

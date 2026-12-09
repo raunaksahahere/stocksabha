@@ -97,7 +97,10 @@ def infer_clusters(corpus, names: list[str] | None = None, as_of: str | None = N
 def sector_map(corpus, as_of: str | None = None) -> tuple[dict[str, str], bool]:
     """(company -> sector, inferred?) If <80% of companies carry a sector, infer clusters for all."""
     t = str(as_of or corpus.as_of)[:10]
-    key = (id(corpus.raw), t)
+    from app.portfolio._data import content_key
+
+    comp = corpus.raw.companies
+    key = (content_key(corpus.raw.prices), content_key(comp.astype(str)) if comp is not None else "", t)
     if key in _CACHE:
         return _CACHE[key]
     given = _given(corpus)
