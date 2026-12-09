@@ -6,8 +6,9 @@
   <a href="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml"><img src="https://github.com/raunaksahahere/stocksabha/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/tests-149%20passing-3ddc97" alt="149 tests passing">
-  <img src="https://img.shields.io/badge/lint-ruff%20%2B%20eslint%20clean-3ddc97" alt="ruff and eslint clean">
+  <img src="https://img.shields.io/badge/tests-150%20passing-3ddc97" alt="150 tests passing">
+  <img src="https://img.shields.io/badge/coverage-91%25-3ddc97" alt="91% backend test coverage">
+  <img src="https://img.shields.io/badge/lint-ruff%20%C2%B7%20mypy%20%C2%B7%20eslint%20clean-3ddc97" alt="ruff, mypy and eslint clean">
   <img src="https://img.shields.io/badge/a11y-axe%20%C2%B7%20WCAG%20AA-3ddc97" alt="axe-core, WCAG AA">
   <img src="https://img.shields.io/badge/LLM-local%20qwen3%20%C2%B7%20%E2%82%B90-7c3aed" alt="Local qwen3 LLM, zero cost">
 </p>
@@ -227,7 +228,7 @@ Stress tests (portfolio return): worst_4w_replay: -8.8%, p5_4w_replay: -4.4%, be
 
 | Area | What is in place |
 |---|---|
-| **Tests** | 132 backend tests (guard, citations, forecast, portfolio, Sabha, risk meter, pipeline/API, security, ledger) and 17 frontend tests (formatters, NDJSON stream parser, axe accessibility audits). All run in CI on every push |
+| **Tests** | 91% backend line coverage (CI fails below 85%). 133 backend tests (guard, citations, forecast, portfolio, Sabha, risk meter, pipeline/API, security, ledger) and 17 frontend tests (formatters, NDJSON stream parser, axe accessibility audits). All run in CI on every push |
 | **Static checks** | `mypy` clean on all backend modules; `ruff` with pyflakes, bugbear, bandit (security), pyupgrade and simplify rules: zero findings. TypeScript `strict` with no unused locals; ESLint with `typescript-eslint`, `react-hooks` and `jsx-a11y` strict: zero warnings |
 | **Dependencies** | `pip-audit` and `npm audit` clean, checked in CI |
 | **Typed contracts** | One pydantic v2 schema module is the single source of truth; the API and the TypeScript types mirror it ([`docs/INTERFACES.md`](docs/INTERFACES.md)) |
@@ -253,7 +254,7 @@ Requirements: Python 3.12, Node 20+ (optional, for the UI).
 ```bash
 git clone https://github.com/raunaksahahere/stocksabha && cd stocksabha
 make setup          # venv + backend deps + frontend deps
-make test           # ruff + mypy + 132 backend tests, eslint + 17 frontend tests (incl. axe accessibility)
+make test           # ruff + mypy + 133 backend tests, eslint + 17 frontend tests (incl. axe accessibility)
 make demo           # regenerates outputs/ on the real snapshot, deterministically (no LLM needed)
 make api            # backend on http://localhost:8000  (OpenAPI docs at /docs)
 make web            # frontend on http://localhost:5173
