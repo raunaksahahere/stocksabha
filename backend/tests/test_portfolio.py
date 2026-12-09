@@ -74,7 +74,7 @@ def test_fixture_portfolio_passes_all_limits(corpus, cfg):
     assert max(_sector_sums(p).values()) <= pc.max_sector + TOL
     assert sum(x.weight >= 0.005 for x in p.positions) >= pc.min_names
     assert all(x.weight >= 0 for x in p.positions) and p.cash_weight >= 0
-    assert pc.cash_min - TOL <= p.cash_weight <= pc.cash_max + TOL
+    assert pc.cash_min - TOL <= p.cash_weight <= max(pc.cash_max, p.constraints.get("stress_cash", 0.0)) + TOL
     assert abs(sum(x.weight for x in p.positions) + p.cash_weight - 1) < 1e-9
     assert all(abs(x.weight - x.benchmark_weight) <= pc.max_abs_tilt + 1e-9 for x in p.positions)
     for k in ("projected_vol_ann", "tracking_error_ann", "var_4w_95_parametric"):
@@ -103,7 +103,7 @@ def test_sector_cap_binds_and_residual_is_redistributed():
     assert ss["Big"] <= cfg.portfolio.max_sector + TOL
     assert all(v <= cfg.portfolio.max_sector + TOL for v in ss.values())
     assert p.limit_checks["sector"] and p.limit_checks["single_name"]
-    assert p.cash_weight <= cfg.portfolio.cash_max + TOL  # residual went to other sectors, not all to cash
+    assert p.cash_weight <= max(cfg.portfolio.cash_max, p.constraints.get("stress_cash", 0.0)) + TOL  # residual went to other sectors, not all to cash
 
 
 def test_limit_checker_flags_each_breach(cfg):
@@ -144,7 +144,7 @@ def test_breaker_raises_cash(corpus, cfg):
     base = build_portfolio(probs, corpus, cfg, drawdown=-0.079)
     b8 = build_portfolio(probs, corpus, cfg, drawdown=-0.08)
     b12 = build_portfolio(probs, corpus, cfg, drawdown=-0.12)
-    assert base.cash_weight <= cfg.portfolio.cash_max + TOL
+    assert base.cash_weight <= max(cfg.portfolio.cash_max, base.constraints.get("stress_cash", 0.0)) + TOL
     assert b8.cash_weight == pytest.approx(0.30, abs=1e-6)
     assert b12.cash_weight == pytest.approx(0.50, abs=1e-6)
     for p in (base, b8, b12):
@@ -284,3 +284,13 @@ def test_walk_forward(corpus, cfg):
     assert r["strategy"]["max_drawdown"] <= 0 and r["benchmark_equal_weight"]["max_drawdown"] <= 0
     assert r["strategy"]["avg_turnover"] <= 1.0
     assert r["caveats"]
+
+
+def test_stress_budget_scales_book_into_cash(corpus, cfg):
+    tight = _with_pc(cfg, stress_budget=-0.05)
+    p = build_portfolio(_probs(corpus.companies()), corpus, tight)
+    worst = min(v for k, v in p.stress.items() if k in ("worst_4w_replay", "market_-10pct", "market_-20pct",
+                                                        "sector_-15pct_largest", "rate_hike_proxy", "gap_top3_5sigma"))
+    assert worst >= -0.05 - 1e-9
+    assert p.constraints["stress_scaled_by"] < 1.0 and p.limit_checks["stress_budget"] and p.limit_checks["cash_band"]
+    assert abs(sum(x.weight for x in p.positions) + p.cash_weight - 1) < 1e-9

@@ -35,6 +35,7 @@ class PortfolioCfg:
     max_turnover: float = 0.25
     max_abs_tilt: float = 0.015
     breaker_levels: tuple = ((-0.08, 0.30), (-0.12, 0.50))
+    stress_budget: float = -0.15  # worst linear stress scenario may not lose more than this; else scale into cash
     risk_free: float = 0.065  # annual; parameter, organiser definition unknown
 
 

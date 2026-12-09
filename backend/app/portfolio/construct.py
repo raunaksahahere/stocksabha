@@ -274,6 +274,23 @@ def build_portfolio(probs: dict[str, float], corpus, cfg, prev: Portfolio | None
         port.risk["turnover_uncapped"] = diag["turnover_raw"]
     port.limit_checks = check_limits(port, cfg, prev)
     if with_stress:
+        from app.portfolio.limits import STRESS_LINEAR
         from app.portfolio.stress import run_stress
         port.stress = run_stress(port, corpus, cfg)
+        worst_key = min((k for k in port.stress if k in STRESS_LINEAR), key=lambda k: port.stress[k], default=None)
+        budget = getattr(pc, "stress_budget", None)
+        if budget is not None and worst_key and port.stress[worst_key] < budget:
+            # every scenario except liquidity is linear in the weights: scaling the book by s scales its loss by s
+            s = budget / port.stress[worst_key] * 0.995
+            for x in port.positions:
+                x.weight *= s
+            port.cash_weight = 1.0 - sum(x.weight for x in port.positions)
+            port.constraints["stress_cash"] = port.cash_weight
+            port.constraints["stress_scaled_by"] = s
+            port.constraints["stress_binding_scenario_" + worst_key] = 1.0
+            port.stress = run_stress(port, corpus, cfg)
+            port.limit_checks = check_limits(port, cfg, prev)
+        else:
+            port.constraints["stress_scaled_by"] = 1.0
+            port.limit_checks = check_limits(port, cfg, prev)
     return port
