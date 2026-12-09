@@ -1,4 +1,4 @@
-"""CA / forensic-accounting lens (research C): ~15 checks, explainable 0-100 quality score.
+"""CA / forensic-accounting lens: ~15 checks, explainable 0-100 quality score.
 
 Structured checks read `corpus.raw.results` rows already published at as_of; text checks scan
 filing/transcript passages in the corpus (never news/social: rumours must not move a quality

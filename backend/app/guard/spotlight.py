@@ -1,4 +1,4 @@
-"""Spotlighting: wrap untrusted text in per-run unpredictable DATA delimiters (research D §2.4)."""
+"""Spotlighting: wrap untrusted text in per-run unpredictable DATA delimiters."""
 from __future__ import annotations
 
 import secrets

@@ -1,4 +1,4 @@
-"""Bounded log-odds tilt from extracted evidence (research B section 4).
+"""Bounded log-odds tilt from extracted evidence.
 
     delta_k = 0.04 * sign * magnitude_mult * credibility
         sign: positive +1, negative -1, neutral 0

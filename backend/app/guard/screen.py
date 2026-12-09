@@ -220,7 +220,7 @@ def screen_items(items: list[FeedItem], corpus: "Corpus | None", cfg: Config, le
 
 def _reason(p: _Prep, status: str, m: float, f: dict[str, float], cluster_n: int, handles: set[str],
             corr_ids: list[str], material: bool, verified_gate: bool, action: str) -> str:
-    """Code-generated reason string (research D template)."""
+    """Code-generated reason string."""
     parts = [f"[{status.upper()} M={m:.2f}] src={p.item.source_type}(T={p.tier:.2f})"]
     if p.hits:
         parts.append(f"injection patterns: {','.join(p.hits)}")

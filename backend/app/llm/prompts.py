@@ -1,4 +1,4 @@
-"""Prompt helpers: spotlighting + passage aliasing (research D §2.4, E §8).
+"""Prompt helpers: spotlighting + passage aliasing.
 
 Uses guard/spotlight.py when available; falls back to an equivalent local
 implementation so the agents never depend on the guard track being importable.

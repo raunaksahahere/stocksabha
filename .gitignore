@@ -10,8 +10,6 @@ dist/
 .pytest_cache/
 *.log
 backend/cache/*.tmp
-# research notes live OUTSIDE this repo (~/promptwaves-research); never commit them
-promptwaves-research/
 # real dataset (when provided) is not redistributed here
 backend/data/real/
 backend/data/market/

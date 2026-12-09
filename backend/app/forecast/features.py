@@ -17,7 +17,7 @@ import pandas as pd
 
 from app.core.config import Config
 
-# prior signs for the composite S (research B section 2). 0 => reported but not in S.
+# prior signs for the composite S. 0 => reported but not in S.
 FEATURE_SIGNS: dict[str, int] = {
     "mom3": +1,     # 3-month momentum skipping the last week
     "rev1w": +1,    # 1-week reversal (last week's losers tend to bounce)

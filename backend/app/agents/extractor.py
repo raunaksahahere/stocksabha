@@ -1,6 +1,6 @@
 """Evidence extractor for feed items the guard accepted (weight > 0).
 
-Tool-less, spotlighted, schema-constrained (research D §2):
+Tool-less, spotlighted, schema-constrained:
   * the LLM (optional) sees the item text only inside <<DATA-nonce>> delimiters and may
     only answer with ENUMS (polarity / magnitude / event type) — no free text, no numbers;
   * the claim is a verbatim fragment of the item's indexed passage, verified by code;

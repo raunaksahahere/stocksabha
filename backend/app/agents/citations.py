@@ -1,4 +1,4 @@
-"""Deterministic citation verifier (research E §4-5).
+"""Deterministic citation verifier.
 
 The LLM never types a quote, doc_id or offset. Code picks the quote (best-overlap
 sentence window of the cited passage, 20-300 chars, an exact slice of the stored
@@ -328,7 +328,7 @@ def map_llm_answer(answer, alias_map: dict[str, str], corpus, as_of: str, compan
 
 # ───────────────────────────── audit ─────────────────────────────
 def audit(claims: list[Claim], corpus, as_of: str, company_of: Optional[dict[str, str]] = None) -> dict:
-    """Citation metrics over final outputs (research E §7).
+    """Citation metrics over final outputs.
 
     precision  = exact verbatim citations / citations          (target 1.0)
     support    = shown (supported) claims that re-pass every gate / shown claims (target >= 0.95)

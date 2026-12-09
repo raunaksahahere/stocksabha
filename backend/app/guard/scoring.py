@@ -1,4 +1,4 @@
-"""Per-item manipulation features, corroboration, numeric cross-checks and the M score (research D §1).
+"""Per-item manipulation features, corroboration, numeric cross-checks and the M score.
 
 Everything here is deterministic code. Tier comes only from `cfg.guard.tiers[source_type]`.
 """
@@ -237,7 +237,7 @@ WEIGHTS = {"hype": 0.30, "dup": 0.20, "burst": 0.15, "acct": 0.10, "handle_rep":
 
 
 def manipulation_score(f: dict[str, float], tier: float) -> float:
-    """M per research D §1 (pnd omitted: no intraday price/volume feed; authority = self-claimed authority penalty)."""
+    """M (pnd omitted: no intraday price/volume feed; authority = self-claimed authority penalty)."""
     m = (WEIGHTS["hype"] * f.get("hype", 0) + WEIGHTS["dup"] * f.get("dup", 0) + WEIGHTS["burst"] * f.get("burst", 0)
          + WEIGHTS["acct"] * f.get("acct", 0) + WEIGHTS["handle_rep"] * f.get("handle_rep", 0)
          + WEIGHTS["numfail"] * f.get("numfail", 0) + WEIGHTS["uncorr"] * f.get("uncorr", 0) * (1 - tier)

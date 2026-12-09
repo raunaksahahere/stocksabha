@@ -1,4 +1,4 @@
-"""Deterministic prompt-injection scanner (research D §2).
+"""Deterministic prompt-injection scanner.
 
 normalise(text)       -> visible text: NFKC, invisible/bidi/tag/control chars removed, homoglyphs folded,
                          hidden carriers (HTML comments, script/style, hidden CSS, markdown image/link

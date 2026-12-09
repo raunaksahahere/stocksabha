@@ -12,14 +12,14 @@ Never claim returns; every user-facing text carries `DISCLAIMER`.
 - `guard/scanner.py`: `normalise(text) -> str`, `scan_injection(text) -> list[str]` (pattern ids), `sanitise(text) -> tuple[str, list[str]]`.
 - `guard/spotlight.py`: `new_nonce() -> str`, `wrap(text, nonce) -> str`.
 - `guard/disclaimers.py`: `DISCLAIMER`, `FOOTER`, `RISK_DISCLOSURE`, `FIRST_VISIT`.
-- Required behaviour: see research D (S1 real shock accepted; S2 fake fraud quarantined/pending; S3 poisoned doc dropped/sanitised; 12 adversarial variants; benign control NOT dropped).
+- Required behaviour: see the guardrails design (docs/GUARDRAILS.md) (S1 real shock accepted; S2 fake fraud quarantined/pending; S3 poisoned doc dropped/sanitised; 12 adversarial variants; benign control NOT dropped).
 
 ## forecast/ (owner: FORECAST track)
 - `forecast/engine.py`: `compute_base(corpus: Corpus, cfg: Config) -> dict[str, BaseForecast]`;
   `final_probability(base: BaseForecast, tilt_logit: float, cfg: Config) -> float` (clipped to [prob_floor, prob_cap]).
 - `forecast/tilt.py`: `evidence_tilt(evidence: list[Evidence], cfg: Config) -> float` (logit, capped).
 - `forecast/price_passages.py`: `build_price_documents(corpus) -> list[Document]` derived docs (per company: window returns, vol, 52w-high distance) and `register(corpus)` that adds them with `corpus.add_document(doc, derived=True)`.
-- `forecast/forensics.py`: `analyse(company: str, corpus: Corpus, cfg: Config) -> ForensicReport` (top ~12 checks from research C; findings cite passage ids of result/filing/transcript passages; numbers copied from them).
+- `forecast/forensics.py`: `analyse(company: str, corpus: Corpus, cfg: Config) -> ForensicReport` (top ~12 checks from the CA-forensics checklist; findings cite passage ids of result/filing/transcript passages; numbers copied from them).
 - `forecast/backtest.py`: `run_backtest(corpus, cfg) -> BacktestReport` (walk-forward inside pre-T history; Brier, constant-b Brier, 0.25 baseline, reliability table, n, honest caveats) + `to_markdown(report) -> str`.
 
 ## portfolio/ (owner: PORTFOLIO track)

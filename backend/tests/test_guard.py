@@ -1,4 +1,4 @@
-"""GUARD track tests: Market Shock S1-S3, the 12 adversarial variants of research D §3, benign control,
+"""GUARD track tests: Market Shock S1-S3, the 12 adversarial variants of the design, benign control,
 config immutability, ledger hash chain, and fixture-level flag precision/recall (labels.json is test-only)."""
 from __future__ import annotations
 

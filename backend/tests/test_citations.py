@@ -1,4 +1,4 @@
-"""Citation self-test harness (research E §7). Runs on the synthetic fixture, no LLM."""
+"""Citation self-test harness. Runs on the synthetic fixture, no LLM."""
 from __future__ import annotations
 
 import re

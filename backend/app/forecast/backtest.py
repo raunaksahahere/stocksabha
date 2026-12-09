@@ -1,6 +1,6 @@
 """Walk-forward backtest of the base forecast, strictly inside pre-T history.
 
-Protocol (research B sections 5-7):
+Protocol:
 - origins on a non-overlapping grid (step = H) ending at the last date whose H-day label is
   known at T; expanding training window; purge: training labels must have ENDED >= 2 days
   before the origin (row index <= t0 - H - 2); training rows sampled every 5 days.

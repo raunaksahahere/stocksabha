@@ -3,7 +3,7 @@
 The desk works with NO LLM at all: every caller has a deterministic fallback, and this
 client never raises — any failure returns None.
 
-Safety properties (research D §2, G §2-4):
+Safety properties:
   * no tools are ever sent; the model can only answer with JSON matching a pydantic schema
   * temperature 0, small max_tokens, json_schema response_format (Ollama maps it to `format`)
   * qwen3 thinking disabled ("think": false + "/no_think"), <think> blocks stripped anyway
