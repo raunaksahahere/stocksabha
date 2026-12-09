@@ -1,0 +1,27 @@
+# Render Blueprint: backend only (frontend is on Vercel).
+services:
+  - type: web
+    name: promptwaves-desk-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATA_DIR
+        value: data/fixture # switch to the official dataset folder once provided
+      - key: LLM_BASE_URL # Cloudflare tunnel URL ending in /v1; empty => rule-based mode
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: qwen3:4b
+      - key: ADMIN_KEY # protects POST /admin/llm (hot-swap tunnel URL without redeploy)
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: http://localhost:5173

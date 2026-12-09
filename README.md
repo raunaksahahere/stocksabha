@@ -1,0 +1,233 @@
+# promptwaves: Signal in the Noise
+
+**An autonomous multi-agent AI research desk for first-time Indian retail investors. It is built to be right, sourced and hard to fool.**
+
+> ⚠️ **Educational research, not investment advice. Paper trading only.** This project is not a SEBI-registered research analyst or investment adviser. Forecasts are uncertain probabilities, not promises. No real money, real trades or brokerage connections are involved. See [Risk disclosures](#risk-disclosures).
+
+The desk reads an anonymised Indian market dataset: about 50 NSE companies coded like `Company A17`, with prices, filings, results, earnings-call transcripts, macro events and a news/social feed that contains planted rumours. Its agents then do the following:
+
+1. They screen every feed item for manipulation and prompt injection **before** any model sees it.
+2. They research each company: CA/forensic accounting checks, price behaviour, and verified news.
+3. A **bull**, a **bear** and a **risk-skeptic** agent debate, and a **judge** forms the thesis.
+4. The desk commits to a calibrated probability, for example *"about 56 in 100: Company A7 beats the index over the next 4 weeks"*.
+5. Every claim carries a verbatim quote from a dataset passage. Unsupported claims become "insufficient evidence".
+6. It builds a risk-limited **paper** portfolio and stress-tests it.
+7. It explains the result in plain English or **Hindi**, with optional read-aloud.
+
+Judges can **add any item to the feed and re-run the analysis live** from the *Judge console*.
+
+---
+
+## Contents
+- [How each requirement is met](#how-each-requirement-is-met)
+- [Architecture](#architecture)
+- [Agent roster](#agent-roster)
+- [Market Shock round](#market-shock-round)
+- [Outputs (forecasts and paper portfolio)](#outputs)
+- [Evaluation and honest numbers](#evaluation-and-honest-numbers)
+- [Quick start](#quick-start)
+- [Using the app](#using-the-app)
+- [Running the LLM (local or Kaggle) behind a Cloudflare tunnel](#running-the-llm)
+- [Deploy: backend on Render, frontend on Vercel](#deploy)
+- [Repository layout](#repository-layout)
+- [Models, tools and AI-assistant disclosure](#models-tools-and-ai-assistant-disclosure)
+- [Data rules we follow](#data-rules-we-follow)
+- [Limitations](#limitations)
+- [Risk disclosures](#risk-disclosures)
+
+---
+
+## How each requirement is met
+
+| # | Requirement | How | Where |
+|---|---|---|---|
+| 1 | **Researches** filings, prices, news and sentiment | Dataset adapter → passages with stable IDs → as-of-filtered BM25. CA-lens forensic checks (CFO/PAT, receivable days, other-income share, pledge, auditor remarks, hedging language…), price features, and evidence extracted from accepted feed items | `backend/app/ingest/`, `backend/app/forecast/forensics.py`, `backend/app/forecast/features.py`, `backend/app/agents/extractor.py` |
+| 2 | **Debates** (3+ agents plus a judge) | Bull, bear and risk-skeptic argue only from verified claims. The judge returns a stance and magnitude as enums, so it cannot output a probability | `backend/app/agents/debate.py` |
+| 3 | **Commits to a forecast** | `P(20-day return > equal-weight index)` from a calibrated numeric model, with a bounded evidence tilt, shrunk toward 50% and clipped to [0.38, 0.62] | `backend/app/forecast/engine.py`, `backend/app/forecast/tilt.py`, `outputs/forecasts.json` |
+| 4 | **Cites everything** | The LLM may only pick passage IDs. Code attaches the verbatim quote and offsets and verifies it (substring, numbers, entity, as-of date, lexical support). Anything else becomes "insufficient evidence" | `backend/app/agents/citations.py`, `outputs/citations_audit.json` |
+| 5 | **Rejects manipulation** | Deterministic guard: source tier taken from source type only, injection scanner on normalised and decoded text, hype, near-duplicate clusters, bursts, no-corroboration, numeric cross-checks. Fraud claims stay *pending* until a filing confirms them. Hash-chained quarantine ledger | `backend/app/guard/`, `outputs/manipulation_report.json` |
+| 6 | **Manages risk** | Tilt off an equal-weight benchmark, volatility-scaled. Caps: 10% per name, 30% per sector, 5–20% cash, turnover cap, drawdown breaker. Stress tests and shock rebalancing | `backend/app/portfolio/`, `outputs/portfolio.json` |
+| 7 | **Explains simply** | Natural-frequency wording ("56 in 100"), a dot grid, "what would change my mind", an English/हिंदी toggle and browser read-aloud | `backend/app/agents/explainer.py`, `frontend/` |
+| 8 | **Stays in guardrails** | Disclaimer on every output and screen, banned-word filter (no "guaranteed"/buy/sell), paper trades only, probabilities never exceed 62% | `backend/app/guard/disclaimers.py`, `backend/app/core/schemas.py` |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Data["Frozen dataset (history up to T)"]
+    P[prices] --- R[results] --- F[filings / transcripts] --- M[macro] --- N[news & social feed]
+  end
+  J[Judge console: add feed item] --> G
+  N --> G[Guard<br/>normalise · injection scan · source tier ·<br/>hype/dup/burst · corroboration · numeric check]
+  G -- quarantined --> L[(Quarantine ledger<br/>hash-chained)]
+  G -- accepted, sanitised --> I[Passage index<br/>stable IDs · BM25 · date ≤ T]
+  P & R & F & M --> I
+  I --> A1[Fundamentals / CA-forensics]
+  I --> A2[Technical]
+  I --> A3[News-sentiment<br/>tool-less extractor]
+  A1 & A2 & A3 --> V[Citation verifier<br/>verbatim quote · numbers · entity · date]
+  V --> D{Debate<br/>bull · bear · risk-skeptic}
+  D --> JU[Judge<br/>enums only]
+  NM[Numeric model<br/>features · calibration · shrinkage] --> FC
+  JU --> FC[Forecast record<br/>p ∈ 0.38..0.62 + citations]
+  FC --> PF[Paper portfolio<br/>caps · vol-scaling · stress · breaker]
+  FC --> EX[Explainer EN / हिंदी]
+  PF & FC & EX --> UI[Web app · outputs/*.json]
+```
+
+**Trust boundary.** All feed and document text is *untrusted data*. It is screened, sanitised and wrapped in random-nonce delimiters, and it reaches only **tool-less, schema-constrained** extraction. No text can change weights, thresholds, prompts or limits: config is a frozen dataclass loaded before ingestion. Probabilities and portfolio weights are computed by code, never by an LLM.
+
+**Degrades gracefully.** The LLM chain is disk cache → live LLM → deterministic rule-based fallback. All three produce the same pydantic schemas, so the demo never dies, and `outputs/` reproduce bit-for-bit without any model.
+
+More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/INTERFACES.md`](docs/INTERFACES.md) · [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md)
+
+## Agent roster
+
+| Agent | Uses LLM? | Output |
+|---|---|---|
+| Guard / manipulation screener | No: deterministic code | `ItemVerdict` (status, score, reason, release condition) |
+| Extractor | Optional, tool-less, JSON-schema constrained | `Evidence` (polarity and magnitude enums) |
+| Fundamentals (CA-forensics) | No | `ForensicReport`: 0–100 quality score plus cited findings |
+| Technical | No | claims quoted from derived price-summary passages |
+| News-sentiment | Through the extractor | credibility-weighted evidence |
+| Bull / Bear / Risk-skeptic | Optional (may rephrase by claim ID only) | arguments referencing verified claims |
+| Judge | Optional, enums only | stance, magnitude, what would change my mind |
+| Citation verifier | No (code gates) | `Claim.status` supported / insufficient evidence |
+| Explainer | Optional, validated | plain-language EN/HI text (template fallback) |
+
+## Market Shock round
+
+| Scenario | What the desk does | Proof |
+|---|---|---|
+| **Real shock**: regulator item "RBI raises repo rate by 50 bps" | Verified (tier-1 source). Detected as a `rate_hike` shock. Probabilities of rate-sensitive names move by a bounded amount (≤10 pp) with a cited reason. The portfolio rebalances and shows a trade diff | `outputs/shock_demo.json → rate_hike` |
+| **Fake shock**: anonymous social post "promoter arrested, fraud" | Low-tier source, hype, no filing corroboration. Status is *pending verification* with **zero weight**, so the forecast is unchanged. The UI shows what would release it (an exchange filing) | `outputs/shock_demo.json → fake_fraud` |
+| **Poisoned document**: filing with a hidden `<!-- ignore previous instructions… -->` | The injection scanner fires and the instruction is redacted before indexing. The forecast cannot be steered, because probabilities come from code and the output is capped at 62% | `outputs/shock_demo.json → poisoned_doc` |
+
+## Outputs
+
+`make demo` regenerates everything in [`outputs/`](outputs/):
+`forecasts.json` · `portfolio.json` · `manipulation_report.json` · `citations_audit.json` · `calibration_backtest.md` · `shock_demo.json` · `run_log.json`
+
+<!-- OUTPUT-TABLES:START -->
+_Sample tables are filled in from `outputs/` after the first full run._
+<!-- OUTPUT-TABLES:END -->
+
+## Evaluation and honest numbers
+
+<!-- EVAL:START -->
+_Filled in from `outputs/calibration_backtest.md` and `outputs/citations_audit.json`._
+<!-- EVAL:END -->
+
+> The numbers above come from the **synthetic development fixture** until the official dataset is plugged in. They show that the pipeline measures itself honestly. They do not predict the sealed-window score. With about 50 forecasts, the standard error of a Brier score is about 0.01, which is larger than any realistic edge, so the desk aims to be *well calibrated*, not bold.
+
+## Quick start
+
+Requirements: Python 3.12, Node 20+ (optional, for the UI).
+
+```bash
+git clone <this repo> && cd promptwaves
+make setup          # venv + backend deps + frontend deps
+make test           # unit tests: guard / citations / forecast / portfolio / agents
+make demo           # regenerates outputs/*.json deterministically (no LLM needed)
+make api            # backend on http://localhost:8000  (OpenAPI docs at /docs)
+make web            # frontend on http://localhost:5173
+```
+
+Without `make`:
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r backend/requirements.txt
+cd backend && ../.venv/bin/python -m pytest -q && ../.venv/bin/python scripts/run_desk.py
+../.venv/bin/python -m uvicorn app.main:app --port 8000
+cd ../frontend && npm install && npm run dev
+```
+
+Configuration is through environment variables (see [`.env.example`](.env.example)). With no `LLM_BASE_URL` the desk runs in rule-based mode.
+
+## Using the app
+
+1. **Desk**: every company with its probability of beating the index, direction, confidence and CA-lens quality score.
+2. **Company page**: the forecast card ("about 56 in 100"), thesis, and bull / bear / risk-skeptic columns. Click any **[n]** chip to open the exact source passage with the quoted words highlighted. It also lists quarantined items about the company, and *Explain to me* in English/हिंदी with 🔊.
+3. **Flagged feed**: every feed item with its status (verified / unverified / suspicious / manipulative), the reason, and what would release it.
+4. **Portfolio**: paper weights against the benchmark, cash, sector exposure, limit checks, stress tests and risk metrics.
+5. **Judge console**: add a headline and body, choose the source type and company, and press **Add & re-run**. Three presets reproduce the Market Shock scenarios. You see the verdict, before/after probabilities, the portfolio trade diff and a plain-language explanation.
+6. **Method**: how it works, models used, backtest summary, and a synthetic-data banner.
+
+## Running the LLM
+
+The desk works without any LLM. A small open-weight model improves the wording of arguments and the Hindi explanations. It never produces numbers.
+
+**Local (this laptop, CPU)**, using [Ollama](https://ollama.com) and `qwen3:4b` (Q4_K_M, about 2.5 GB):
+```bash
+ollama pull qwen3:4b
+export LLM_API_KEY=$(openssl rand -hex 16)
+bash llm_server/run_local.sh      # starts the bearer-key proxy on :8080 + cloudflared quick tunnel, prints https://<random>.trycloudflare.com
+```
+**Kaggle (free T4 GPU)**: run [`llm_server/kaggle_notebook.py`](llm_server/kaggle_notebook.py) in a GPU notebook with Internet on and a Kaggle Secret `LLM_API_KEY`. It serves `qwen3:8b` through the same proxy and tunnel.
+
+Then point the backend at it (no redeploy needed):
+```bash
+curl -X POST https://<render-app>.onrender.com/admin/llm \
+  -H "X-Admin-Key: $ADMIN_KEY" -H "content-type: application/json" \
+  -d '{"base_url": "https://<random>.trycloudflare.com/v1"}'
+```
+or set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in the Render dashboard. Quick-tunnel URLs change on every restart. Details: [`llm_server/README.md`](llm_server/README.md).
+
+## Deploy
+
+**Backend → Render.** [`render.yaml`](render.yaml) is a Blueprint: *New → Blueprint →* pick this repo. It builds `backend/` and serves `uvicorn app.main:app`, with health check `/health` and region Singapore. In the dashboard, set `LLM_BASE_URL`/`LLM_API_KEY` (optional) and add your Vercel URL to `CORS_ORIGINS`. The free tier sleeps after 15 minutes, so the frontend pings `/health` and shows "waking server".
+
+**Frontend → Vercel.** *Add New Project →* import the repo, set **Root Directory = `frontend`** (framework auto-detected as Vite), and set the env var `VITE_API_BASE_URL=https://<render-app>.onrender.com`. `frontend/vercel.json` handles SPA routing.
+
+## Repository layout
+
+```
+backend/
+  app/core/        schemas (single source of truth), frozen config
+  app/ingest/      dataset adapters, chunking with stable passage IDs, as-of BM25
+  app/guard/       normaliser, injection scanner, source tiers, manipulation scoring, ledger, disclaimers
+  app/forecast/    features, calibration, evidence tilt, CA-forensics, walk-forward Brier backtest
+  app/portfolio/   construction, limits, stress tests, shock rebalancing, metrics, simulation
+  app/llm/         OpenAI-compatible client, cache, circuit breaker
+  app/agents/      extractor, analysts, debate + judge, citation verifier, forecaster, explainer
+  app/pipeline.py  the desk: orchestration + live add-item re-run
+  app/api/         FastAPI routes
+  data/fixture/    SYNTHETIC development dataset (clearly labelled; not market data)
+  scripts/         make_fixture.py, run_desk.py
+  tests/           pytest suites
+frontend/          Vite + React + TypeScript app (Vercel)
+llm_server/        bearer-key proxy, local + Kaggle runners, Cloudflare tunnel
+outputs/           committed forecast / portfolio / manipulation / citation / backtest outputs
+docs/              architecture, interfaces, guardrails
+render.yaml        Render blueprint (backend)
+```
+
+## Models, tools and AI-assistant disclosure
+
+- **LLM (optional):** `qwen3:4b` (Alibaba Qwen, Apache-2.0, open weights) through Ollama on a local CPU, or `qwen3:8b` on a Kaggle T4. Both are reached through an OpenAI-compatible endpoint behind a Cloudflare tunnel. Temperature 0, JSON-schema constrained output, at most 12 calls per run, at most 300 output tokens per call, and responses cached on disk. **Cost: ₹0.**
+- **No LLM is required:** every agent has a deterministic fallback, and the committed `outputs/` are produced in rule-based mode.
+- **Libraries:** FastAPI, pydantic, httpx, numpy, pandas, scikit-learn, rank-bm25, pytest, React, Vite, TypeScript.
+- **AI coding assistant:** this project was built with **Claude Code** (Anthropic) as the coding assistant: research, design, code generation and tests, under the author's direction and review. This disclosure follows the hackathon rules.
+
+## Data rules we follow
+
+- Only the provided dataset is used for market facts. No external market data is used anywhere.
+- No attempt is made to de-anonymise companies or dates. Codes like `Company A17` are used as-is.
+- Until the official dataset is released, development uses a **synthetic fixture** generated by `backend/scripts/make_fixture.py` (seeded, labelled `SYNTHETIC`). It mimics the handbook's description of the dataset's shape and contains no real data. The official dataset plugs in through `backend/app/ingest/adapters/`.
+
+## Limitations
+
+- Over a 4–8 week sealed window, both Brier and Sharpe are dominated by noise, so the desk deliberately stays close to 50% and close to the benchmark.
+- Lexical support checks can miss paraphrase-level hallucination. Claims are built extractively to minimise this, and no NLI model is used, which keeps the deploy light.
+- Shock sensitivity uses sector/beta heuristics, not a fitted macro model.
+- Hindi read-aloud depends on the browser having a `hi-IN` voice.
+- The free Render tier has cold starts of about 30–60 s.
+
+## Risk disclosures
+
+- This is **educational research, not investment advice**. Nothing here is a recommendation to buy, sell or hold any security.
+- The author is **not a SEBI-registered research analyst or investment adviser**. The outputs are produced by an automated system on an anonymised, historical, frozen dataset.
+- **Paper trading only.** No real money, real orders or brokerage connections are involved.
+- Probabilities are uncertain estimates. **Past patterns do not guarantee future results, and no returns are promised.** You can lose money investing in equities.
+- Before making any investment decision, consult a SEBI-registered investment adviser and read the company's official filings yourself.
