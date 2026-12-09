@@ -2245,3 +2245,15 @@ h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
   .iso-bit, .iso-glow, .iso-beam, .caret, .pulse-dots i { animation: none; }
   .speech, .vote-row, .iso-token { animation: none; }
 }
+
+/* ───────── risk meter + why not ───────── */
+.risk-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.risk-bars { display: inline-flex; gap: 4px; }
+.risk-bar { width: 22px; height: 12px; border-radius: 2px; background: var(--dot-off); border: 1px solid var(--border-strong); }
+.risk-bar.on.lvl-1, .risk-bar.on.lvl-2 { background: var(--mint); border-color: var(--mint-dark); }
+.risk-bar.on.lvl-3 { background: var(--amber); border-color: var(--amber-dark); }
+.risk-bar.on.lvl-4, .risk-bar.on.lvl-5 { background: var(--bad); border-color: var(--bad); }
+.risk-label { font-family: var(--f-mono); font-size: 13px; font-weight: 600; }
+.risk-factors { margin: 10px 0 6px; padding-left: 18px; }
+.risk-factors li { margin: 3px 0; }
+.why-not { border-left: 3px solid var(--amber); }

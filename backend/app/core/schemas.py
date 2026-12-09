@@ -153,6 +153,10 @@ class ForecastRecord(BaseModel):
     quality_score: Optional[float] = None  # CA-lens 0-100
     components: dict[str, float] = Field(default_factory=dict)  # base_rate, signal, text_tilt (logit)
     insufficient_evidence: bool = False
+    risk_level: Optional[int] = Field(default=None, ge=1, le=5)  # beginner risk meter, relative to covered stocks
+    risk_label: str = ""
+    risk_factors: list[str] = Field(default_factory=list)
+    why_not: list[str] = Field(default_factory=list)  # strongest verified points against the desk's own lean
     disclaimer: str = DISCLAIMER
 
 

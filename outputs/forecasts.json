@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-09",
   "synthetic_data": false,
-  "run_id": "2474d636",
+  "run_id": "25d4dfd8",
   "config_hash": "650b2fd2bfb8",
   "event": "P(20-trading-day return > equal-weight index of all companies)",
   "disclaimer": "Educational research, not investment advice. Paper trading only.",
@@ -231,6 +231,18 @@
         "pre_shock": 0.4892
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (29% a year)"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "ADANIPORTS Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 9,126.1 Cr; EBITDA: Rs 5,017.5 Cr.",
+        "Revenue grew from Rs 9,126.1 Cr to Rs 11,340.4 Cr year on year and PAT rose from Rs 3,314.6 Cr to Rs 3,621.9 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 9,126.1 Cr to Rs 11,340.4 Cr year on year and PAT rose from Rs 3,314.6 Cr to Rs 3,621.9 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"ADANIPORTS Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 9,126.1 Cr; EBITDA: Rs 5,017.5 Cr.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -404,6 +416,18 @@
         "pre_shock": 0.4823
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "ASIANPAINT 20-day return versus equal-weight index -0.1 percentage points",
+        "Revenue grew from Rs 8,513.7 Cr to Rs 9,953.9 Cr year on year and PAT rose from Rs 993.6 Cr to Rs 1,067.6 Cr.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -571,6 +595,18 @@
         "pre_shock": 0.4889
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "India's Axis Bank slides after quarterly profit falls short of expectations.",
+        "AXISBANK 20-day return versus equal-weight index 5.5 percentage points",
+        "This view weakens if a newer verified filing contradicts: \"AXISBANK 20-day return versus equal-weight index 5.5 percentage points\"",
+        "It moves towards neutral if more verified evidence like this appears: \"India's Axis Bank slides after quarterly profit falls short of expectations.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -789,6 +825,18 @@
         "pre_shock": 0.4919
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "BAJAJ-AUTO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 24,003.2 Cr.",
+        "Revenue grew from Rs 15,253.6 Cr to Rs 24,003.2 Cr year on year and PAT rose from Rs 2,122.0 Cr to Rs 3,436.1 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 15,253.6 Cr to Rs 24,003.2 Cr year on year and PAT rose from Rs 2,122.0 Cr to Rs 3,436.1 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"BAJAJ-AUTO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 24,003.2 Cr.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -1000,6 +1048,18 @@
         "pre_shock": 0.4882
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "it tends to move 1.3x as much as the market"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Total debt of Rs 426,378.5 Cr is high relative to the company's net worth.",
+        "Bajaj Finserv Q2 Results: Net Profit Jumps 23% to Rs 2,758 Crore; NII Rises 24%, Beats Estimates.",
+        "This view weakens if a newer verified filing contradicts: \"Bajaj Finserv Q2 Results: Net Profit Jumps 23% to Rs 2,758 Crore; NII Rises 24%, Beats Estimates.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 426,378.5 Cr is high relative to the company's net worth.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -1167,6 +1227,17 @@
         "pre_shock": 0.4768
       },
       "insufficient_evidence": false,
+      "risk_level": 4,
+      "risk_label": "High risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (35% a year)",
+        "it tends to move 1.5x as much as the market"
+      ],
+      "why_not": [
+        "Key facts: Bajaj Finance Raises ₹175 Billion; Targets Market Share Growth; ICICI Securities Lifts Target.",
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 432,228.2 Cr is high relative to the company's net worth.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Key facts: Bajaj Finance Raises ₹175 Billion; Targets Market Share Growth; ICICI Securities Lifts Target.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -1402,6 +1473,18 @@
         "pre_shock": 0.4912
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "BHARTIARTL 20-day return versus equal-weight index -4.7 percentage points",
+        "Revenue grew from Rs 49,462.6 Cr to Rs 60,877.5 Cr year on year and PAT rose from Rs 5,947.9 Cr to Rs 8,887.5 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 49,462.6 Cr to Rs 60,877.5 Cr year on year and PAT rose from Rs 5,947.9 Cr to Rs 8,887.5 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"BHARTIARTL 20-day return versus equal-weight index -4.7 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -1656,6 +1739,18 @@
         "pre_shock": 0.4863
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "it tends to move 1.4x as much as the market"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "BPCL Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 112,551.4 Cr; EBITDA: Rs 9,696.8 Cr.",
+        "BPCL, IndiGo, Apollo Tyres, other crude-sensitive shares fall up to 4% as oil prices surge.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -1803,6 +1898,15 @@
         "pre_shock": 0.4908
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "4 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 4,534.9 Cr to Rs 5,541.6 Cr year on year and PAT rose from Rs 520.7 Cr to Rs 721.0 Cr.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -2014,6 +2118,17 @@
         "pre_shock": 0.4879
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "CIPLA Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,837.0 Cr; EBITDA: Rs 2,036.7 Cr.",
+        "Cipla Q2 results: Net profit plunges 35% to Rs 878 crore, revenue down 2.4% YoY; stock falls.",
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 699.5 Cr is modest relative to the company's net worth.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"CIPLA Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,837.0 Cr; EBITDA: Rs 2,036.7 Cr.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -2225,6 +2340,18 @@
         "pre_shock": 0.4873
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Other income (Rs 2,654.0 Cr) was a large share of profit (PAT Rs 6,516.1 Cr) in the latest quarter, so part of earnings is non-core.",
+        "Revenue grew from Rs 36,553.1 Cr to Rs 44,178.7 Cr year on year and PAT rose from Rs 4,258.8 Cr to Rs 6,516.1 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 36,553.1 Cr to Rs 44,178.7 Cr year on year and PAT rose from Rs 4,258.8 Cr to Rs 6,516.1 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Other income (Rs 2,654.0 Cr) was a large share of profit (PAT Rs 6,516.1 Cr) in the latest quarter, so part of…\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -2396,6 +2523,17 @@
         "pre_shock": 0.4928
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are above average (31% a year)",
+        "3 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "Other income (Rs 171.9 Cr) was a large share of profit (PAT Rs 505.5 Cr) in the latest quarter, so part of earnings is non-core.",
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 1,444.7 Cr is modest relative to the company's net worth.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Other income (Rs 171.9 Cr) was a large share of profit (PAT Rs 505.5 Cr) in the latest quarter, so part of earnings is…\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -2690,6 +2828,19 @@
         "pre_shock": 0.4949
       },
       "insufficient_evidence": false,
+      "risk_level": 4,
+      "risk_label": "High risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (36% a year)",
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "Divi's Laboratories Share Price falls 2.46%: valuation check.",
+        "Divi's Laboratories shares gain as weight loss drug receives EU panel backing.",
+        "Missed Divi's Laboratories' Rally?",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 2,410.0 Cr to Rs 3,676.0 Cr year on year and PAT rose from Rs 545.0 Cr to Rs 1,127.0 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Divi's Laboratories Share Price falls 2.46%: valuation check.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -2917,6 +3068,19 @@
         "pre_shock": 0.4805
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "it tends to move 1.4x as much as the market",
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "Total debt of Rs 314.4 Cr is modest relative to the company's net worth.",
+        "DLF 20-day return versus equal-weight index 1.6 percentage points",
+        "Can DLF shares surge as much as 41%?",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -3070,6 +3234,18 @@
         "pre_shock": 0.4833
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "DRREDDY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 8,805.1 Cr; EBITDA: Rs 2,497.0 Cr.",
+        "Total debt of Rs 7,228.7 Cr is modest relative to the company's net worth.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -3264,6 +3440,17 @@
         "pre_shock": 0.4958
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Revenue grew from Rs 6,071.2 Cr to Rs 7,262.1 Cr year on year and PAT rose from Rs 1,369.5 Cr to Rs 1,573.4 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 6,071.2 Cr to Rs 7,262.1 Cr year on year and PAT rose from Rs 1,369.5 Cr to Rs 1,573.4 Cr.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -3546,6 +3733,15 @@
         "pre_shock": 0.5087
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 35,310.7 Cr to Rs 47,139.1 Cr year on year and PAT rose from Rs 2,369.2 Cr to Rs 4,719.7 Cr.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -3810,6 +4006,19 @@
         "pre_shock": 0.4682
       },
       "insufficient_evidence": false,
+      "risk_level": 4,
+      "risk_label": "High risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (38% a year)",
+        "it tends to move 1.8x as much as the market",
+        "the accounting-quality checklist flagged concerns (49/100)"
+      ],
+      "why_not": [
+        "Godrej Properties shares up 1.93% as Nomura upgrades stock to 'Buy', cuts target to Rs 1,900.",
+        "Godrej Properties Adds 31-Acre Indore Project; Shares Rise.",
+        "This view weakens if a newer verified filing contradicts: \"GODREJPROP Q2 FY27 results (period ending 2026-09-30): PAT: Rs 154.2 Cr; Other income: Rs 636.6 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Godrej Properties shares up 1.93% as Nomura upgrades stock to 'Buy', cuts target to Rs 1,900.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -4008,6 +4217,20 @@
         "pre_shock": 0.488
       },
       "insufficient_evidence": false,
+      "risk_level": 4,
+      "risk_label": "High risk",
+      "risk_factors": [
+        "it tends to move 1.3x as much as the market",
+        "the accounting-quality checklist flagged concerns (53/100)",
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Total debt of Rs 256,060.7 Cr is high relative to the company's net worth.",
+        "Suzlon Energy shares gain up to 5% after tie-up with Grasim for recyclable blades wind turbines; Details here.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -4277,6 +4500,15 @@
         "pre_shock": 0.5034
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (36% a year)"
+      ],
+      "why_not": [
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 30,349.0 Cr to Rs 35,620.0 Cr year on year and PAT rose from Rs 3,843.0 Cr to Rs 5,132.0 Cr.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -4420,6 +4652,17 @@
         "pre_shock": 0.4863
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "HDFCBANK 20-day return versus equal-weight index 5.8 percentage points",
+        "This view weakens if a newer verified filing contradicts: \"HDFCBANK 20-day return versus equal-weight index 5.8 percentage points\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -4647,6 +4890,18 @@
         "pre_shock": 0.4868
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (30% a year)"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "HEROMOTOCO 20-day return versus equal-weight index -2.3 percentage points",
+        "Revenue grew from Rs 12,218.4 Cr to Rs 14,970.5 Cr year on year and PAT rose from Rs 1,308.9 Cr to Rs 1,861.3 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 12,218.4 Cr to Rs 14,970.5 Cr year on year and PAT rose from Rs 1,308.9 Cr to Rs 1,861.3 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"HEROMOTOCO 20-day return versus equal-weight index -2.3 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -4836,6 +5091,18 @@
         "pre_shock": 0.4843
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "HINDALCO 20-day return versus equal-weight index -6.1 percentage points",
+        "Revenue grew from Rs 66,058.0 Cr to Rs 91,708.0 Cr year on year and PAT rose from Rs 4,741.0 Cr to Rs 7,532.0 Cr.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -4979,6 +5246,15 @@
         "pre_shock": 0.4908
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "it tends to move 1.2x as much as the market"
+      ],
+      "why_not": [
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 1,672.0 Cr is modest relative to the company's net worth.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -5166,6 +5442,17 @@
         "pre_shock": 0.4913
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "ICICIBANK 20-day return versus equal-weight index 2.0 percentage points",
+        "This view weakens if a newer verified filing contradicts: \"ICICIBANK 20-day return versus equal-weight index 2.0 percentage points\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -5384,6 +5671,18 @@
         "pre_shock": 0.4893
       },
       "insufficient_evidence": false,
+      "risk_level": 4,
+      "risk_label": "High risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (36% a year)",
+        "it tends to move 1.4x as much as the market"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "INDUSINDBK 20-day return versus equal-weight index 6.5 percentage points",
+        "This view weakens if a newer verified filing contradicts: \"INDUSINDBK 20-day return versus equal-weight index 6.5 percentage points\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -5654,6 +5953,17 @@
         "pre_shock": 0.4951
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (33% a year)"
+      ],
+      "why_not": [
+        "INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.",
+        "Infosys shares drop 4% on Q2, guidance miss; here's what analysts recommend.",
+        "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 101.4 Cr) was above PAT (Rs 81.7 Cr) in the latest quarter, a sign that reported profit…\"",
+        "It moves towards neutral if more verified evidence like this appears: \"INFY Q2 FY26 results (period ending 2025-09-30): Revenue: Rs 507.6 Cr; EBITDA: Rs 128.6 Cr.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -5889,6 +6199,19 @@
         "pre_shock": 0.4905
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "it tends to move 1.2x as much as the market",
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "IOC 20-day return versus equal-weight index -1.5 percentage points",
+        "Revenue grew from Rs 192,340.6 Cr to Rs 253,966.9 Cr year on year and PAT rose from Rs 6,813.7 Cr to Rs 21,407.9 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 192,340.6 Cr to Rs 253,966.9 Cr year on year and PAT rose from Rs 6,813.7 Cr to Rs 21,407.9 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"IOC 20-day return versus equal-weight index -1.5 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -6144,6 +6467,17 @@
         "pre_shock": 0.4928
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "Revenue fell from Rs 21,372.9 Cr to Rs 20,121.2 Cr year on year.",
+        "ITC Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 21,372.9 Cr; EBITDA: Rs 7,567.4 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 491.4 Cr is modest relative to the company's net worth.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Revenue fell from Rs 21,372.9 Cr to Rs 20,121.2 Cr year on year.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -6356,6 +6690,18 @@
         "pre_shock": 0.4863
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (28% a year)"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "JSWSTEEL 20-day return versus equal-weight index -1.9 percentage points",
+        "Revenue grew from Rs 42,460.0 Cr to Rs 53,697.0 Cr year on year and PAT rose from Rs 2,184.0 Cr to Rs 5,279.0 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 42,460.0 Cr to Rs 53,697.0 Cr year on year and PAT rose from Rs 2,184.0 Cr to Rs 5,279.0 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"JSWSTEEL 20-day return versus equal-weight index -1.9 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -6532,6 +6878,18 @@
         "pre_shock": 0.4852
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "KOTAKBANK 20-day return versus equal-weight index 5.4 percentage points",
+        "What makes Advanced Materials an emerging long-term growth opportunity for India?",
+        "The comeback club: ICICI Bank, Kotak Mahindra Bank, Bajaj Finance and Adani Port recovered up to 50% from their 52-week lows.",
+        "This view weakens if a newer verified filing contradicts: \"KOTAKBANK 20-day return versus equal-weight index 5.4 percentage points\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Target, stop loss.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -6714,6 +7072,18 @@
         "pre_shock": 0.4843
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Other income (Rs 2,306.3 Cr) was a large share of profit (PAT Rs 5,202.1 Cr) in the latest quarter, so part of earnings is non-core.",
+        "Revenue grew from Rs 63,678.9 Cr to Rs 78,749.9 Cr year on year and PAT rose from Rs 3,617.2 Cr to Rs 5,202.1 Cr.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -6892,6 +7262,16 @@
         "pre_shock": 0.4912
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "3 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "Lupin Q2 Results: Net Profit Falls 22% to ₹1,155 Crore; EBITDA Margin Contracts.",
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 6,180.4 Cr is modest relative to the company's net worth.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Lupin Q2 Results: Net Profit Falls 22% to ₹1,155 Crore; EBITDA Margin Contracts.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -7131,6 +7511,19 @@
         "pre_shock": 0.4863
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are above average (29% a year)",
+        "it tends to move 1.4x as much as the market"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Total debt of Rs 154,094.1 Cr is high relative to the company's net worth.",
+        "Revenue grew from Rs 45,435.9 Cr to Rs 57,515.0 Cr year on year and PAT rose from Rs 4,083.3 Cr to Rs 4,587.9 Cr.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -7439,6 +7832,16 @@
         "pre_shock": 0.5057
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (30% a year)"
+      ],
+      "why_not": [
+        "MARICO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 3,897.0 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 3,450.0 Cr to Rs 3,897.0 Cr year on year and PAT rose from Rs 420.0 Cr to Rs 550.0 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"MARICO Q2 FY27 results (period ending 2026-09-30): Revenue: Rs 3,897.0 Cr.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -7657,6 +8060,17 @@
         "pre_shock": 0.5011
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (30% a year)"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Total debt of Rs 83.0 Cr is modest relative to the company's net worth.",
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 83.0 Cr is modest relative to the company's net worth.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -7884,6 +8298,18 @@
         "pre_shock": 0.484
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (31% a year)"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "NESTLEIND 20-day return versus equal-weight index -2.8 percentage points",
+        "Revenue grew from Rs 5,447.6 Cr to Rs 6,782.2 Cr year on year and PAT rose from Rs 873.5 Cr to Rs 1,009.6 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 5,447.6 Cr to Rs 6,782.2 Cr year on year and PAT rose from Rs 873.5 Cr to Rs 1,009.6 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"NESTLEIND 20-day return versus equal-weight index -2.8 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -8060,6 +8486,18 @@
         "pre_shock": 0.4715
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "it trades 29% below its 52-week high"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "NMDC Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,738.9 Cr; EBITDA: Rs 2,778.6 Cr.",
+        "Total debt of Rs 7,291.1 Cr is modest relative to the company's net worth.",
+        "This view weakens if a newer verified filing contradicts: \"NMDC Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 6,738.9 Cr; EBITDA: Rs 2,778.6 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 7,291.1 Cr is modest relative to the company's net worth.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -8214,6 +8652,18 @@
         "pre_shock": 0.4882
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "NTPC 20-day return versus equal-weight index -6.1 percentage points",
+        "NTPC Shares Rise 4% After Q2 FY27 Profit Jumps 14%; ₹3 Dividend Declared.",
+        "This view weakens if a newer verified filing contradicts: \"NTPC Shares Rise 4% After Q2 FY27 Profit Jumps 14%; ₹3 Dividend Declared.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"NTPC 20-day return versus equal-weight index -6.1 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -8439,6 +8889,18 @@
         "pre_shock": 0.4944
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are above average (30% a year)",
+        "it tends to move 1.3x as much as the market"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Revenue grew from Rs 987.5 Cr to Rs 1,671.0 Cr year on year and PAT rose from Rs 421.2 Cr to Rs 761.6 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 987.5 Cr to Rs 1,671.0 Cr year on year and PAT rose from Rs 421.2 Cr to Rs 761.6 Cr.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -8674,6 +9136,18 @@
         "pre_shock": 0.4922
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "ONGC 20-day return versus equal-weight index -4.5 percentage points",
+        "Revenue grew from Rs 157,913.6 Cr to Rs 198,263.3 Cr year on year and PAT rose from Rs 10,784.9 Cr to Rs 16,743.5 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 157,913.6 Cr to Rs 198,263.3 Cr year on year and PAT rose from Rs 10,784.9 Cr to Rs 16,743.5 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"ONGC 20-day return versus equal-weight index -4.5 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -8919,6 +9393,17 @@
         "pre_shock": 0.5037
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Revenue grew from Rs 11,196.2 Cr to Rs 11,816.2 Cr year on year and PAT rose from Rs 3,630.6 Cr to Rs 3,866.2 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 11,196.2 Cr to Rs 11,816.2 Cr year on year and PAT rose from Rs 3,630.6 Cr to Rs 3,866.2 Cr.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -9160,6 +9645,18 @@
         "pre_shock": 0.4892
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (31% a year)"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "RELIANCE Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 243,632.0 Cr; EBITDA: Rs 44,182.0 Cr.",
+        "Reliance Industries Q2 Profit Beats Estimates by Nearly 20%; Shares Surge as Much as 6.2% in Early Trading.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -9314,6 +9811,17 @@
         "pre_shock": 0.4843
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "SBIN 20-day return versus equal-weight index 5.9 percentage points",
+        "SBI share price target: Jefferies, Motilal, others see up to 34% upside in state lender.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -9534,6 +10042,17 @@
         "pre_shock": 0.4872
       },
       "insufficient_evidence": false,
+      "risk_level": 1,
+      "risk_label": "Lower risk",
+      "risk_factors": [
+        "no elevated risk factor among the ones the desk measures"
+      ],
+      "why_not": [
+        "SUNPHARMA 20-day return versus equal-weight index -1.0 percentage points",
+        "Sun Pharma down 2%, stock hits over 5-month low.",
+        "This view weakens if a newer verified filing contradicts: \"Total debt of Rs 3,241.3 Cr is modest relative to the company's net worth.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"SUNPHARMA 20-day return versus equal-weight index -1.0 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -9772,6 +10291,15 @@
         "pre_shock": 0.5022
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (29% a year)"
+      ],
+      "why_not": [
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 4,778.9 Cr to Rs 5,661.1 Cr year on year and PAT rose from Rs 334.1 Cr to Rs 469.3 Cr.\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -9983,6 +10511,18 @@
         "pre_shock": 0.4807
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (31% a year)"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "TATASTEEL 20-day return versus equal-weight index -14.2 percentage points",
+        "Revenue grew from Rs 58,216.0 Cr to Rs 64,974.0 Cr year on year and PAT rose from Rs 3,101.8 Cr to Rs 3,666.4 Cr.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -10192,6 +10732,15 @@
         "pre_shock": 0.4988
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (33% a year)"
+      ],
+      "why_not": [
+        "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 13,630.0 Cr) was broadly in line with PAT (Rs 13,884.0 Cr) in the latest quarter, a sign…\"",
+        "A verified governance red flag (auditor qualification, rising promoter pledge) would move it to neutral."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -10432,6 +10981,16 @@
         "pre_shock": 0.5005
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (34% a year)"
+      ],
+      "why_not": [
+        "Tech Mahindra shares gain, but appear to plunge 50% as stock trades ex-bonus today.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 13,351.2 Cr to Rs 16,180.2 Cr year on year and PAT rose from Rs 1,140.6 Cr to Rs 1,585.6 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Tech Mahindra shares gain, but appear to plunge 50% as stock trades ex-bonus today.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -10660,6 +11219,18 @@
         "pre_shock": 0.4863
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "2 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Total debt of Rs 39,916.0 Cr is high relative to the company's net worth.",
+        "Revenue grew from Rs 14,814.0 Cr to Rs 20,337.0 Cr year on year and PAT rose from Rs 1,091.0 Cr to Rs 2,393.0 Cr.",
+        "This view weakens if a newer verified filing contradicts: \"Revenue grew from Rs 14,814.0 Cr to Rs 20,337.0 Cr year on year and PAT rose from Rs 1,091.0 Cr to Rs 2,393.0 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"Total debt of Rs 39,916.0 Cr is high relative to the company's net worth.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -10860,6 +11431,19 @@
         "pre_shock": 0.4758
       },
       "insufficient_evidence": false,
+      "risk_level": 3,
+      "risk_label": "Moderate risk",
+      "risk_factors": [
+        "it tends to move 1.3x as much as the market",
+        "3 rumours or suspicious posts about it were screened out"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "ULTRACEMCO Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 21,275.5 Cr; EBITDA: Rs 4,586.3 Cr.",
+        "UltraTech Cement: Volume Expansion To Continue.",
+        "This view weakens if a newer verified filing contradicts: \"ULTRACEMCO Q1 FY26 results (period ending 2025-06-30): Revenue: Rs 21,275.5 Cr; EBITDA: Rs 4,586.3 Cr.\"",
+        "It moves towards neutral if more verified evidence like this appears: \"UltraTech Cement: Volume Expansion To Continue.\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -11085,6 +11669,19 @@
         "pre_shock": 0.4855
       },
       "insufficient_evidence": false,
+      "risk_level": 4,
+      "risk_label": "High risk",
+      "risk_factors": [
+        "price swings are among the largest 20% of covered stocks (33% a year)",
+        "it trades 69% below its 52-week high"
+      ],
+      "why_not": [
+        "The desk does not lean either way: the evidence is too balanced or too thin to beat the base rate.",
+        "Total debt of Rs 31,113.0 Cr is high relative to the company's net worth.",
+        "TCS, Vedanta Dividend: Record Date, Payout And Eligibility Details.",
+        "Two or more new verified facts pointing the same way would move this off neutral.",
+        "A verified filing or exchange disclosure (not social media) is needed to change the lean."
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     },
     {
@@ -11298,6 +11895,16 @@
         "pre_shock": 0.4949
       },
       "insufficient_evidence": false,
+      "risk_level": 2,
+      "risk_label": "Moderate-low risk",
+      "risk_factors": [
+        "price swings are above average (29% a year)"
+      ],
+      "why_not": [
+        "WIPRO 20-day return versus equal-weight index -0.1 percentage points",
+        "This view weakens if a newer verified filing contradicts: \"Cash flow from operations (Rs 5,304.8 Cr) was above PAT (Rs 3,200.6 Cr) in the latest quarter, a sign that reported…\"",
+        "It moves towards neutral if more verified evidence like this appears: \"WIPRO 20-day return versus equal-weight index -0.1 percentage points\""
+      ],
       "disclaimer": "Educational research, not investment advice. Paper trading only."
     }
   ]

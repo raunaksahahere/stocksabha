@@ -162,6 +162,10 @@ function normForecast(f: Json): ForecastRecord {
     quality_score: num(f.quality_score) ?? null,
     components: isObj(f.components) ? (f.components as Record<string, number>) : {},
     insufficient_evidence: f.insufficient_evidence === true,
+    risk_level: num(f.risk_level) ?? null,
+    risk_label: str(f.risk_label),
+    risk_factors: arr<string>(f.risk_factors),
+    why_not: arr<string>(f.why_not),
     disclaimer: str(f.disclaimer),
     sector: typeof f.sector === "string" ? f.sector : undefined,
   };

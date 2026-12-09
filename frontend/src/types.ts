@@ -119,6 +119,10 @@ export interface ForecastRecord {
   quality_score?: number | null;
   components: Record<string, number>;
   insufficient_evidence: boolean;
+  risk_level?: number | null;
+  risk_label?: string;
+  risk_factors?: string[];
+  why_not?: string[];
   disclaimer: string;
   // optional extras the API may attach
   sector?: string;

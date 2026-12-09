@@ -13,6 +13,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Optional
 
+from app.agents.risk_meter import assess
 from app.core.config import Config, load_config
 from app.core.schemas import (
     BaseForecast,
@@ -234,6 +235,7 @@ class Desk:
         self.state.timings["agents"] = time.time() - t0
         self.state.shocks = self._shocks()
         self._apply_shocks()
+        assess(self.state.records, self.state.base)
         self._sync_sessions()
         self.state.portfolio = None
         self._portfolio()
@@ -293,6 +295,7 @@ class Desk:
                 self.state.records[c] = self._record(c, use_llm)
         self.state.shocks = self._shocks()
         self._apply_shocks()
+        assess(self.state.records, self.state.base)
         self._sync_sessions()
         self._portfolio()
         after = {c: r.probability for c, r in self.state.records.items()}

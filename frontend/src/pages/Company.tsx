@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { getCompany } from "../api";
 import { useApp, useResource } from "../context";
-import { ActionChip, DotGrid, Empty, ErrorState, Loading, StatusChip, Term, useT } from "../components/bits";
+import { ActionChip, DotGrid, Empty, ErrorState, Loading, RiskMeter, StatusChip, Term, useT } from "../components/bits";
 import { CitationChips, ClaimRow } from "../components/Citations";
 import { ExplainPanel } from "../components/ExplainPanel";
 import { fmtDate, fmt2, leanLabel, of100 } from "../format";
@@ -172,6 +172,18 @@ export default function Company() {
             </p>
           </section>
 
+          {(f.why_not?.length ?? 0) > 0 && (
+            <section className="card why-not">
+              <h2>Why not? The case against this view</h2>
+              <p className="small muted">The strongest verified points pointing the other way. Read these before trusting the lean.</p>
+              <ul className="flip-list">
+                {f.why_not!.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className="card">
             <h2>The debate</h2>
             <p className="small muted">
@@ -235,6 +247,16 @@ export default function Company() {
         </div>
 
         <aside className="co-side">
+          {f.risk_level != null && (
+            <section className="card">
+              <h2>
+                <Term tip="A 1–5 scale built from price swings, market sensitivity, distance from the 52-week high, accounting quality, upcoming results and rumour activity.">
+                  Risk meter
+                </Term>
+              </h2>
+              <RiskMeter level={f.risk_level} label={f.risk_label || ""} factors={f.risk_factors ?? []} />
+            </section>
+          )}
           <section className="card">
             <h2>What would change my mind</h2>
             {f.what_would_change_my_mind.length ? (

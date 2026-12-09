@@ -118,3 +118,28 @@ export function useT() {
   const { lang } = useApp();
   return <T,>(en: T, hi: T) => (lang === "hi" ? hi : en);
 }
+
+/** 1–5 beginner risk meter. Relative to the stocks the desk covers; every point has a stated reason. */
+export function RiskMeter({ level, label, factors }: { level: number; label: string; factors: string[] }) {
+  const id = useId();
+  return (
+    <div className="risk-meter">
+      <div className="risk-row">
+        <div className="risk-bars" role="meter" aria-valuemin={1} aria-valuemax={5} aria-valuenow={level} aria-valuetext={`${level} of 5: ${label}`} aria-labelledby={id}>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <span key={i} className={`risk-bar ${i <= level ? `on lvl-${level}` : ""}`} aria-hidden="true" />
+          ))}
+        </div>
+        <span id={id} className="risk-label">
+          {level}/5 · {label}
+        </span>
+      </div>
+      <ul className="risk-factors small">
+        {factors.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+      <p className="muted small">Compared with the other large caps the desk covers. Not a measure of safety.</p>
+    </div>
+  );
+}
