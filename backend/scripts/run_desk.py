@@ -16,8 +16,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.core.schemas import DISCLAIMER, FeedItem  # noqa: E402
-from app.pipeline import Desk  # noqa: E402
+from app.core.schemas import DISCLAIMER, FeedItem
+from app.pipeline import Desk
 
 
 def dump(path: Path, obj) -> None:

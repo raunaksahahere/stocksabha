@@ -24,6 +24,7 @@ from app.core.schemas import (
     ItemVerdict,
     Portfolio,
     RerunResult,
+    SabhaSession,
     ShockEvent,
 )
 from app.ingest.corpus import Corpus, load_corpus
@@ -62,7 +63,7 @@ class DeskState:
     base: dict[str, BaseForecast] = field(default_factory=dict)
     forensic: dict[str, ForensicReport] = field(default_factory=dict)
     records: dict[str, ForecastRecord] = field(default_factory=dict)
-    sessions: dict[str, "SabhaSession"] = field(default_factory=dict)
+    sessions: dict[str, SabhaSession] = field(default_factory=dict)
     shocks: list[ShockEvent] = field(default_factory=list)
     portfolio: Optional[Portfolio] = None
     backtest: object = None

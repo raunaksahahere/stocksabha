@@ -19,12 +19,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ["DESK_USE_PRIORS"] = "0"  # never let an existing priors file leak into its own fit
 
-from dataclasses import replace  # noqa: E402
+from dataclasses import replace
 
-from app.core.config import load_config  # noqa: E402
-from app.forecast import backtest as bt_mod  # noqa: E402
-from app.forecast import features, priors  # noqa: E402
-from app.ingest.corpus import load_corpus  # noqa: E402
+from app.core.config import load_config
+from app.forecast import backtest as bt_mod
+from app.forecast import features, priors
+from app.ingest.corpus import load_corpus
 
 
 def backtest_window(corpus, cfg, start: str, weights):
@@ -66,13 +66,13 @@ def main() -> None:
                 continue
             t0 = list(P.px.index).index(t0s)
             upto = t0 - cfg.forecast.horizon_days - bt_mod.PURGE_EXTRA
-            b_hat, b, c, ntr = bt_mod.fit_calibration(P, upto)
+            _b_hat, b, c, _ntr = bt_mod.fit_calibration(P, upto)
             te = bt_mod.long_rows(P, [t0])
             for lam in (0.3, 0.5):
                 te = te.assign(**{f"p{lam}": bt_mod._predict(te["S"], b, c, lam, cfg)})
             rows.append(te.assign(b=b))
         R = pd.concat(rows)
-        res[name] = {"n": int(len(R)), "origins": int(R["i"].nunique()),
+        res[name] = {"n": len(R), "origins": int(R["i"].nunique()),
                      "brier_lam0.5": bt_mod.brier(R["p0.5"], R["y"]), "brier_lam0.3": bt_mod.brier(R["p0.3"], R["y"]),
                      "brier_constant": bt_mod.brier(R["b"], R["y"]), "brier_coin": 0.25,
                      "ic_mean": float(R.groupby("i").apply(lambda g: g["S"].rank().corr(g["fwd"].rank())).mean())}

@@ -17,7 +17,8 @@ def test_seal_is_chained_idempotent_and_tamper_evident(tmp_path):
     assert seal(_recs(), {}, "2026-01-02", "r2", p) == 0  # same as_of never sealed twice
     assert verify(p) == (True, 2)
     rows = p.read_text().splitlines()
-    r = json.loads(rows[0]); r["probability"] = 0.99
+    r = json.loads(rows[0])
+    r["probability"] = 0.99
     p.write_text(json.dumps(r) + "\n" + rows[1] + "\n")
     assert verify(p)[0] is False
 

@@ -6,8 +6,9 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Iterable
 from datetime import date, timedelta
-from typing import TYPE_CHECKING, Iterable
+from typing import TYPE_CHECKING
 
 from app.core.config import Config
 
@@ -129,7 +130,7 @@ _ABS = r"\b(?P<m>%s)\b(?P<mid>[^\d]{0,25}?)(?:rs\.?|inr|₹)\s*(?P<n>\d[\d,]*(?:
 _ORDER = re.compile(r"\b(orders?|contracts?)\b[^\d]{0,30}?(?:rs\.?|inr|₹)\s*(?P<n>\d[\d,]*(?:\.\d+)?)\s*(?:cr\b|crore)", re.I)
 
 
-def _company_results(company: str | None, corpus: "Corpus | None") -> list[dict]:
+def _company_results(company: str | None, corpus: Corpus | None) -> list[dict]:
     if not company or corpus is None or getattr(corpus, "raw", None) is None:
         return []
     df = corpus.raw.results
@@ -158,7 +159,7 @@ def _growth(rows: list[dict], key: str, lag: int) -> float | None:
     return (cur / prev - 1.0) * 100.0
 
 
-def numeric_check(text: str, company: str | None, corpus: "Corpus | None") -> tuple[bool, list[str]]:
+def numeric_check(text: str, company: str | None, corpus: Corpus | None) -> tuple[bool, list[str]]:
     """(numfail, notes). Fails when a numeric claim contradicts the results table by >10 pp / >10%."""
     rows = _company_results(company, corpus)
     if not rows:
@@ -200,7 +201,7 @@ DOC_TYPE_SOURCE = {"filing": "exchange_filing", "result": "exchange_filing", "tr
 PASSAGE_WINDOW_DAYS = 30
 
 
-def corroborate_passages(text: str, company: str | None, when: date | None, corpus: "Corpus | None",
+def corroborate_passages(text: str, company: str | None, when: date | None, corpus: Corpus | None,
                          cfg: Config) -> tuple[list[str], float]:
     """Tier>=corroborating passages (filing/result/transcript, macro for market-wide) in +-30d sharing the
     claim's primary event keywords. Returns (passage ids, best corroborating tier)."""

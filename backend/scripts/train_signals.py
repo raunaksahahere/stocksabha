@@ -120,9 +120,9 @@ def walk_forward(Z, y, fwd, idx, feats, test_start, min_train=24):
 def ic_table(R: pd.DataFrame, feats):
     tab = {}
     for f in feats + ["p_lr", "p_gb"]:
-        ics = R.groupby("date").apply(lambda g: g[f].rank().corr(g["fwd"].rank()) if g[f].std() > 0 else np.nan).dropna()
+        ics = R.groupby("date").apply(lambda g, f=f: g[f].rank().corr(g["fwd"].rank()) if g[f].std() > 0 else np.nan).dropna()
         tab[f] = {"ic_mean": float(ics.mean()), "ic_t": float(ics.mean() / (ics.std() / np.sqrt(len(ics)))) if len(ics) > 2 else 0.0,
-                  "n_origins": int(len(ics))}
+                  "n_origins": len(ics)}
     return tab
 
 
@@ -139,7 +139,7 @@ def main() -> None:
     base_feats = ["mom12_1", "mom3", "rev1w", "vol60", "d52", "beta", "volume_surprise", "sector_rel20", "sector_mom3"]
     res = {}
     R = walk_forward(Z, y, fwd, px.index, base_feats, a.test_start)
-    res["price_features"] = {"n": int(len(R)), "origins": int(R["date"].nunique()), "brier_constant": brier(R["b"], R["y"]),
+    res["price_features"] = {"n": len(R), "origins": int(R["date"].nunique()), "brier_constant": brier(R["b"], R["y"]),
                              "brier_logistic": brier(R["p_lr"], R["y"]), "brier_boosted": brier(R["p_gb"], R["y"]),
                              "ic": ic_table(R, base_feats), "test_start": a.test_start}
     if "deliv_surprise" in Z:
@@ -148,7 +148,7 @@ def main() -> None:
         ts = str((first + pd.Timedelta(days=200)).date())
         Rd = walk_forward(Z, y, fwd, px.index, feats, ts, min_train=6)
         if not Rd.empty:
-            res["with_delivery"] = {"n": int(len(Rd)), "origins": int(Rd["date"].nunique()), "brier_constant": brier(Rd["b"], Rd["y"]),
+            res["with_delivery"] = {"n": len(Rd), "origins": int(Rd["date"].nunique()), "brier_constant": brier(Rd["b"], Rd["y"]),
                                     "brier_logistic": brier(Rd["p_lr"], Rd["y"]), "brier_boosted": brier(Rd["p_gb"], Rd["y"]),
                                     "ic": ic_table(Rd, feats), "test_start": ts}
     earned = {k: v for k, v in res["price_features"]["ic"].items() if k in base_feats and abs(v["ic_t"]) >= 2}

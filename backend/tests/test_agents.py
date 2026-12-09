@@ -7,11 +7,10 @@ import re
 import httpx
 import pytest
 
-from app.agents import analysts, debate as debate_mod, explainer, extractor, forecaster
-from app.agents.citations import verify_claim
+from app.agents import analysts, explainer, extractor, forecaster
+from app.agents import debate as debate_mod
 from app.core.config import Config, LLMCfg
-from app.core.schemas import (BaseForecast, Evidence, FeedItem, Finding, ForecastRecord, ForensicReport, ItemVerdict,
-                              LLMAnswer)
+from app.core.schemas import BaseForecast, Evidence, FeedItem, Finding, ForecastRecord, ForensicReport, ItemVerdict, LLMAnswer
 from app.ingest.corpus import load_corpus
 from app.llm.client import LLMClient
 

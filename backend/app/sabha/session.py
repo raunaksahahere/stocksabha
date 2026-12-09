@@ -23,7 +23,8 @@ from __future__ import annotations
 
 import re
 import uuid
-from typing import Callable, Iterator, Optional
+from collections.abc import Callable, Iterator
+from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -273,7 +274,7 @@ class Sabha:
         for v in self._votes():
             s.votes.append(v)
             yield {"event": "vote", "vote": v}
-        s.tally, s.resolution_stance, s.resolution_magnitude, rel = self.tally(s.votes)
+        s.tally, s.resolution_stance, s.resolution_magnitude, _rel = self.tally(s.votes)
         f = sum(1 for v in s.votes if v.stance == "lean_outperform")
         a = sum(1 for v in s.votes if v.stance == "lean_underperform")
         nt = sum(1 for v in s.votes if v.stance == "neutral")

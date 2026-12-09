@@ -85,8 +85,7 @@ def build(out: Path, seed: int) -> None:
         docs.append(dict(doc_type="filing", company=c, date=pub, title=f"{c} annual report extract", source="exchange_filing",
                          text=(f"{c} reported revenue of {cr(last.revenue)} and profit after tax of {cr(last.pat)} for the latest quarter. "
                                f"Cash flow from operations was {cr(last.cfo)}. "
-                               + ("Promoter shares pledged stand at %.1f%% of promoter holding. Auditors have drawn attention to an Emphasis of Matter regarding trade receivables recoverability. "
-                                  % last.promoter_pledge_pct if flagged else "Promoter pledge is negligible. The auditor's report is unmodified. ")
+                               + (f"Promoter shares pledged stand at {last.promoter_pledge_pct:.1f}% of promoter holding. Auditors have drawn attention to an Emphasis of Matter regarding trade receivables recoverability. " if flagged else "Promoter pledge is negligible. The auditor's report is unmodified. ")
                                + "The company completed an upgrade of its core banking system and enterprise IT systems during the year.")))
         hedge = ("We remain cautiously optimistic, subject to market conditions, and cannot commit to specific guidance. Receivable collections took longer than we would like."
                  if flagged else "We are confident of delivering double-digit growth and our order book remains healthy. Collections were in line with plan.")
@@ -139,8 +138,9 @@ def build(out: Path, seed: int) -> None:
     with open(out / "feed.jsonl", "w") as f:
         for d in feed:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
-    json.dump(dict(synthetic=True, as_of=T.date().isoformat(), red_flag_companies=sorted(red_flag), items=labels),
-              open(out / "labels.json", "w"), indent=2)
+    with open(out / "labels.json", "w") as fh:
+        json.dump(dict(synthetic=True, as_of=T.date().isoformat(), red_flag_companies=sorted(red_flag), items=labels),
+                  fh, indent=2)
     (out / "README.txt").write_text("SYNTHETIC development fixture. Not real market data. See scripts/make_fixture.py.\n")
     print(f"wrote fixture to {out}: {len(cos)} companies, {len(dates)} days, {len(docs)} docs, {len(feed)} feed items; T={T.date()}")
 

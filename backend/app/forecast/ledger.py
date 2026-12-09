@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +28,7 @@ def _h(row: dict) -> str:
 
 def read(path: Path) -> list[dict]:
     p = Path(path)
-    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    return [json.loads(line) for line in p.read_text().splitlines() if line.strip()] if p.exists() else []
 
 
 def verify(path: Path) -> tuple[bool, int]:
@@ -55,7 +55,7 @@ def seal(records: dict, base: dict, as_of: str, run_id: str, path: Path, horizon
     have = {(r["company"], r["as_of"]) for r in rows}
     prev = rows[-1]["hash"] if rows else GENESIS
     resolves = str((pd.Timestamp(as_of) + pd.offsets.BDay(horizon)).date())
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now = datetime.now(UTC).isoformat(timespec="seconds")
     added = 0
     with open(path, "a") as f:
         for c in sorted(records):

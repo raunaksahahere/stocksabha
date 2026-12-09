@@ -1,0 +1,28 @@
+[project]
+name = "stocksabha-backend"
+version = "1.0.0"
+description = "StockSabha: a multi-agent AI research assembly for Indian retail investors (education, paper trading only)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["cache", "data"]
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, isort, bugbear, pyupgrade, simplify, bandit (security), ruff-specific
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "S", "RUF", "C4", "PLE"]
+ignore = [
+  "E501",    # long lines: formatter-managed, tables of constants read better unwrapped
+  "S101",    # assert is used in tests and for invariants
+  "S311",    # random is used for simulation seeds, not cryptography
+  "RUF001", "RUF002", "RUF003",  # Devanagari / typographic characters are intentional (Hindi output)
+  "SIM108",  # ternaries are not always clearer
+  "C408", "RUF005", "B905",  # dict(...) calls, list concatenation and non-strict zip are deliberate style
+  "UP007", "UP045",  # pydantic models keep Optional[...] for readability
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B011"]
+"scripts/**" = ["S603", "S607", "S310"]
+

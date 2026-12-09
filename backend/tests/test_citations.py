@@ -5,8 +5,17 @@ import re
 
 import pytest
 
-from app.agents.citations import (audit, check_claim, extract_numbers, fragment, make_citation, map_llm_answer,
-                                  render_insufficient, verify_claim, verify_claim_detailed)
+from app.agents.citations import (
+    audit,
+    check_claim,
+    extract_numbers,
+    fragment,
+    make_citation,
+    map_llm_answer,
+    render_insufficient,
+    verify_claim,
+    verify_claim_detailed,
+)
 from app.core.config import Config
 from app.core.schemas import LLMAnswer, LLMClaim
 from app.ingest.corpus import load_corpus
@@ -67,7 +76,7 @@ def test_cross_company_detected(corpus):
     c, reasons = verify_claim_detailed("Company A1 reported revenue of Rs 2,723.9 Cr", [p.passage_id], corpus,
                                        corpus.as_of, "Company A2")
     assert c.status == "insufficient_evidence" and "cross_company" in reasons
-    c2, r2 = verify_claim_detailed("Company A2 reported revenue of Rs 2,723.9 Cr", [p.passage_id], corpus,
+    _c2, r2 = verify_claim_detailed("Company A2 reported revenue of Rs 2,723.9 Cr", [p.passage_id], corpus,
                                    corpus.as_of, None)
     assert "entity_mismatch" in r2
 
@@ -84,7 +93,7 @@ def test_dead_link_and_alias_mapping(corpus):
                             LLMClaim(claim="Company A1 reported revenue of Rs 2,723.9 Cr", passage_ids=["P7"])])
     claims = map_llm_answer(ans, {"P1": p.passage_id}, corpus, corpus.as_of, "Company A1")
     assert len(claims) == 1 and claims[0].status == "supported"  # unknown alias P7 dropped
-    c, reasons = verify_claim_detailed("anything at all here", ["D-nope#p-0001"], corpus, corpus.as_of)
+    _c, reasons = verify_claim_detailed("anything at all here", ["D-nope#p-0001"], corpus, corpus.as_of)
     assert "dead_link" in reasons
 
 

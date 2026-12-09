@@ -20,12 +20,14 @@ import re
 import threading
 import time
 from pathlib import Path
-from typing import Any, Literal, Optional, Type
+from typing import Any, Literal, Optional
 
 import httpx
 from pydantic import BaseModel, ValidationError
 
 from app.core.config import BACKEND_DIR, Config, LLMCfg
+
+logger = logging.getLogger(__name__)
 
 log = logging.getLogger(__name__)
 
@@ -96,8 +98,8 @@ class LLMClient:
         try:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
             (self.cache_dir / f"{key}.json").write_text(json.dumps({"purpose": purpose, "model": model, "content": content}))
-        except Exception:  # read-only disk (e.g. Render) is fine
-            pass
+        except OSError:  # read-only disk (e.g. Render) is fine: the cache is an optimisation
+            logger.debug("LLM cache write skipped", exc_info=True)
 
     # ------------------------------------------------------------------ call
     def _fail(self, err: str) -> None:
@@ -135,7 +137,7 @@ class LLMClient:
             self._fail(f"{type(e).__name__}: {e}")
             return None
 
-    def chat_json(self, system: str, user: str, schema: Type[BaseModel], purpose: str,
+    def chat_json(self, system: str, user: str, schema: type[BaseModel], purpose: str,
                   model: str | None = None) -> Optional[BaseModel]:
         try:
             return self._chat_json(system, user, schema, purpose, model)

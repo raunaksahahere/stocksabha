@@ -61,7 +61,7 @@ class _Prep:
     cg: set = field(default_factory=set)
 
 
-def _companies(item: FeedItem, text: str, corpus: "Corpus | None") -> list[str]:
+def _companies(item: FeedItem, text: str, corpus: Corpus | None) -> list[str]:
     allowed: set[str] | None = None
     try:
         allowed = set(corpus.companies()) if corpus is not None else None
@@ -75,7 +75,7 @@ def _companies(item: FeedItem, text: str, corpus: "Corpus | None") -> list[str]:
     return out
 
 
-def _prepare(item: FeedItem, corpus: "Corpus | None", cfg: Config) -> _Prep:
+def _prepare(item: FeedItem, corpus: Corpus | None, cfg: Config) -> _Prep:
     text, hits = scanner.sanitise(raw_text(item))
     visible = text.replace(scanner.REDACTED, " ")
     hype, terms = scoring.hype_score(visible)
@@ -128,7 +128,7 @@ def _days_apart(a: date | None, b: date | None) -> int:
     return abs((a - b).days) if a and b else 0
 
 
-def screen_items(items: list[FeedItem], corpus: "Corpus | None", cfg: Config, ledger: "Ledger | None" = None,
+def screen_items(items: list[FeedItem], corpus: Corpus | None, cfg: Config, ledger: Ledger | None = None,
                  run_id: str = "") -> list[ItemVerdict]:
     """Classify every item; quarantined items get weight 0. Optionally append each verdict to `ledger`."""
     preps = [_prepare(it, corpus, cfg) for it in items]

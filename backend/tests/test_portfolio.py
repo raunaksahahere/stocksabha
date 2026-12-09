@@ -87,7 +87,7 @@ def test_fixture_portfolio_passes_all_limits(corpus, cfg):
 def test_single_name_cap_binds():
     c = _synthetic(["A", "B", "C", "D", "A", "B", "C", "D", "A"])  # 9 names -> neutral ~10%
     cfg = load_config()
-    probs = {n: 0.5 for n in c.companies()}
+    probs = dict.fromkeys(c.companies(), 0.5)
     probs["Company Z1"] = 0.65
     p = build_portfolio(probs, c, cfg)
     assert max(x.weight for x in p.positions) <= cfg.portfolio.max_weight + TOL
@@ -98,7 +98,7 @@ def test_sector_cap_binds_and_residual_is_redistributed():
     sectors = ["Big"] * 20 + ["S1"] * 4 + ["S2"] * 3 + ["S3"] * 3  # "Big" benchmark weight ~67%
     c = _synthetic(sectors, seed=3)
     cfg = load_config()
-    p = build_portfolio({n: 0.5 for n in c.companies()}, c, cfg)
+    p = build_portfolio(dict.fromkeys(c.companies(), 0.5), c, cfg)
     ss = _sector_sums(p)
     assert ss["Big"] <= cfg.portfolio.max_sector + TOL
     assert all(v <= cfg.portfolio.max_sector + TOL for v in ss.values())
@@ -243,7 +243,7 @@ def test_shock_update_is_bounded(corpus, cfg, shock):
 
 
 def test_rate_hike_hits_financials_more_than_it(corpus, cfg):
-    probs = {c: 0.5 for c in corpus.companies()}
+    probs = dict.fromkeys(corpus.companies(), 0.5)
     new, _ = apply_shock(probs, SHOCKS[0], corpus, cfg)
     sec = dict(zip(corpus.raw.companies["company"], corpus.raw.companies["sector"]))
     fin = np.mean([new[c] - 0.5 for c in probs if sec[c] == "Financials"])

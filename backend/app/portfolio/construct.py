@@ -143,7 +143,7 @@ def _pct(x: float) -> str:
 def _rationale(c, p, w, neutral, vol, med_vol, capped_single, capped_sector, tilt_capped, sector, cfg) -> str:
     active = w - neutral
     if w <= 0:
-        return f"Not held: weight fell below the 0.5% minimum position size."
+        return "Not held: weight fell below the 0.5% minimum position size."
     if abs(active) < 0.0005:
         stance = "held close to its benchmark weight"
     elif active > 0:

@@ -32,7 +32,7 @@ def tokenize(text: str) -> list[str]:
 
 
 def doc_id_for(text: str, company: str | None, date: str, doc_type: str) -> str:
-    return "D-" + hashlib.sha1(f"{doc_type}|{company}|{date}|{text}".encode()).hexdigest()[:10]
+    return "D-" + hashlib.sha1(f"{doc_type}|{company}|{date}|{text}".encode(), usedforsecurity=False).hexdigest()[:10]
 
 
 def chunk(doc: Document) -> list[Passage]:
@@ -129,7 +129,7 @@ class Corpus:
         q = tokenize(query)
         scores = self._bm25.get_scores(q) if q else [0.0] * len(self._order)
         out = []
-        for pid, s in sorted(zip(self._order, scores), key=lambda t: -t[1]):
+        for pid, _s in sorted(zip(self._order, scores), key=lambda t: -t[1]):
             p = self.passages[pid]
             if p.date > self.as_of:
                 continue

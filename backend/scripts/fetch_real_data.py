@@ -26,14 +26,14 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
+from defusedxml import ElementTree as ET  # untrusted RSS: no entity expansion / external entities
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.fetch_market_data import UNIVERSE  # noqa: E402
+from scripts.fetch_market_data import UNIVERSE
 
 UA = {"User-Agent": "Mozilla/5.0 (StockSabha research script)"}
 MACRO_TICKERS = {"^NSEI": "Nifty 50", "^INDIAVIX": "India VIX", "USDINR=X": "USD/INR", "BZ=F": "Brent crude (USD/bbl)"}
@@ -68,6 +68,10 @@ SEARCH_NAME = {
 }
 
 
+def log(msg: str) -> None:
+    print(msg, file=sys.stderr)
+
+
 def tier_for(outlet: str) -> str:
     o = (outlet or "").lower()
     for t, keys in OUTLET_TIERS.items():
@@ -78,7 +82,7 @@ def tier_for(outlet: str) -> str:
 
 def _get(url: str, timeout: int = 25) -> bytes:
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (fixed public hosts)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 
@@ -97,8 +101,8 @@ def gnews(query: str, days: int) -> list[dict]:
         if outlet and title.endswith(" - " + outlet):
             title = title[: -len(outlet) - 3]
         try:
-            ts = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").astimezone(timezone.utc)
-        except Exception:
+            ts = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").astimezone(UTC)
+        except (TypeError, ValueError):  # undated item: cannot be placed before as_of, so skip it
             continue
         out.append({"headline": title.strip(), "source": outlet, "ts": ts.date().isoformat(), "link": it.findtext("link") or ""})
     return out
@@ -204,8 +208,8 @@ def company_events(tk, t: str, name: str, as_of: str) -> list[dict]:
                 bits.append(f"the analyst consensus for quarterly revenue is Rs {cal['Revenue Average'] / 1e7:,.0f} Cr")
             docs.append(dict(doc_type="filing", company=t, date=as_of, title=f"{t}: results calendar",
                              source="Yahoo Finance earnings calendar", text="; ".join(bits) + "."))
-    except Exception:
-        pass
+    except Exception as e:  # yfinance calendar is best-effort
+        log(f"  {t}: no results calendar ({type(e).__name__})")
     try:
         dv = tk.dividends
         if dv is not None and len(dv):
@@ -216,8 +220,8 @@ def company_events(tk, t: str, name: str, as_of: str) -> list[dict]:
                                  source="Yahoo Finance corporate actions",
                                  text=f"{name} paid dividends totalling Rs {last.sum():,.2f} per share over the last 12 months "
                                       f"({len(last)} payment(s), latest on {last.index.max().date()})."))
-    except Exception:
-        pass
+    except Exception as e:
+        log(f"  {t}: no dividend history ({type(e).__name__})")
     try:
         rec = tk.recommendations
         if rec is not None and len(rec):
@@ -228,13 +232,13 @@ def company_events(tk, t: str, name: str, as_of: str) -> list[dict]:
                                  source="Yahoo Finance analyst ratings (aggregated)",
                                  text=f"Of {pos + neu + neg} sell-side analysts covering {name}, {pos} have positive ratings, "
                                       f"{neu} neutral and {neg} negative (current month)."))
-    except Exception:
-        pass
+    except Exception as e:
+        log(f"  {t}: no analyst ratings ({type(e).__name__})")
     return docs
 
 
 def _did(*parts: str) -> str:
-    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:8]
+    return hashlib.sha1("|".join(parts).encode(), usedforsecurity=False).hexdigest()[:8]
 
 
 def main() -> None:
@@ -321,7 +325,7 @@ def main() -> None:
             desc = re.sub(r"\s+", " ", desc).strip()
             try:
                 d = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").date().isoformat()
-            except Exception:
+            except (TypeError, ValueError):
                 continue
             if d > str(as_of):
                 continue
@@ -367,7 +371,7 @@ def main() -> None:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
     src = {
-        "dataset": "market", "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "as_of": str(as_of),
+        "dataset": "market", "generated_at": datetime.now(UTC).isoformat(timespec="seconds"), "as_of": str(as_of),
         "price_start": a.start, "n_companies": len(cos), "n_price_rows": len(prices), "n_result_rows": len(res),
         "n_documents": len(docs), "n_feed_items": len(feed),
         "sources": {

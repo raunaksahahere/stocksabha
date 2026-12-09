@@ -66,7 +66,7 @@ def infer_clusters(corpus, names: list[str] | None = None, as_of: str | None = N
     R = returns(close[names]).iloc[-window:].fillna(0.0).to_numpy(float)
     n = len(names)
     if n < 6 or R.shape[0] < 20:
-        return {c: "Inferred cluster 1" for c in names}
+        return dict.fromkeys(names, "Inferred cluster 1")
     resid = R - R.mean(axis=1, keepdims=True)  # remove equal-weight market factor
     sd = resid.std(0)
     sd[sd < 1e-12] = 1.0

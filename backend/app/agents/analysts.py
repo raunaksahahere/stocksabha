@@ -42,7 +42,7 @@ def _row_fragment(p, focus: str) -> Optional[str]:
 
 def fundamentals(company: str, forensic: ForensicReport, corpus, as_of: Optional[str] = None) -> list[Claim]:
     out: list[Claim] = []
-    for i, f in enumerate(forensic.findings):
+    for _i, f in enumerate(forensic.findings):
         if f.company != company or not f.passage_ids:
             continue
         pol = _POL.get(f.direction, "neu")

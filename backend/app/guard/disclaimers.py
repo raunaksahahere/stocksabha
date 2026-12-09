@@ -22,4 +22,4 @@ FIRST_VISIT = (
     "and unverified or manipulative news is quarantined rather than used. " + RISK_DISCLOSURE
 )
 
-__all__ = ["DISCLAIMER", "FOOTER", "RISK_DISCLOSURE", "FIRST_VISIT"]
+__all__ = ["DISCLAIMER", "FIRST_VISIT", "FOOTER", "RISK_DISCLOSURE"]

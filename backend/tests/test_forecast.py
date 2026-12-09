@@ -1,6 +1,7 @@
 """Forecast track: probability bounds, no lookahead, Brier, tilt caps, price passages, backtest."""
 from __future__ import annotations
 
+import itertools
 import math
 import re
 import time
@@ -165,7 +166,7 @@ def test_backtest_report_and_runtime(corpus, cfg):
     # origins are non-overlapping
     P = build_panels(corpus, cfg)
     pos = [list(P.px.index).index(o) for o in r.origins]
-    assert all(b - a >= cfg.forecast.horizon_days for a, b in zip(pos, pos[1:]))
+    assert all(b - a >= cfg.forecast.horizon_days for a, b in itertools.pairwise(pos))
 
 
 def test_lam_follows_backtest(corpus, cfg, bases):

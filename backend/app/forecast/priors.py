@@ -87,5 +87,5 @@ def learn(P, step: int = 5, min_hist: int = 260) -> dict:
         per = np.array([v for v in per if np.isfinite(v)])
         ics[k] = {"ic_mean": float(per.mean()) if len(per) else 0.0,
                   "ic_t": float(per.mean() / (per.std(ddof=1) / np.sqrt(len(per)))) if len(per) > 2 and per.std() > 0 else 0.0}
-    return {"weights": weights, "platt_c": max(0.0, c), "n_rows": int(len(Y)), "base_rate": float(Y.mean()),
+    return {"weights": weights, "platt_c": max(0.0, c), "n_rows": len(Y), "base_rate": float(Y.mean()),
             "feature_ic_vs_beat": ics, "horizon_days": P.horizon}

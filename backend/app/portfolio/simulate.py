@@ -25,7 +25,7 @@ def momentum_probs(view, cfg) -> dict[str, float]:
     close, _ = panels(view)
     names = universe(view, close)
     if len(close) < 70 or not names:
-        return {c: 0.5 for c in names}
+        return dict.fromkeys(names, 0.5)
     c = close[names].ffill()
     mom = (c.iloc[-6] / c.iloc[-66] - 1.0).fillna(0.0)
     sd = mom.std(ddof=0)
@@ -55,8 +55,8 @@ def walk_forward(corpus, cfg, prob_fn=None, rf: float | None = None, step: int =
     dates = list(close.index)
     T = len(dates)
     if t0 is None:
-        t0 = 250 if T >= 250 + 3 * step else max(70, T // 3)
-    if T < t0 + step + 1:
+        t0 = 250 if 250 + 3 * step <= T else max(70, T // 3)
+    if t0 + step + 1 > T:
         return {"error": "not enough pre-T history for a walk-forward simulation", "n_days": T}
     R = returns(close).fillna(0.0)  # row k = return from dates[k] to dates[k+1]
     cols = list(close.columns)

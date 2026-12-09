@@ -17,9 +17,11 @@ Any failure => status "insufficient_evidence" and NO citations are attached.
 from __future__ import annotations
 
 import hashlib
+import itertools
 import re
 import unicodedata
-from typing import Iterable, Optional
+from collections.abc import Iterable
+from typing import Optional
 
 from app.core.schemas import Citation, Claim, Passage
 
@@ -34,11 +36,7 @@ _WORD = re.compile(r"[a-z][a-z0-9]*|\d+[a-z]+[a-z0-9]*")
 _SENT = re.compile(r"(?<=[.!?])\s+")
 _SUBSPLIT = re.compile(r"\s\|\s|;\s")
 
-STOP = set("""a an the and or but if of to in on at by for with from as is are was were be been being this that these
-those it its it's their there here we our you your they them he she his her which who whom whose what when where why how
-than then so such not no nor only own same too very can could should would may might must shall will just also about into
-over under again further once per vs via rs cr crore lakh company quarter latest q1 q2 q3 q4 fy has have had do does did
-said says say mr ms""".split())
+STOP = {"a", "an", "the", "and", "or", "but", "if", "of", "to", "in", "on", "at", "by", "for", "with", "from", "as", "is", "are", "was", "were", "be", "been", "being", "this", "that", "these", "those", "it", "its", "it's", "their", "there", "here", "we", "our", "you", "your", "they", "them", "he", "she", "his", "her", "which", "who", "whom", "whose", "what", "when", "where", "why", "how", "than", "then", "so", "such", "not", "no", "nor", "only", "own", "same", "too", "very", "can", "could", "should", "would", "may", "might", "must", "shall", "will", "just", "also", "about", "into", "over", "under", "again", "further", "once", "per", "vs", "via", "rs", "cr", "crore", "lakh", "company", "quarter", "latest", "q1", "q2", "q3", "q4", "fy", "has", "have", "had", "do", "does", "did", "said", "says", "say", "mr", "ms"}
 
 UP = {"rose", "rise", "rising", "increase", "increased", "increasing", "grew", "grow", "growth", "up", "higher",
       "beat", "gain", "gained", "improved", "improve", "expand", "expanded", "surge", "surged", "jump", "jumped"}
@@ -117,10 +115,7 @@ def companies_in(text: str) -> set[str]:
 
 
 def _num_match(x: float, dec: int, pool: Iterable[float]) -> bool:
-    for y in pool:
-        if abs(x - y) < 1e-9 or abs(round(y, dec) - x) < 1e-9:
-            return True
-    return False
+    return any(abs(x - y) < 1e-09 or abs(round(y, dec) - x) < 1e-09 for y in pool)
 
 
 # ───────────────────────────── quote selection ─────────────────────────────
@@ -172,7 +167,7 @@ def best_span(passage_text: str, claim_text: str) -> tuple[int, int]:
         return _trim(text, 0, len(text))
     spans = _sentence_spans(text)
     cands = list(spans)
-    for a, b in zip(spans, spans[1:]):
+    for a, b in itertools.pairwise(spans):
         if b[1] - a[0] <= QUOTE_MAX:
             cands.append((a[0], b[1]))
     ctoks = content_tokens(claim_text)
@@ -276,7 +271,7 @@ def check_claim(claim: Claim, corpus, as_of: str, company: Optional[str] = None)
 
 
 def _claim_id(text: str, pids: list[str]) -> str:
-    return "C-" + hashlib.sha1((text + "|" + "|".join(pids)).encode()).hexdigest()[:10]
+    return "C-" + hashlib.sha1((text + "|" + "|".join(pids)).encode(), usedforsecurity=False).hexdigest()[:10]
 
 
 def verify_claim_detailed(text: str, passage_ids: list[str], corpus, as_of: str, company: Optional[str] = None,

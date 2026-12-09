@@ -42,7 +42,7 @@ def main() -> None:
     for i, d in enumerate(days):
         url = URL.format(d=d.strftime("%d%m%Y"))
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:  # noqa: S310
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
                 raw = r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code != 404:

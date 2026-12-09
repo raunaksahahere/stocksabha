@@ -5,15 +5,15 @@ path as dataset items (no bypass) and re-runs the affected analysis live.
 """
 from __future__ import annotations
 
+import hmac
+import json
 import os
 import threading
 from typing import Literal, Optional
 
-import json
-
 from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.schemas import DISCLAIMER, FeedItem, SourceType
 from app.pipeline import Desk
@@ -36,15 +36,19 @@ def desk() -> Desk:
 
 
 class NewFeedItem(BaseModel):
-    headline: str = ""
-    body: str
+    """A judge-supplied feed item. Every field is bounded; the text itself is screened by the guard."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    headline: str = Field("", max_length=300)
+    body: str = Field(..., min_length=1, max_length=4000)
     source_type: SourceType = "unknown"
-    source: str = ""
-    company: Optional[str] = None
-    ts: Optional[str] = None
-    handle_age_days: Optional[int] = None
-    followers: Optional[int] = None
-    url: Optional[str] = None
+    source: str = Field("", max_length=120)
+    company: Optional[str] = Field(None, max_length=40)
+    ts: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}")
+    handle_age_days: Optional[int] = Field(None, ge=0, le=36500)
+    followers: Optional[int] = Field(None, ge=0, le=10**10)
+    url: Optional[str] = Field(None, max_length=500, pattern=r"^https?://")
 
 
 PRESETS: dict[str, dict] = {
@@ -196,9 +200,16 @@ def portfolio():
     return desk().state.portfolio.model_dump()
 
 
+MAX_JUDGE_ITEMS = 300
+
+
 @router.post("/feed")
 def add_feed_item(body: NewFeedItem):
     d = desk()
+    if body.company and body.company not in set(d.corpus.companies()):
+        raise HTTPException(422, "unknown company code")
+    if sum(1 for i in d.items if i.added_by == "judge") >= MAX_JUDGE_ITEMS:
+        raise HTTPException(429, "judge feed is full; restart the desk to reset it")
     item = FeedItem(item_id="", ts=body.ts or d.corpus.as_of, **body.model_dump(exclude={"ts"}))
     with _lock:
         return d.add_item(item).model_dump()
@@ -231,13 +242,13 @@ def explain(company: str, lang: Literal["en", "hi"] = "en"):
 
 
 class LLMUpdate(BaseModel):
-    base_url: str
+    base_url: str = Field(..., max_length=300, pattern=r"^https?://[^\s]+$")
 
 
 @router.post("/admin/llm")
 def admin_llm(body: LLMUpdate, x_admin_key: str = Header(default="")):
     key = os.getenv("ADMIN_KEY", "")
-    if not key or x_admin_key != key:
+    if not key or not hmac.compare_digest(x_admin_key.encode(), key.encode()):
         raise HTTPException(401, "bad admin key")
     desk().llm.set_base_url(body.base_url)
     return {"ok": True, "llm_status": desk().llm.status()}

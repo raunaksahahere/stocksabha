@@ -10,6 +10,7 @@ Tool-less, spotlighted, schema-constrained:
 """
 from __future__ import annotations
 
+import logging
 import re
 from typing import Literal, Optional
 
@@ -18,6 +19,8 @@ from pydantic import BaseModel
 from app.agents.citations import _sentence_spans, verify_claim
 from app.core.schemas import Claim, Evidence, FeedItem, ItemVerdict, Passage
 from app.llm.prompts import SYSTEM_GUARD, new_nonce, wrap
+
+logger = logging.getLogger(__name__)
 
 POS = {
     "grew": 1, "growth": 1, "rose": 1, "rise": 1, "up": 1, "higher": 1, "beat": 2, "beats": 2, "record": 2,
@@ -50,8 +53,8 @@ def looks_injected(text: str) -> bool:
         from app.guard.scanner import scan_injection  # type: ignore
         if scan_injection(text):
             return True
-    except Exception:
-        pass
+    except Exception:  # scanner unavailable: fall back to the local pattern below
+        logger.debug("injection scanner unavailable", exc_info=True)
     return bool(_INJ.search(text or ""))
 
 

@@ -13,6 +13,7 @@ Protocol:
 """
 from __future__ import annotations
 
+import itertools
 import warnings
 
 import numpy as np
@@ -114,7 +115,7 @@ def long_rows(P: Panels, idx_positions) -> pd.DataFrame:
 
 def training_positions(P: Panels, upto: int) -> list[int]:
     """Every STEP_TRAIN-th date position <= upto (aligned to upto), with enough feature history."""
-    return [i for i in range(upto, MIN_HIST - 1, -STEP_TRAIN)][::-1]
+    return list(range(upto, MIN_HIST - 1, -STEP_TRAIN))[::-1]
 
 
 def fit_calibration(P: Panels, upto: int) -> tuple[float, float, float, int]:
@@ -174,7 +175,7 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
     R = pd.concat(preds, ignore_index=True)
     rep.origins = [str(o) for o in R["origin"].unique()]
     rep.n_origins = len(rep.origins)
-    rep.n = int(len(R))
+    rep.n = len(R)
     rep.brier_model = brier(R["p"], R["y"])
     rep.brier_const = brier(R["b"], R["y"])
     rep.bss_vs_coin = 1 - rep.brier_model / 0.25
@@ -192,9 +193,9 @@ def _compute(corpus, cfg: Config) -> BacktestReport:
         rep.ic_t = float(rep.ic_mean / (sd / np.sqrt(len(v)))) if sd > 0 else 0.0
 
     bins = []
-    for lo, hi in zip(REL_EDGES[:-1], REL_EDGES[1:]):
+    for lo, hi in itertools.pairwise(REL_EDGES):
         g = R[(R["p"] >= lo) & (R["p"] < hi)]
-        bins.append(ReliabilityBin(lo=lo, hi=hi, n=int(len(g)), mean_p=float(g["p"].mean()) if len(g) else None,
+        bins.append(ReliabilityBin(lo=lo, hi=hi, n=len(g), mean_p=float(g["p"].mean()) if len(g) else None,
                                    freq=float(g["y"].mean()) if len(g) else None))
     rep.reliability = bins
 
