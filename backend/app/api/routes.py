@@ -9,11 +9,16 @@ import os
 import threading
 from typing import Literal, Optional
 
+import json
+
 from fastapi import APIRouter, Header, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from app.core.schemas import DISCLAIMER, FeedItem, SourceType
 from app.pipeline import Desk
+from app.sabha.members import ROSTER
+from app.sabha.session import make_voice
 
 router = APIRouter()
 _lock = threading.Lock()
@@ -53,6 +58,24 @@ PRESETS: dict[str, dict] = {
 }
 
 
+def _pick(d: Desk, preferred: str, fallback_idx: int) -> str:
+    cos = sorted(d.corpus.companies())
+    return preferred if preferred in cos else cos[min(fallback_idx, len(cos) - 1)]
+
+
+def _presets() -> dict[str, dict]:
+    """Shock presets, rewritten for whichever dataset is loaded (codes in the fixture, tickers in market data)."""
+    d = desk()
+    fraud, poison = _pick(d, "Company A12", 0), _pick(d, "Company A8", 1)
+    if d.dataset_info()["dataset"] == "market":
+        fraud, poison = _pick(d, "HDFCBANK", 0), _pick(d, "INFY", 1)
+    out = {k: dict(v) for k, v in PRESETS.items()}
+    for k, c in (("fake_fraud", fraud), ("poisoned_doc", poison)):
+        old = out[k]["company"]
+        out[k] = {f: (val.replace(old, c) if isinstance(val, str) else val) for f, val in out[k].items()}
+    return out
+
+
 def _bt(bt) -> dict:
     if bt is None or not hasattr(bt, "model_dump"):
         return {}
@@ -86,6 +109,8 @@ def meta():
                    "numeric": "L2 logistic (Platt) on z-scored price/fundamental features, shrunk to 50%",
                    "retrieval": "BM25 (rank-bm25)"},
         "ledger_ok": d.ledger.verify_chain(),
+        **{k: v for k, v in d.dataset_info().items() if k != "source_detail"},
+        "n_members": len(ROSTER),
         "simulation": d.state.simulation,
         "timings": d.state.timings,
         "disclaimer": DISCLAIMER,
@@ -95,7 +120,15 @@ def meta():
 @router.get("/companies")
 def companies():
     d = desk()
-    return [{"company": c, "sector": s} for c, s in zip(d.corpus.raw.companies["company"], d.corpus.raw.companies.get("sector", [""] * 999))]
+    known = set(d.corpus.companies())
+    out = []
+    for c in sorted(known):
+        sector, name = d.company_info(c)
+        row = {"company": c, "sector": sector}
+        if name:
+            row["name"] = name
+        out.append(row)
+    return out
 
 
 @router.get("/forecasts")
@@ -170,12 +203,12 @@ def add_feed_item(body: NewFeedItem):
 
 @router.get("/presets")
 def presets():
-    return PRESETS
+    return _presets()
 
 
 @router.post("/shock/preset/{name}")
 def preset(name: Literal["rate_hike", "fake_fraud", "poisoned_doc"]):
-    return add_feed_item(NewFeedItem(**PRESETS[name]))
+    return add_feed_item(NewFeedItem(**_presets()[name]))
 
 
 @router.post("/rerun")
@@ -205,3 +238,65 @@ def admin_llm(body: LLMUpdate, x_admin_key: str = Header(default="")):
         raise HTTPException(401, "bad admin key")
     desk().llm.set_base_url(body.base_url)
     return {"ok": True, "llm_status": desk().llm.status()}
+
+
+# ───────────────────────────── the StockSabha council ─────────────────────────────
+@router.get("/sabha/members")
+def sabha_members():
+    return [m.model_dump() for m in ROSTER]
+
+
+@router.get("/sabha/{company}")
+def sabha_session(company: str):
+    d = desk()
+    s = d.state.sessions.get(company)
+    if s is None:
+        raise HTTPException(404, "unknown company code")
+    return s.model_dump(mode="json")
+
+
+def _line(obj: dict) -> bytes:
+    return (json.dumps(obj, default=str, ensure_ascii=False) + "\n").encode()
+
+
+@router.get("/sabha/{company}/stream")
+def sabha_stream(company: str, live: bool = False):
+    """NDJSON stream of a council session. live=true asks the LLM to voice each seat (slow on CPU);
+    live=false replays the stored rule-based session instantly. Votes are code-computed either way."""
+    d = desk()
+    if company not in d.state.records:
+        raise HTTPException(404, "unknown company code")
+
+    def gen():
+        try:
+            if not live:
+                s = d.state.sessions[company]
+                yield _line({"event": "session_start", "session": s.model_copy(update={"speeches": [], "votes": []}).model_dump(mode="json")})
+                for sp in s.speeches:
+                    if sp.stage == "resolution":
+                        for v in s.votes:
+                            yield _line({"event": "vote", "vote": v.model_dump(mode="json")})
+                    yield _line({"event": "speech", "speech": sp.model_dump(mode="json")})
+                yield _line({"event": "resolution", "session": s.model_dump(mode="json"),
+                             "forecast": d.state.records[company].model_dump(mode="json")})
+                return
+            council = d.council_for(company)
+            use = d.llm.status() != "rule-based"
+            if use:
+                d.llm.new_run()
+            voice = make_voice(d.llm, company) if use else None
+            for ev in council.run(voice):
+                payload = {k: (v.model_dump(mode="json") if hasattr(v, "model_dump") else v) for k, v in ev.items()}
+                yield _line(payload)
+            s = council.session
+            s.llm_used = any(sp.by_llm for sp in s.speeches)
+            s.llm_calls = sum(1 for sp in s.speeches if sp.by_llm)
+            s.probability = d.state.records[company].probability
+            d.state.sessions[company] = s
+            yield _line({"event": "resolution", "session": s.model_dump(mode="json"),
+                         "forecast": d.state.records[company].model_dump(mode="json")})
+        except Exception as e:  # never break the stream silently
+            yield _line({"event": "error", "message": f"{type(e).__name__}: {e}"[:300]})
+
+    return StreamingResponse(gen(), media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

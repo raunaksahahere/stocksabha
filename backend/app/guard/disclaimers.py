@@ -5,13 +5,13 @@ from app.core.schemas import DISCLAIMER
 
 FOOTER = (
     f"{DISCLAIMER} Not a SEBI-registered research analyst or investment adviser. "
-    "Companies are anonymised dataset codes; probabilities are uncertain estimates."
+    "Probabilities are uncertain estimates."
 )
 
 RISK_DISCLOSURE = (
     "This desk is for education only: it is not investment advice and not a recommendation to buy or sell any security. "
     "It is not operated by a SEBI-registered research analyst or investment adviser. "
-    "All portfolios and trades are paper trading only on an anonymised dataset; no real money is involved. "
+    "All portfolios and trades are paper trading only; no real money is involved. "
     "Probabilities are uncertain estimates, and past patterns do not guarantee future results. "
     "No returns are promised or implied; please consult a SEBI-registered investment adviser before making any investment decision."
 )

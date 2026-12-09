@@ -112,3 +112,38 @@ def news(company: str, evidence: list[Evidence]) -> list[Claim]:
         pol = {"positive": "pos", "negative": "neg", "neutral": "neu"}[ev.polarity]
         out.append(ev.claim.model_copy(update={"claim_id": f"news:{pol}:{ev.evidence_id}"}))
     return out
+
+
+_HIKE = re.compile(r"\b(hike[sd]?|rais(e|es|ed|ing)|increas(e|es|ed)|tighten\w*)\b", re.I)
+_CUT = re.compile(r"\b(cut[s]?|reduc(e|es|ed)|lower(s|ed)?|eas(e|es|ed|ing))\b", re.I)
+_RATE = re.compile(r"\b(repo|policy rate|interest rate|rate hike|rate cut|basis points|bps)\b", re.I)
+
+
+def macro(company: str, sector: str, corpus, as_of: Optional[str] = None, k: int = 2) -> list[Claim]:
+    """Market-wide passages (RBI, macro snapshot, verified macro headlines) -> claims for the Macro seat.
+    Polarity: a rate hike is negative and a cut positive for rate-sensitive sectors; neutral otherwise."""
+    from app.portfolio.sectors import is_defensive, is_rate_sensitive
+
+    t = _as_of(corpus, as_of)
+    q = f"RBI repo rate policy inflation market {sector}"
+    ps = [p for p in corpus.retrieve(q, company, k=20, doc_types=["macro", "news"], include_macro=True)
+          if p.company is None]
+    ps.sort(key=lambda p: p.date, reverse=True)
+    out: list[Claim] = []
+    for p in ps:
+        frag = fragment(p, q)
+        if len(frag) < 20:
+            continue
+        pol = "neu"
+        if _RATE.search(frag):
+            sens = is_rate_sensitive(sector)
+            if _HIKE.search(frag):
+                pol = "neg" if sens else ("neu" if is_defensive(sector) else "risk")
+            elif _CUT.search(frag):
+                pol = "pos" if sens else "neu"
+        c = verify_claim(frag, [p.passage_id], corpus, t, company, claim_id=f"macro:{pol}:{p.passage_id.split('#')[-1]}-{len(out)}")
+        if c.status == "supported" and all(c.text != o.text for o in out):
+            out.append(c)
+        if len(out) >= k:
+            break
+    return out

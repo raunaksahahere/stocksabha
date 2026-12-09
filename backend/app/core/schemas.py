@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 DISCLAIMER = "Educational research, not investment advice. Paper trading only."
 
 # ───────────────────────────── documents & passages ─────────────────────────────
-DocType = Literal["filing", "transcript", "result", "macro", "news", "social", "price_summary"]
+DocType = Literal["filing", "transcript", "result", "macro", "news", "social", "price_summary", "profile"]
 
 
 class Passage(BaseModel):

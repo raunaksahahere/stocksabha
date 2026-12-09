@@ -62,6 +62,7 @@ class DeskState:
     base: dict[str, BaseForecast] = field(default_factory=dict)
     forensic: dict[str, ForensicReport] = field(default_factory=dict)
     records: dict[str, ForecastRecord] = field(default_factory=dict)
+    sessions: dict[str, "SabhaSession"] = field(default_factory=dict)
     shocks: list[ShockEvent] = field(default_factory=list)
     portfolio: Optional[Portfolio] = None
     backtest: object = None
@@ -110,6 +111,26 @@ class Desk:
                 if ev.company in self.state.evidence:
                     self.state.evidence[ev.company].append(ev)
 
+    def company_info(self, c: str) -> tuple[str, str]:
+        """(sector, display name) from the dataset; '' when unknown."""
+        df = self.corpus.raw.companies
+        row = df[df["company"] == c]
+        if row.empty:
+            return "", ""
+        r = row.iloc[0]
+        return str(r.get("sector", "") or ""), str(r.get("name", "") or "")
+
+    def sabha(self, c: str, claims: list, caveats: list, excluded: list[str]):
+        from app.agents.analysts import macro
+        from app.forecast.engine import final_probability
+        from app.sabha.session import Sabha
+
+        sector, name = self.company_info(c)
+        base = self.state.base[c]
+        quarantined = [(i, self.state.verdicts[i].status) for i in excluded if i in self.state.verdicts]
+        return Sabha(c, self.corpus.as_of, claims + macro(c, sector, self.corpus), base,
+                     final_probability(base, 0.0, self.cfg), sector, name, quarantined, caveats)
+
     def _record(self, c: str, use_llm: bool) -> ForecastRecord:
         from app.agents.analysts import fundamentals, news, technical
         from app.agents.debate import run_debate
@@ -120,9 +141,44 @@ class Desk:
         claims = fundamentals(c, forensic, self.corpus) + technical(c, base, self.corpus) + news(c, ev)
         excluded = sorted(i for i, v in self.state.verdicts.items() if v.weight == 0 and c in v.companies)
         debate = run_debate(c, claims, llm, quarantined=excluded)
+        # the StockSabha council deliberates; its resolution replaces the single judge's enums
+        council = self.sabha(c, claims, [x for x in debate.risk if x.status != "supported"], excluded)
+        for _ in council.run():
+            pass
+        sess = council.session
+        debate = debate.model_copy(update={"judge_stance": sess.resolution_stance, "magnitude": sess.resolution_magnitude})
         rec = build_record(c, base, forensic, ev, debate, self.corpus, self.cfg, llm, excluded=excluded)
         rec.excluded_evidence = excluded
+        sess.probability = rec.probability
+        self.state.sessions[c] = sess
         return rec
+
+    def council_for(self, c: str):
+        """A fresh, un-run Sabha for company c built from the current desk state (used for live sessions)."""
+        from app.agents.analysts import fundamentals, news, technical
+        from app.agents.debate import run_debate
+
+        base, forensic, ev = self.state.base[c], self.state.forensic[c], self.state.evidence.get(c, [])
+        claims = fundamentals(c, forensic, self.corpus) + technical(c, base, self.corpus) + news(c, ev)
+        excluded = sorted(i for i, v in self.state.verdicts.items() if v.weight == 0 and c in v.companies)
+        debate = run_debate(c, claims, None, quarantined=excluded)
+        return self.sabha(c, claims, [x for x in debate.risk if x.status != "supported"], excluded)
+
+    def dataset_info(self) -> dict:
+        import json as _json
+
+        src = self.cfg.data_dir / "SOURCE.json"
+        info = _json.loads(src.read_text()) if src.exists() else {}
+        if info.get("dataset") == "market":
+            return {"dataset": "market", "data_source": "Public NSE market data (Yahoo Finance), Google News headlines, RBI press releases",
+                    "source_detail": info}
+        return {"dataset": "fixture", "data_source": "Synthetic fixture (anonymised companies)" if self.corpus.raw.synthetic
+                else "Competition dataset", "source_detail": info}
+
+    def _sync_sessions(self) -> None:
+        for c, s in self.state.sessions.items():
+            if c in self.state.records:
+                s.probability = self.state.records[c].probability
 
     def _apply_shocks(self) -> None:
         from app.portfolio.shock import apply_shock
@@ -174,6 +230,7 @@ class Desk:
         self.state.timings["agents"] = time.time() - t0
         self.state.shocks = self._shocks()
         self._apply_shocks()
+        self._sync_sessions()
         self.state.portfolio = None
         self._portfolio()
         if with_backtest and self.state.backtest is None:
@@ -216,6 +273,7 @@ class Desk:
                 self.state.records[c] = self._record(c, use_llm)
         self.state.shocks = self._shocks()
         self._apply_shocks()
+        self._sync_sessions()
         self._portfolio()
         after = {c: r.probability for c, r in self.state.records.items()}
         changed = sorted(c for c in after if abs(after[c] - before.get(c, after[c])) > 1e-6)
